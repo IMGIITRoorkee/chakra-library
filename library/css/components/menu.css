@@ -106,7 +106,7 @@ div.flexbox .menuItem {
     position: absolute;
     width: 100%;
     transform: scaleX(0);
-    left: 102%;
+    left: 100%;
     top: 0%;
     background-color: var(--grey-blue);
     transition: transform 0.1s ease-in-out 0s, z-index 0s linear 0.01s,
