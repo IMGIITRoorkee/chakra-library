@@ -50,6 +50,15 @@ function handleSpClick(element, index) {
   });
 }
 
+// Open a nested menu to the right, or to the left when it would leave the screen.
+// No gap is left on either side: crossing one closes the whole menu.
+function placeNestedMenu(parent) {
+  const nested = parent.childNodes[3];
+  const right = parent.getBoundingClientRect().right + nested.offsetWidth;
+  const overflows = right > document.documentElement.clientWidth;
+  nested.style.left = overflows ? "-100%" : "100%";
+}
+
 function menuContainerCallBack(element, index) {
   if (active_parent_node !== null) {
     active_parent_node.childNodes[3].classList.remove("parentVisible");
@@ -63,6 +72,7 @@ function menuContainerCallBack(element, index) {
       "activeParentNode"
     );
     active_parent_node = element;
+    placeNestedMenu(element);
     element.childNodes[3].classList.add("parentVisible");
     element.classList.add("activeParentNode");
   } else {
@@ -109,21 +119,6 @@ function performChange(mq) {
     nav.style.display = "";
     controller = new AbortController();
     special_node_list.forEach((element, index) => {
-      if (
-        index === special_node_list.length - 1 ||
-        index === special_node_list.length - 2
-      ) {
-        if (menu_containers_list[index]) {
-          menu_containers_list[index].childNodes.forEach((ele) => {
-            if (
-              ele.tagName === "DIV" &&
-              ele.classList.contains("menuParentNode")
-            ) {
-              ele.childNodes[3].style.left = "-101%";
-            }
-          });
-        }
-      }
       element.addEventListener(
         "mouseover",
         handleSpClick.bind(null, element, index),
