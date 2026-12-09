@@ -392,11 +392,8 @@ window.addEventListener("beforeunload", function () {
 
 var observer = new MutationObserver(function (mutations) {
   mutations.forEach(function (mutationRecord) {
-    const sliders = document.querySelectorAll(".ui.slider");
-    if (sliders === null) return;
-
-    for (let i = 0; i < sliders.length; i++) {
-      const hash = sliders[i].id;
+    // Only sliders that initSliders has built: this can fire before DOMContentLoaded.
+    for (const hash of Object.keys(sliderMap)) {
       sliderMap[hash] = numberOfCardsToDisplay(hash);
       renderSlides(hash, sliderMap[hash]);
 
@@ -413,11 +410,7 @@ elements.forEach((element) =>
 );
 
 window.addEventListener("resize", () => {
-  const sliders = document.querySelectorAll(".ui.slider");
-  if (sliders === null) return;
-
-  for (let i = 0; i < sliders.length; i++) {
-    const hash = sliders[i].id;
+  for (const hash of Object.keys(sliderMap)) {
     sliderMap[hash] = numberOfCardsToDisplay(hash);
     renderSlides(hash, sliderMap[hash]);
 
