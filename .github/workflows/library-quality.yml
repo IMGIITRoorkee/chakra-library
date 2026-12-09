@@ -27,6 +27,12 @@ jobs:
             node --check "$f" || fail=1
           done
           exit $fail
+      # Pages load these as classic scripts sharing one global scope, where a repeated let or const stops the later file.
+      - name: No clashing globals across components
+        run: |
+          git ls-files -z 'library/javascript/components/*.js' ':!library/javascript/components/*_test.js' \
+            | xargs -0 awk 'FNR==1{print ";"}1' > "$RUNNER_TEMP/components.js"
+          node --check "$RUNNER_TEMP/components.js"
 
   fragments:
     runs-on: ubuntu-latest
