@@ -1,0 +1,280 @@
+{
+  "pages": {
+    "100083": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 8,
+      "select-name": 1
+    },
+    "100550": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 4,
+      "select-name": 1
+    },
+    "bread-crumbs": {
+      "image-alt": 2
+    },
+    "bulleted-list": {
+      "image-alt": 10
+    },
+    "carousel": {
+      "image-alt": 2
+    },
+    "center-header": {
+      "image-alt": 4
+    },
+    "color-test": {
+      "image-alt": 20
+    },
+    "complete-info-card": {
+      "image-alt": 16
+    },
+    "contact-card": {
+      "image-alt": 8,
+      "link-name": 6
+    },
+    "department-header": {
+      "image-alt": 4
+    },
+    "description": {},
+    "description-card": {
+      "image-alt": 9
+    },
+    "eighty-twenty-container": {
+      "html-has-lang": 1,
+      "image-alt": 42,
+      "link-name": 18
+    },
+    "event-item": {},
+    "faculty-card": {
+      "image-alt": 20,
+      "scrollable-region-focusable": 2
+    },
+    "faculty-card-test": {
+      "color-contrast": 20,
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 60,
+      "scrollable-region-focusable": 3
+    },
+    "faculty-list-page": {
+      "color-contrast": 32,
+      "html-has-lang": 1,
+      "image-alt": 113,
+      "list": 9,
+      "scrollable-region-focusable": 4
+    },
+    "faculty-profile": {
+      "image-alt": 5,
+      "scrollable-region-focusable": 1
+    },
+    "faculty-profile-page": {
+      "html-has-lang": 1,
+      "image-alt": 17,
+      "list": 9,
+      "select-name": 1
+    },
+    "flexbox": {
+      "color-contrast": 12,
+      "image-alt": 16
+    },
+    "floating-button": {
+      "image-alt": 1
+    },
+    "footer": {
+      "image-alt": 9,
+      "link-name": 5
+    },
+    "full-width-container": {
+      "html-has-lang": 1,
+      "image-alt": 4
+    },
+    "gallery": {
+      "document-title": 1
+    },
+    "half-width-container": {
+      "html-has-lang": 1
+    },
+    "header": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 4
+    },
+    "header-hindi": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 5
+    },
+    "homepage": {
+      "color-contrast": 5,
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 76,
+      "link-name": 18,
+      "list": 15
+    },
+    "icon-card": {
+      "image-alt": 4
+    },
+    "icon-library": {
+      "html-has-lang": 1,
+      "image-alt": 37
+    },
+    "icon-library-dark": {
+      "html-has-lang": 1,
+      "image-alt": 11
+    },
+    "iframe": {
+      "html-has-lang": 1
+    },
+    "iitr": {
+      "color-contrast": 8,
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 79,
+      "link-name": 18,
+      "list": 15
+    },
+    "image": {
+      "color-contrast": 3
+    },
+    "image-accordion": {
+      "image-alt": 4
+    },
+    "image-card": {
+      "color-contrast": 1,
+      "image-alt": 13
+    },
+    "image-desc-card": {
+      "image-alt": 2
+    },
+    "inline_test": {
+      "color-contrast": 3,
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 5,
+      "scrollable-region-focusable": 1
+    },
+    "institiue-page": {
+      "color-contrast": 7,
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 75,
+      "link-name": 18,
+      "list": 15
+    },
+    "institute": {
+      "color-contrast": 6,
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 75,
+      "link-name": 18,
+      "list": 15
+    },
+    "link": {
+      "color-contrast": 5,
+      "image-alt": 3
+    },
+    "list": {
+      "document-title": 1
+    },
+    "menu": {
+      "image-alt": 27,
+      "link-name": 6,
+      "list": 15
+    },
+    "menu_test": {
+      "image-alt": 43,
+      "list": 10,
+      "target-size": 112
+    },
+    "messed-up-carousel": {
+      "color-contrast": 1,
+      "html-has-lang": 1,
+      "image-alt": 36,
+      "link-name": 7,
+      "list": 7,
+      "select-name": 1
+    },
+    "nested-vertical-list": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "select-name": 4
+    },
+    "new-fac-prof": {
+      "color-contrast": 6,
+      "document-title": 1,
+      "frame-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 13,
+      "link-name": 5,
+      "select-name": 1
+    },
+    "normal-accordion": {
+      "image-alt": 8
+    },
+    "notice-item": {},
+    "numbered-card": {},
+    "numbered-list": {},
+    "page-title-box": {
+      "image-alt": 2
+    },
+    "profile-placeholder": {
+      "image-alt": 1
+    },
+    "publication-list": {},
+    "quote-card": {
+      "color-contrast": 1,
+      "image-alt": 6
+    },
+    "search": {
+      "html-has-lang": 1,
+      "image-alt": 25,
+      "link-name": 6,
+      "list": 15
+    },
+    "sixty-forty-container": {
+      "html-has-lang": 1,
+      "image-alt": 9
+    },
+    "slider": {
+      "image-alt": 2
+    },
+    "social-icon": {
+      "html-has-lang": 1,
+      "image-alt": 7,
+      "link-name": 7
+    },
+    "stats-card": {
+      "image-alt": 8
+    },
+    "table": {
+      "select-name": 3
+    },
+    "tabs": {
+      "image-alt": 10
+    },
+    "test": {
+      "document-title": 1,
+      "html-has-lang": 1
+    },
+    "text-card": {
+      "image-alt": 3
+    },
+    "title-bar": {
+      "color-contrast": 1
+    },
+    "typography": {
+      "image-alt": 3
+    }
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "version": 1
+}
