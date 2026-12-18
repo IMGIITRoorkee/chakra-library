@@ -11,3 +11,6 @@ env/
 .env
 .env.*
 !*stencil*
+node_modules/
+.screenshots/
+_site/
