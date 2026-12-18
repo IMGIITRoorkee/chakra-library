@@ -51,12 +51,10 @@
   --social-icon-telegram-hover-color:  #229ED9;
 }
 
+/* Segoe UI is licensed with Windows and cannot be redistributed, so only an installed copy is used. */
 @font-face {
   font-family: 'Segoe UI';
-  src: url('./ui/segoeui.eot');
-  src: local('Segoe UI'), local('Segoe'), local('Segoe WP'),
-    url('./ui/segoeui.eot?#iefix') format('embedded-opentype'),
-    url('./ui/segoeui.woff') format('woff');
+  src: local('Segoe UI'), local('Segoe'), local('Segoe WP');
   font-weight: normal;
   font-style: normal;
 }
