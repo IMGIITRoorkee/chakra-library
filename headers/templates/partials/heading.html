@@ -1,0 +1,16 @@
+{{#url}}
+{{#linkBreak}}
+<a
+  href="{{url}}"
+  class="link-content"
+>
+{{/linkBreak}}
+{{^linkBreak}}
+<a href="{{url}}" class="link-content">
+{{/linkBreak}}
+  {{> heading-text}}
+</a>
+{{/url}}
+{{^url}}
+{{> heading-text}}
+{{/url}}

@@ -1,0 +1,41 @@
+{
+  "languages": {
+    "en": {
+      "dir": "library/html",
+      "homeUrl": "https://iitr.ac.in/",
+      "subheading": "INDIAN INSTITUTE OF TECHNOLOGY ROORKEE"
+    },
+    "hi": {
+      "dir": "Hindi/library/html",
+      "homeUrl": "https://iitr.ac.in/Hindi/",
+      "subheading": "भारतीय प्रौद्योगिकी संस्थान रुड़की"
+    }
+  },
+  "kinds": {
+    "department": {
+      "data": "departments.json",
+      "dir": "department_headers",
+      "template": { "default": "department" }
+    },
+    "centre": {
+      "data": "centres.json",
+      "dir": "center_headers",
+      "template": { "default": "department", "en": "centre" }
+    },
+    "school": {
+      "data": "schools.json",
+      "dir": "school_headers",
+      "template": { "default": "department" }
+    }
+  },
+  "handMaintained": [
+    {
+      "path": "library/html/center_headers/header_estate_office.html",
+      "reason": "Older four-space layout with its own nesting in the utility bar and a heading without a link; no template reproduces it."
+    },
+    {
+      "path": "Hindi/library/html/center_headers/header_mgcl.html",
+      "reason": "Shows both the English and the Hindi library name and has a stray closing div; fixing it is a visible change, so it is left for a separate PR."
+    }
+  ]
+}
