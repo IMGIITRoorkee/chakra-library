@@ -1,0 +1,5 @@
+rules:
+  dangerous-triggers:
+    ignore:
+      # Runs from the default branch, never checks out or runs PR code, and reads one small artifact as text.
+      - visual-comment.yml
