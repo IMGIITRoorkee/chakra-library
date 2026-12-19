@@ -54,6 +54,6 @@ Because `staging` is live, outside contributions go to the `mergefest` branch fi
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The IIT Roorkee logos and other images of the institute in `library/assets/images/` and `test/assets/` belong to their owners and are not covered by it.
+The code is under the [Apache-2.0 licence](LICENSE). The IIT Roorkee logos and other images of the institute in `library/assets/images/` and `test/assets/` belong to their owners and are not covered by it.
 
 Past contributors are listed in [AUTHORS](AUTHORS).
