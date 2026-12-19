@@ -23,10 +23,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      # service/requirements.txt pins PyYAML 5.4.1, which does not build on
-      # current Python; the signature check is stdlib-only, so install unpinned.
-      - name: Install runtime imports
-        run: pip install flask pyyaml
+      - name: Install pinned requirements
+        run: pip install -r service/requirements.txt
 
       - name: Webhook signature checks
         run: python3 service/scripts/test_github.py
