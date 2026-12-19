@@ -102,13 +102,8 @@
     .visible {
         transform: scaleY(1);
         overflow: visible;
-        /* max-width: 100%; */
         width: 100%;
-        /* Side-Menu is affected due to this :(*/
     }
-    /* .menuInnerContainer.endInnerContainer {
-        position: static;
-    } */
     /* Parent Nodes inside Special Node (Side-Menu) */
     li.menuParentNode {
         display: flex;

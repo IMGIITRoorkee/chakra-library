@@ -6,7 +6,6 @@
 
 .ui.half-width-container > .first {
   grid-area: 1 / 1 / 2 / 2;
-  /* margin-right: 32px; */
   margin: 0px;
   padding: 5vw 2vw 5vw 10vw;
   display:flex;
@@ -16,7 +15,6 @@
 .ui.half-width-container > .second {
   grid-area: 1 / 2 / 2 / 3;
   margin: 0px;
-  /* margin-left: 32px; */
   padding: 5vw 10vw 5vw 2vw;
   display:flex;
   flex-direction: column;
@@ -28,17 +26,10 @@
   }
 
   .ui.half-width-container > .first {
-    /* margin-right: 0px;
-    margin-bottom: 32px; */
-    /* padding: 0vw 0vw 0vw 2vw; */
-    /* margin: 0px; */
     padding: 32px 16px;
   }
 
   .ui.half-width-container > .second {
-    /* margin-left: 0px;
-    margin-top: 32px; */
-    /* margin: 0px;/0vw 0vw; */
 
     padding: 32px 16px;
   }

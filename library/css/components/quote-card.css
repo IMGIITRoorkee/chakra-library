@@ -6,7 +6,6 @@
     flex-direction: column;
     justify-content: center;
     max-width: 600px;
-    /* background-color: var(--white); */
 }
 
 .ui.quote-card > .quote {
@@ -17,7 +16,6 @@
     border: 2px solid var(--very-gery-blue);
     border: 2px solid var(--very-gery-blue);
     border-radius: 4px;
-    /* background-color: var(--very-gery-blue); */
 }
 
 .ui.quote-card > .quote > .link{

@@ -36,7 +36,6 @@ div.flexbox .menuItem {
     justify-content: center;
     z-index: 1;
     margin-top: 1rem;
-    /* margin-top:1rem; */
   }
 
   #hamBurger {
@@ -148,7 +147,6 @@ div.flexbox .menuItem {
   div.flexbox > .menuItem > ul .menuItem > a > div > img.activeParentNode {
     display: block !important;
   }
-  /**/
   /* utils for hover effects */
   div.flexbox > .menuItem > ul .menuItem > ul.parentVisible {
     transform: scaleX(1);
@@ -187,10 +185,8 @@ div.flexbox .menuItem {
   }
   .menuContainer div.flexbox {
     padding-left: 0 !important;
-    /* margin-top: 10px; */
     display: flex;
     flex-direction: column;
-    /* flex-flow: nowrap !important; */
   }
   .more {
     display: block;

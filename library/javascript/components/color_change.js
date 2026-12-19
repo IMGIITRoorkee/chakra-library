@@ -14,8 +14,6 @@ const whitelist = [
   'mini-image-card',
 ]
 
-// JS reload testing comment
-
 const toInvertClasses = [
   'intro-text',
   'sub-heading',
