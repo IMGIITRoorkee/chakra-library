@@ -1,0 +1,22 @@
+{
+  "name": "chakra-library",
+  "private": true,
+  "description": "CSS, JavaScript and header/footer fragments behind iitr.ac.in pages built with the Chakra CMS",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "headers:build": "node scripts/build-headers.mjs",
+    "headers:check": "node scripts/build-headers.mjs --check",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "pixelmatch": "7.1.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

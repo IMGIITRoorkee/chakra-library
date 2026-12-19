@@ -1,0 +1,24 @@
+name: Headers
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Department, centre and school headers are generated from headers/, so
+      # a hand edit to the HTML would be lost on the next build.
+      - name: Generated headers are up to date
+        run: |
+          if ! node scripts/build-headers.mjs --check; then
+            echo "::error title=Header fragments out of date::Edit headers/data/*.json or headers/templates/, run 'npm run headers:build' and commit the regenerated HTML. See docs/headers.md."
+            exit 1
+          fi

@@ -1,0 +1,109 @@
+{
+  "abn": {
+    "en": { "name": "ADARSH BAL NIKETAN", "url": "#" }
+  },
+  "amrut": {
+    "en": { "name": "AMRUT Centre of Urban Planning for Capacity Building ", "url": "https://iitr.ac.in/Centres/AMRUT%20Centre%20of%20Urban%20Planning%20for%20Capacity%20Building%20/Home%20Page.html", "file": "amrut_center_header.html" }
+  },
+  "cec": {
+    "en": { "name": "CONTINUING EDUCATION CENTER", "url": "https://iitr.ac.in/cec/" },
+    "hi": { "name": "सतत शिक्षा केंद्र", "url": "https://iitr.ac.in/Hindi/cec/" }
+  },
+  "cfse": {
+    "en": { "name": "CENTER FOR SUSTAINABLE ENERGY", "url": "#" }
+  },
+  "ciks": {
+    "en": { "name": "CENTRE FOR INDIAN KNOWLEDGE SYSTEMS", "url": "#" }
+  },
+  "coedm": {
+    "en": { "name": "CENTRE OF EXCELLENCE IN DISASTER MITIGATION AND MANAGEMENT", "url": "https://iitr.ac.in/Centres/Centre%20of%20Excellence%20in%20Disaster%20Mitigation%20and%20Management/Home.html" },
+    "hi": { "name": "आपदा न्यूनीकरण और प्रबंधन में उत्कृष्टता केंद्र" }
+  },
+  "cpqct": {
+    "en": { "name": "CENTRE FOR PHOTONICS AND QUANTUM COMMUNICATION TECHNOLOGY" }
+  },
+  "cra": {
+    "en": { "name": "CENTRE FOR REGULATORY AFFAIRS" }
+  },
+  "csdt": {
+    "en": { "name": "CENTRE FOR SEMICONDUCTOR DESIGN AND TECHNOLOGY" }
+  },
+  "csrd": {
+    "en": { "name": "Centre for Sustainable Rural Development ", "url": "#", "file": "CSRD_header.html" }
+  },
+  "csst": {
+    "en": { "name": "CENTRE FOR SPACE SCIENCE AND TECHNOLOGY", "url": "https://csst.iitr.ac.in/" }
+  },
+  "ctrans": {
+    "en": { "name": "CENTRE FOR TRANSPORTATION SYSTEMS" },
+    "hi": { "name": "परिवहन प्रणाली के लिए केन्द्र" }
+  },
+  "dosw": {
+    "en": { "name": "DEAN OF STUDENTS WELFARE", "url": "https://iitr.ac.in/Administration/Deans%20Structure/DOSW/index.html" }
+  },
+  "drdo": {
+    "en": { "name": "DRDO INDUSTRY ACADEMIA CENTRE OF EXCELLENCE", "url": "#" }
+  },
+  "elearning": {
+    "en": { "name": "E-LEARNING CENTER" },
+    "hi": { "name": "ई-लर्निंग सेंटर" }
+  },
+  "hospital": {
+    "en": { "name": "INSTITUTE HOSPITAL" },
+    "hi": { "name": "संस्थान अस्पताल" }
+  },
+  "icars": {
+    "en": { "name": "ICARS (DST CoE AT GREATER NOIDA)", "template": "department", "extraLogo": { "src": "https://cmsredesign.channeli.in/library/assets/images/dst_logo.png", "alt": "Ministry of Science and Technology logo" } },
+    "hi": { "name": "आईकार्स (डीएसटी सीओई, ग्रेटर नोएडा)" }
+  },
+  "icc": {
+    "en": { "name": "INSTITUTE COMPUTER CENTRE" },
+    "hi": { "name": "संस्थान कंप्यूटर केंद्र" }
+  },
+  "iced": {
+    "en": { "name": "INTERNATIONAL CENTRE OF EXCELLENCE FOR DAMS" }
+  },
+  "ihub": {
+    "en": { "name": "iHUB DIVYASAMPARK TIH" },
+    "hi": { "name": "आईहब दिव्यसम्पर्क टी आई एच" }
+  },
+  "iic": {
+    "en": { "name": "INSTITUTE INSTRUMENTATION CENTRE" },
+    "hi": { "name": "इंस्टिट्यूट इंस्ट्रुमेंटेशन सेंटर" }
+  },
+  "institute_hospital": {
+    "en": { "name": "INSTITUTE HOSPITAL", "url": "#" }
+  },
+  "ipr": {
+    "en": { "name": "INTELLECTUAL PROPERTY RIGHTS CELL" },
+    "hi": { "name": "बौद्धिक संपदा अधिकार प्रकोष्ठ" }
+  },
+  "isc": {
+    "en": { "name": "INSTITUTE SPORTS COUNCIL" }
+  },
+  "mgcl": {
+    "en": { "name": "MAHATAMA GANDHI CENTRAL LIBRARY" }
+  },
+  "nano": {
+    "en": { "name": "CENTRE FOR NANOTECHNOLOGY", "url": "https://www.iitr.ac.in/Centres/Centre%20for%20Nanotechnology/Home.html" },
+    "hi": { "name": "नैनोटेक्नोलॉजी के लिए केंद्र", "url": "https://www.iitr.ac.in/Centres/Centre%20for%20Nanotechnology/Home.html" }
+  },
+  "noida": {
+    "en": { "name": "GREATER NOIDA EXTENSION CENTER" },
+    "hi": { "name": "ग्रेटर नोएडा विस्तार केंद्र" }
+  },
+  "scsp": {
+    "en": { "name": "SENATE COMMITTEE FOR SCHOLARSHIPS AND PRIZES", "url": "#" }
+  },
+  "sric": {
+    "en": { "name": "SPONSORED RESEARCH & INDUSTRIAL CONSULTANCY" }
+  },
+  "tinkering": {
+    "en": { "name": "RETHINK! THE TINKERING LAB" },
+    "hi": { "name": "पुनर्विचार! टिंकरिंग लैब" }
+  },
+  "water": {
+    "en": { "name": "WATER FOR WELFARE: AN UTTARAKHAND GOVERNMENT INITIATIVE" },
+    "hi": { "name": "कल्याण के लिए जल : उत्तराखंड सरकार की एक पहल" }
+  }
+}

@@ -1,104 +1,139 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CMS Component Library</title>
+    <style>
+      body {
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #1d1d1d;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+      }
+      h1 { margin-bottom: 0.25rem; }
+      h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
+      p.lead { color: #555; margin-top: 0; }
+      ul { columns: 15rem; column-gap: 2rem; padding-left: 1.2rem; }
+      li { break-inside: avoid; margin: 0.15rem 0; }
+      a { color: #0b4f9c; }
+      code { background: #f3f3f3; padding: 0 0.25rem; border-radius: 3px; }
+      .note { color: #666; font-size: 0.85em; }
+    </style>
   </head>
 
   <body>
-    <h1>Welcome to CMS Component Library!</h1>
-    Here are the links to all the components:
-    <br />
-    <a href="./components/bread-crumbs.html">bread crumbs</a>
-    <br />
-    <a href="./components/faculty-card.html">faculty card</a>
-    <br />
-    <a href="./components/normal-accordion.html">Normal Accordion</a>
-    <br />
-    <a href="./components/image-accordion.html">Image Accordion</a>
-    <br />
-    <a href="./components/tabs.html">Tabs</a>
-    <br />
-    <a href="./components/description-card.html"> description card </a>
-    <br />
-    <a href="./components/flexbox.html">flexbox</a>
-    <br />
-    <a href="./components/description.html">description</a>
-    <br />
-    <a href="./components/department-header.html">department header</a>
-    <br />
-    <a href="./components/center-header.html">center header</a>
-    <br />
-    <a href="./components/image.html">Image</a>
-    <br />
-    <a href="./components/numbered-list.html">Numbered List</a>
-    <br />
-    <a href="./components/publication-list.html">publication list</a>
-    <br />
-    <a href="./components/icon-library.html">Icon Library</a>
-    <br />
-    <a href="./components/icon-library-dark.html">Icon Library Dark</a>
-    <br />
-    <a href="./components/stats-card.html">Stats Card</a>
-    <br />
-    <a href="./components/complete-info-card.html">Complete info card</a>
-    <br />
-    <a href="./components/half-width-container.html">Half width container</a>
-    <br />
-    <a href="./components/sixty-forty-container.html">Sixty Forty Container</a>
-    <br />
-    <a href="./components/eighty-twenty-container.html"
-      >Eighty Twenty Container</a
-    >
-    <br />
-    <a href="./components/bulleted-list.html">Bulleted List</a>
-    <br />
-    <a href="./components/table.html">Table</a>
-    <br />
-    <a href="./components/numbered-card.html">Numbered Card</a>
-    <br />
-    <a href="./components/quote-card.html">Quote Card</a>
-    <br />
-    <a href="./components/contact-card.html">Contact Card</a>
-    <br />
-    <a href="./components/list.html">List</a>
-    <br />
-    <a href="./components/full-width-container.html">Full Width Container</a>
-    <br />
-    <a href="./components/link.html">Link</a>
-    <br />
-    <a href="./components/typography.html">Typography</a>
-    <br />
-    <a href="./components/social-icon.html">Social Icon</a>
-    <br />
-    <a href="./components/footer.html">Footer</a>
-    <br />
-    <a href="./components/icon-card.html">Icon Card</a>
-    <br />
-    <a href="./components/image-card.html">Image Card</a>
-    <br />
-    <a href="./components/slider.html">Slider</a>
-    <br />
-    <a href="./components/header.html">Header</a>
-    <br />
-    <a href="./components/menu.html">Menu</a>
-    <br />
-    <a href="./components/floating-button.html">Floating Button</a>
-    <br />
-    <a href="./components/title-bar.html"> Title Bar</a>
-    <br />
-    <a href="./components/carousel.html">Carousel</a>
-    <br />
-    <a href="./components/notice-item.html">Notice-item</a>
-    <br />
-    <a href="./components/text-card.html">Text Box</a>
-    <br />
-    <a href="./components/iframe.html">Iframe</a>
-    <br />
-    <a href="./components/event-item.html">Event Item</a>
-    <br />
-    <a href="./components/page-title-box.html"> Page Title Box </a>
-    <br />
-    <a href="./components/gallery.html"> Gallery </a>
-    <br />
-    <a href="./components/image-desc-card.html">Image Description Card</a>
+    <h1>CMS Component Library</h1>
+    <p class="lead">
+      Demo pages for the components in <code>library/</code>. Run
+      <code>npm run dev</code> so these pages load your local CSS and
+      JavaScript instead of the live copies. Every file in
+      <code>test/components/</code> must be listed here.
+    </p>
+    <p>
+      Header and footer fragments from <code>library/html/</code>:
+      <a href="../preview/index.html">preview every fragment inside a page</a>.
+    </p>
+
+    <h2>Layout and containers</h2>
+    <ul>
+      <li><a href="./components/full-width-container.html">Full Width Container</a></li>
+      <li><a href="./components/half-width-container.html">Half Width Container</a></li>
+      <li><a href="./components/sixty-forty-container.html">Sixty Forty Container</a></li>
+      <li><a href="./components/eighty-twenty-container.html">Eighty Twenty Container</a></li>
+      <li><a href="./components/flexbox.html">Flexbox</a></li>
+      <li><a href="./components/iframe.html">Iframe</a></li>
+    </ul>
+
+    <h2>Cards and items</h2>
+    <ul>
+      <li><a href="./components/complete-info-card.html">Complete Info Card</a></li>
+      <li><a href="./components/contact-card.html">Contact Card</a></li>
+      <li><a href="./components/description-card.html">Description Card</a></li>
+      <li><a href="./components/faculty-card.html">Faculty Card</a></li>
+      <li><a href="./components/faculty-profile.html">Faculty Profile</a></li>
+      <li><a href="./components/icon-card.html">Icon Card</a></li>
+      <li><a href="./components/image-card.html">Image Card</a></li>
+      <li><a href="./components/image-desc-card.html">Image Description Card</a></li>
+      <li><a href="./components/numbered-card.html">Numbered Card</a></li>
+      <li><a href="./components/quote-card.html">Quote Card</a></li>
+      <li><a href="./components/stats-card.html">Stats Card</a></li>
+      <li><a href="./components/text-card.html">Text Box</a></li>
+      <li><a href="./components/event-item.html">Event Item</a></li>
+      <li><a href="./components/notice-item.html">Notice Item</a></li>
+      <li><a href="./components/profile-placeholder.html">Profile Placeholder</a></li>
+    </ul>
+
+    <h2>Text, lists and tables</h2>
+    <ul>
+      <li><a href="./components/typography.html">Typography</a></li>
+      <li><a href="./components/description.html">Description</a></li>
+      <li><a href="./components/link.html">Link</a></li>
+      <li><a href="./components/list.html">List</a></li>
+      <li><a href="./components/bulleted-list.html">Bulleted List</a></li>
+      <li><a href="./components/numbered-list.html">Numbered List</a></li>
+      <li><a href="./components/nested-vertical-list.html">Nested Vertical List</a></li>
+      <li><a href="./components/publication-list.html">Publication List</a></li>
+      <li><a href="./components/table.html">Table</a></li>
+      <li><a href="./components/title-bar.html">Title Bar</a></li>
+      <li><a href="./components/page-title-box.html">Page Title Box</a></li>
+      <li><a href="./components/bread-crumbs.html">Bread Crumbs</a></li>
+    </ul>
+
+    <h2>Interactive</h2>
+    <ul>
+      <li><a href="./components/normal-accordion.html">Normal Accordion</a></li>
+      <li><a href="./components/image-accordion.html">Image Accordion</a></li>
+      <li><a href="./components/tabs.html">Tabs</a></li>
+      <li><a href="./components/slider.html">Slider</a></li>
+      <li><a href="./components/carousel.html">Carousel</a></li>
+      <li><a href="./components/gallery.html">Gallery</a></li>
+      <li><a href="./components/floating-button.html">Floating Button</a></li>
+      <li><a href="./components/search.html">Search</a></li>
+    </ul>
+
+    <h2>Images and icons</h2>
+    <ul>
+      <li><a href="./components/image.html">Image</a></li>
+      <li><a href="./components/icon-library.html">Icon Library</a></li>
+      <li><a href="./components/icon-library-dark.html">Icon Library Dark</a></li>
+      <li><a href="./components/social-icon.html">Social Icon</a></li>
+    </ul>
+
+    <h2>Headers, menus and footers</h2>
+    <ul>
+      <li><a href="./components/header.html">Header</a></li>
+      <li><a href="./components/header-hindi.html">Header (Hindi)</a></li>
+      <li><a href="./components/department-header.html">Department Header</a></li>
+      <li><a href="./components/center-header.html">Centre Header</a></li>
+      <li><a href="./components/menu.html">Menu</a></li>
+      <li><a href="./components/footer.html">Footer</a></li>
+    </ul>
+
+    <h2>Full sample pages</h2>
+    <p class="note">Snapshots of generated iitr.ac.in pages, useful for checking a change in context.</p>
+    <ul>
+      <li><a href="./components/homepage.html">Homepage</a></li>
+      <li><a href="./components/iitr.html">IITR</a></li>
+      <li><a href="./components/institute.html">Institute</a></li>
+      <li><a href="./components/institiue-page.html">Institute Page</a></li>
+      <li><a href="./components/faculty-list-page.html">Faculty List Page</a></li>
+      <li><a href="./components/faculty-profile-page.html">Faculty Profile Page</a></li>
+      <li><a href="./components/100083.html">Page 100083</a></li>
+      <li><a href="./components/100550.html">Page 100550</a></li>
+    </ul>
+
+    <h2>Experiments and scratch pages</h2>
+    <p class="note">Older test pages kept for reference; some are incomplete.</p>
+    <ul>
+      <li><a href="./components/color-test.html">Colour Test</a></li>
+      <li><a href="./components/faculty-card-test.html">Faculty Card Test</a></li>
+      <li><a href="./components/inline_test.html">Inline Test</a></li>
+      <li><a href="./components/menu_test.html">Menu Test</a></li>
+      <li><a href="./components/messed-up-carousel.html">Messed-up Carousel</a></li>
+      <li><a href="./components/new-fac-prof.html">New Faculty Profile</a></li>
+      <li><a href="./components/test.html">test.html (empty)</a></li>
+    </ul>
   </body>
 </html>

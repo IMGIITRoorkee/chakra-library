@@ -1,0 +1,25 @@
+name: Component or enhancement
+description: Suggest a new component, a new option for one, or a better way to do something.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: What are page editors or visitors trying to do, and what's missing or hard today?
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The existing component this is about, if any.
+      placeholder: Slider, event item, footer, new component, ...
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could the library help?
+      description: Your idea. A sketch, or a screenshot from another site, is welcome. Say how it should look on a phone and in dark mode.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?

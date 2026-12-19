@@ -1,0 +1,58 @@
+name: Bug report
+description: A component looks or behaves wrong on an iitr.ac.in page or in the gallery.
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: The iitr.ac.in page, or the gallery page in `test/components/`, where you saw it.
+      placeholder: https://iitr.ac.in/Departments/Physics%20Department/index.html
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect to see instead? Name the component if you know it (menu, slider, event item, ...).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the page on a phone
+        2. Switch to dark mode
+        3. Scroll to "News and Events"
+    validations:
+      required: true
+  - type: input
+    id: width
+    attributes:
+      label: Screen width
+      description: The width of the window or phone in px, as shown by the browser's phone view, or the phone model.
+      placeholder: 390 px (iPhone 13), 1440 px laptop, ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome on Android 15, Safari on iOS 18, Firefox on Windows 11, ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Theme and language
+      multiple: true
+      options:
+        - Light mode
+        - Dark mode
+        - English page
+        - Hindi page
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Drag images or a video here.
