@@ -1,0 +1,115 @@
+name: Deploy
+
+# Started by hand: Actions > Deploy > Run workflow.
+# Order is enforced: production only accepts code that was deployed to staging first.
+#   staging     loads the `staging` branch onto the staging server
+#   production  loads the `master` branch onto the production server
+# The deploy itself is done by a Jenkins job; this workflow starts it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options:
+          - staging
+          - production
+        default: staging
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: deploy-${{ inputs.target }}
+  cancel-in-progress: false
+
+env:
+  STAGING_JOB: chakra-library-staging
+  PRODUCTION_JOB: chakra-library-prod
+
+jobs:
+  staging:
+    name: Deploy to staging
+    if: inputs.target == 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: staging
+    steps:
+      - name: Start the Jenkins job
+        env:
+          JENKINS_URL: ${{ vars.JENKINS_URL }}
+          JOB: ${{ env.STAGING_JOB }}
+          TOKEN: ${{ secrets.JENKINS_DEPLOY_TOKEN_STAGING }}
+        run: |
+          set -euo pipefail
+          if [ -z "$JENKINS_URL" ] || [ -z "$TOKEN" ]; then
+            echo "::error::Staging deploys are not set up for this repository yet (JENKINS_URL or JENKINS_DEPLOY_TOKEN_STAGING is missing)."
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST \
+            --data-urlencode "job=$JOB" --data-urlencode "token=$TOKEN" \
+            "$JENKINS_URL/buildByToken/build")
+          if [ "$code" != 201 ]; then
+            echo "::error::Jenkins did not accept the deploy (HTTP $code)."
+            exit 1
+          fi
+          {
+            echo "### Staging deploy started"
+            echo "Jenkins job \`$JOB\` is loading the \`staging\` branch (\`${GITHUB_SHA:0:7}\` when this run started)."
+            echo "Jenkins does not report its result here. Check the staging site before deploying to production."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  production:
+    name: Deploy to production
+    if: inputs.target == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check that master was deployed to staging first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          want=$(git rev-parse 'origin/master^{tree}')
+          ok=""
+          while read -r id sha; do
+            [ -n "$id" ] || continue
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // ""')
+            [ "$state" = success ] || continue
+            git cat-file -e "$sha^{commit}" 2>/dev/null || continue
+            if [ "$(git rev-parse "$sha^{tree}")" = "$want" ]; then ok=$sha; break; fi
+          done < <(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=staging&per_page=50" --jq '.[] | "\(.id) \(.sha)"')
+          if [ -z "$ok" ]; then
+            echo "::error::The code on master has not been deployed to staging. Deploy the staging branch to staging, test it, promote staging to master with a merge commit, then run this again."
+            exit 1
+          fi
+          echo "master matches staging deployment ${ok:0:7}"
+      - name: Start the Jenkins job
+        env:
+          JENKINS_URL: ${{ vars.JENKINS_URL }}
+          JOB: ${{ env.PRODUCTION_JOB }}
+          TOKEN: ${{ secrets.JENKINS_DEPLOY_TOKEN_PROD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$JENKINS_URL" ] || [ -z "$TOKEN" ]; then
+            echo "::error::Production deploys are not set up for this repository (JENKINS_URL or JENKINS_DEPLOY_TOKEN_PROD is missing)."
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST \
+            --data-urlencode "job=$JOB" --data-urlencode "token=$TOKEN" \
+            "$JENKINS_URL/buildByToken/build")
+          if [ "$code" != 201 ]; then
+            echo "::error::Jenkins did not accept the deploy (HTTP $code)."
+            exit 1
+          fi
+          {
+            echo "### Production deploy started"
+            echo "Jenkins job \`$JOB\` is loading the \`master\` branch (\`$(git rev-parse --short origin/master)\`)."
+            echo "Jenkins does not report its result here. Run the smoke test on the server to confirm."
+          } >> "$GITHUB_STEP_SUMMARY"
