@@ -14,7 +14,11 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Check the description closes an issue
-        if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-issue') }}
+        # Promotions (staging into master) and history syncs (sync/ branches) close no issue.
+        if: >-
+          ${{ !contains(github.event.pull_request.labels.*.name, 'no-issue')
+          && !(github.head_ref == 'staging' && github.base_ref == 'master')
+          && !startsWith(github.head_ref, 'sync/') }}
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |
