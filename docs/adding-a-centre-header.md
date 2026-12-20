@@ -33,7 +33,7 @@ Header fragments are generated from `headers/`; do not create or edit the HTML b
    - `url` (optional): makes the heading a link. Use the centre's subdomain if it has one, otherwise its `iitr.ac.in/Centres/…` page. If you don't know, leave `url` out — the heading is then plain text, like `header_cra.html`.
    - `hi` (optional): leave it out if there is no Hindi site yet.
 3. Run `npm run headers:build`. It writes `library/html/center_headers/header_<slug>.html` (and the Hindi one). Commit the data change and the generated files together.
-4. Open a PR against `staging` (maintainers adding a real centre). During MergeFest, contributor PRs go to `mergefest` instead; see CONTRIBUTING.md. Keep the commit focused — don't bundle unrelated asset changes.
+4. Open a PR against `staging`; see CONTRIBUTING.md. Keep the commit focused, and don't bundle unrelated asset changes.
 
 **Sibling kinds** follow the same pattern: `headers/data/departments.json` → `department_headers/`, `headers/data/schools.json` → `school_headers/`. The wiring steps below are identical.
 

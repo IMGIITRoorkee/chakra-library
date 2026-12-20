@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-Report security problems privately through GitHub: open the repo's **Security** tab and click **Report a vulnerability**. Only the maintainers can see the report, and you can discuss the fix with them there.
+Report security problems privately through GitHub: open the repo's **Security** tab and click **Report a vulnerability**, or go straight to [the private form](https://github.com/IMGIITRoorkee/chakra-library/security/advisories/new). Only the maintainers can see the report, and you can discuss the fix with them there.
 
 Please don't open a public issue, pull request or discussion about it, and don't post it in a MergeFest group. This library runs on every iitr.ac.in page built with Chakra, so a public report puts real visitors at risk until it's fixed.
 

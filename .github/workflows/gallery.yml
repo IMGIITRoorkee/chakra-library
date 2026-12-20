@@ -2,7 +2,7 @@ name: Component gallery
 
 on:
   push:
-    branches: [mergefest]
+    branches: [staging]
   workflow_dispatch:
 
 permissions:
