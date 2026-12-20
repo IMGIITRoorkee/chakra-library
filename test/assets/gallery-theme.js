@@ -1,7 +1,5 @@
-// Gallery-only light and dark switch. Not part of the library: pages on
-// iitr.ac.in switch themes through contrast_light() and contrast_dark().
-// The choice is kept in localStorage so it follows you between demo pages,
-// and ?theme=dark or ?theme=light in the address overrides it.
+// Gallery-only light/dark switch; live pages use contrast_light() and contrast_dark().
+// The choice persists in localStorage, and ?theme=dark or ?theme=light overrides it.
 (function () {
   var KEY = 'chakra-gallery-theme';
 
