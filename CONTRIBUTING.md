@@ -1,7 +1,7 @@
 # Contributing
 
 This library styles every page of iitr.ac.in built with Chakra: department, centre and school pages, faculty profiles, notices. Thousands of people open them on phones, on old laptops and with screen readers, so think about them when you change something.
-It is part of MergeFest 2026 by IMG, IIT Roorkee.
+Chakra is built and maintained by IMG, IIT Roorkee, and this repo is taking part in MergeFest 2026, IMG's contribution event. If you're here for MergeFest, start with [Taking part in MergeFest](#taking-part-in-mergefest).
 
 Chakra is five repos. This one is the styles and scripts; the others are the [editor](https://github.com/IMGIITRoorkee/chakra-frontend), the [backend](https://github.com/IMGIITRoorkee/chakra-backend), the [transpiler](https://github.com/IMGIITRoorkee/chakra-core) that builds pages from XML, and the [Docker stack](https://github.com/IMGIITRoorkee/chakra-docker) that runs them together. You can work on the library on its own; you only need the [full setup guide](https://github.com/IMGIITRoorkee/chakra-docker#readme) to see a component inside a real Chakra page.
 

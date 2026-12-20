@@ -3,7 +3,7 @@
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 
 The CSS, JavaScript, icons and header/footer HTML behind every page of [iitr.ac.in](https://iitr.ac.in) built with Chakra, IIT Roorkee's content management system.
-A MergeFest 2026 project by IMG, IIT Roorkee: to take part, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Built and maintained by IMG, IIT Roorkee. This repo is taking part in MergeFest 2026, IMG's contribution event: see [how to take part](CONTRIBUTING.md#taking-part-in-mergefest).
 
 Chakra is five repos:
 
