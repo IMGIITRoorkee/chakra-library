@@ -1,7 +1,4 @@
-/* @import url(../variables/colors.css); */
-
 .ui.breadcrumb {
-  /* background-color: var(--black-background); */
   width: fit-content;
 }
 
@@ -19,7 +16,6 @@
 
 .ui.breadcrumb > .ui.link > .link-content {
   padding-right: 0rem;
-  /* color: var(--white) !important; */
 }
 
 .ui.breadcrumb > .divider {
@@ -31,7 +27,6 @@
 .ui.breadcrumb > .divider.arrow {
 }
 .ui.breadcrumb > .divider.slash {
-  /* color: var(--white); */
 }
 
 .ui.breadcrumb > .active {

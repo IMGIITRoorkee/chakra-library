@@ -64,7 +64,6 @@
   overflow: hidden;
   border-radius: 0.25em;
   margin: 0.5rem;
-  /* color: var(--black); */
   border: 1px solid var(--bright-blue);
 }
 .ui.pagination-select {

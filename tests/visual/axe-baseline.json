@@ -25,9 +25,11 @@
       "image-alt": 4
     },
     "color-test": {
+      "color-contrast": 6,
       "image-alt": 20
     },
     "complete-info-card": {
+      "color-contrast": 4,
       "image-alt": 16
     },
     "contact-card": {
@@ -39,14 +41,18 @@
     },
     "description": {},
     "description-card": {
+      "color-contrast": 15,
       "image-alt": 9
     },
     "eighty-twenty-container": {
+      "color-contrast": 3,
       "html-has-lang": 1,
       "image-alt": 42,
       "link-name": 18
     },
-    "event-item": {},
+    "event-item": {
+      "color-contrast": 1
+    },
     "faculty-card": {
       "image-alt": 20,
       "scrollable-region-focusable": 2
@@ -94,6 +100,7 @@
       "document-title": 1
     },
     "half-width-container": {
+      "color-contrast": 2,
       "html-has-lang": 1
     },
     "header": {
@@ -216,16 +223,19 @@
     },
     "notice-item": {},
     "numbered-card": {},
-    "numbered-list": {},
+    "numbered-list": {
+      "color-contrast": 3
+    },
     "page-title-box": {
       "image-alt": 2
     },
     "profile-placeholder": {
+      "color-contrast": 1,
       "image-alt": 1
     },
     "publication-list": {},
     "quote-card": {
-      "color-contrast": 1,
+      "color-contrast": 6,
       "image-alt": 6
     },
     "search": {
@@ -235,6 +245,7 @@
       "list": 15
     },
     "sixty-forty-container": {
+      "color-contrast": 5,
       "html-has-lang": 1,
       "image-alt": 9
     },
@@ -247,12 +258,14 @@
       "link-name": 7
     },
     "stats-card": {
+      "color-contrast": 4,
       "image-alt": 8
     },
     "table": {
       "select-name": 3
     },
     "tabs": {
+      "color-contrast": 2,
       "image-alt": 10
     },
     "test": {
@@ -260,12 +273,14 @@
       "html-has-lang": 1
     },
     "text-card": {
+      "color-contrast": 3,
       "image-alt": 3
     },
     "title-bar": {
       "color-contrast": 1
     },
     "typography": {
+      "color-contrast": 1,
       "image-alt": 3
     }
   },

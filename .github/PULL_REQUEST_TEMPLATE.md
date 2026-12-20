@@ -1,5 +1,5 @@
-<!-- Title: say what this PR does, e.g. "Shrink the event date box on phones". It becomes the commit message, so leave out issue numbers and prefixes like "feat:". -->
-<!-- Base branch: mergefest, never staging. -->
+<!-- Title: say what this PR does, e.g. "Shrink the event date box on phones". Leave out issue numbers and prefixes like "feat:". -->
+<!-- Base branch: `staging`. -->
 
 Closes #
 
@@ -48,10 +48,14 @@ Tested on:
 
 ## Checklist
 
-- [ ] This PR closes exactly one issue, I'm assigned to it, and its base branch is `mergefest`
+- [ ] This PR closes exactly one issue, I'm assigned to it, and its base branch is `staging`
 - [ ] `npm test` passes
 - [ ] The comment check passes: `git ls-files -z '*.js' '*.mjs' '*.sh' '*.py' | xargs -0 python3 .github/scripts/comment_lint.py`
 - [ ] If I changed header templates or data, I ran `npm run headers:build` and committed the regenerated files
 - [ ] I didn't edit any generated header by hand
 - [ ] I checked the bot's screenshots and accessibility report, and explained any change I didn't intend
 - [ ] I've read [CONTRIBUTING.md](https://github.com/IMGIITRoorkee/chakra-library/blob/staging/CONTRIBUTING.md) and filled in every section above
+
+## AI tools used
+
+<!-- Which tools, and for what. "None" is fine. -->

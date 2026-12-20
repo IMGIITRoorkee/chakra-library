@@ -80,7 +80,6 @@
   .ui.image-card {
     width: 17rem;
     height: auto;
-    /* box-shadow: inset 0.125rem 0rem 0.125rem var(--hover-black); */
     border-radius: 0.25rem;
     box-sizing: border-box;
     border: 0.0625rem solid var(--caption-grey);

@@ -15,8 +15,6 @@
       justify-content: space-around;
       flex-wrap: wrap;
       padding-bottom: 0.3rem;
-      /* gap: 4.25rem; */
-      /* padding: 2.625rem 9.875rem 1.125rem; */
   }
   .ui.complete-info-card > .flex > .info {
       padding-top: 0.3rem;

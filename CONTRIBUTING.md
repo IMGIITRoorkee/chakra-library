@@ -1,13 +1,36 @@
 # Contributing
 
 This library styles every page of iitr.ac.in built with Chakra: department, centre and school pages, faculty profiles, notices. Thousands of people open them on phones, on old laptops and with screen readers, so think about them when you change something.
-It is part of MergeFest 2026 by IMG, IIT Roorkee.
+Chakra is built and maintained by IMG, IIT Roorkee, and this repo is taking part in MergeFest 2026, IMG's contribution event. If you're here for MergeFest, start with [Taking part in MergeFest](#taking-part-in-mergefest).
 
-## The one rule that matters most
+Chakra is five repos. This one is the styles and scripts; the others are the [editor](https://github.com/IMGIITRoorkee/chakra-frontend), the [backend](https://github.com/IMGIITRoorkee/chakra-backend), the [transpiler](https://github.com/IMGIITRoorkee/chakra-core) that builds pages from XML, and the [Docker stack](https://github.com/IMGIITRoorkee/chakra-docker) that runs them together. You can work on the library on its own; you only need the [full setup guide](https://github.com/IMGIITRoorkee/chakra-docker#readme) to see a component inside a real Chakra page.
 
-**Open every pull request against the `mergefest` branch, never `staging`.**
+## Taking part in MergeFest
 
-`staging` is live: anything merged there is on iitr.ac.in within about a minute, with no build step in between. Maintainers check the pull requests merged into `mergefest` and move them to `staging` in batches once a week. If you open one against `staging` by mistake, click **Edit** next to its title and change the base to `mergefest`.
+1. **Register** on <https://mergefest.channeli.in> with your GitHub username and your year. The bot only lets registered people claim issues, and it picks up new registrations within a few minutes.
+2. **Pick an issue** labelled [easy](https://github.com/IMGIITRoorkee/chakra-library/labels/easy), [medium](https://github.com/IMGIITRoorkee/chakra-library/labels/medium) or [hard](https://github.com/IMGIITRoorkee/chakra-library/labels/hard) that has no assignee. An issue can be claimed only if it has exactly one of these labels.
+3. **Comment `/claim`** on it. The bot assigns it to you if the rules below allow it, or replies with the reason it can't. Comment `/unclaim` to give it back.
+4. **Open a pull request** that closes it before the claim runs out. A draft pull request counts, so open one early.
+
+| | Easy | Medium | Hard |
+| --- | --- | --- | --- |
+| Who can claim | 1st years | 1st and 2nd years | 1st and 2nd years |
+| Points on merge | 15 | 30 | 60 |
+| Most per person in this repo | 3 | 5 | no limit |
+| Claim released if no pull request within | 1 day | 2 days | 4 days |
+
+- You can hold at most 2 open issues in this repo and 4 across all MergeFest repos at once. A slot frees up when your pull request is merged, when you `/unclaim`, or when the claim runs out.
+- Issues labelled [newcomer](https://github.com/IMGIITRoorkee/chakra-library/labels/newcomer) are kept for first-timers: you can claim one only if you have no merged pull request in MergeFest yet and hold no other issue.
+- Found a real problem? Open an issue. Once a maintainer labels it, you can claim it even at your limit, and it doesn't count toward the limits. The year rule still applies.
+- Points go to the author of the merged pull request for each issue it closes that is assigned to them.
+
+The full rules are at <https://mergefest.channeli.in>.
+
+## Base branch
+
+Open every pull request against `staging`.
+
+`staging` is live: anything merged there is on iitr.ac.in within about a minute, with no build step in between. That's why every pull request needs screenshots, a passing CI and a maintainer's approval before it's merged.
 
 ## Setup
 
@@ -38,21 +61,17 @@ npm test
 
 CI runs it too, along with the checks in [Code style](#code-style).
 
-## Picking an issue
+## Working on an issue
 
-Issues are labelled `easy`, `medium` and `hard`. If this is your first time here, start with an easy one.
-
-Comment on an open issue to ask for it, and wait to be assigned before starting. If the issue asks for a proposal, post your plan as a comment first and wait for a maintainer to agree.
+Claim the issue first (see [Taking part in MergeFest](#taking-part-in-mergefest)) and start once you're assigned. If the issue asks for a proposal, post your plan as a comment first and wait for a maintainer to agree.
 
 Each issue ends with "Done when", what has to work before it's merged, and "Attach", what to put in the pull request to show it.
 
-Follow the MergeFest rules at <https://mergefest.channeli.in>.
-
-Start each issue on a new branch from an up-to-date `mergefest`:
+Start each issue on a new branch from an up-to-date `staging`:
 
 ```sh
 git fetch upstream
-git checkout -b event-item-mobile upstream/mergefest
+git switch -c event-item-mobile upstream/staging
 ```
 
 ## Proof
@@ -111,10 +130,11 @@ git ls-files -z '*.js' '*.mjs' '*.sh' '*.py' | xargs -0 python3 .github/scripts/
 
 ## Commits and pull requests
 
-- One issue per pull request, from a branch in your fork, against `mergefest`.
-- The pull request must close that issue (`Closes #12`), and you must be assigned to it.
+- One issue per pull request, from a branch in your fork, against `staging`.
+- The pull request must close that issue (`Closes #12` in the description), and you must be assigned to it. The `Linked issue` check fails without it.
 - Commit messages are one line in the imperative, saying what the commit does: "Shrink the event date box on phones", not "fixed css" or "feat(event): updates".
-- The pull request title follows the same rule. Maintainers squash-merge, so it becomes the commit message: leave out issue numbers and prefixes like `feat:`.
+- The pull request title follows the same rule: leave out issue numbers and prefixes like `feat:`.
+- Maintainers merge with a merge commit, so every commit in your branch ends up in `staging`. Keep them tidy, and squash "fix typo" commits into the one they fix before asking for review.
 - If it isn't finished yet, open it as a draft.
 - Fill in every section of the pull request template.
 
@@ -122,15 +142,24 @@ git ls-files -z '*.js' '*.mjs' '*.sh' '*.py' | xargs -0 python3 .github/scripts/
 
 Every pull request needs, before it can be merged:
 
-- **CI passing**: unit tests, comment style, JavaScript syntax, fragment checks, copy-paste detection, and the visual and accessibility checks.
-- **Approval from a maintainer** listed in [`.github/CODEOWNERS`](.github/CODEOWNERS), or two for changes to `library/javascript/`.
+- **CI passing**: unit tests, comment style, JavaScript syntax, fragment checks, copy-paste detection, the linked issue, and the visual and accessibility checks.
+- **Approval from a maintainer** from [`.github/CODEOWNERS`](.github/CODEOWNERS) (the IMG CMS team, who are asked to review automatically), or two for changes to `library/javascript/`.
 
 Reviewers may ask for changes. Push new commits to the same branch instead of opening a new pull request, reply to every comment, and resolve a conversation only once you've dealt with it. A new push dismisses earlier approvals, so ask for a re-review when you're done.
 
 ## Don'ts
 
 - Don't open a public issue or pull request for a security problem. Follow [SECURITY.md](SECURITY.md).
+- Don't run scanners or load tests against iitr.ac.in. Test on your own copy.
 - Don't change anything in `service/`. It runs the deploy server and only maintainers work on it.
 - Don't edit generated headers by hand (see [Headers](#headers)).
 - Don't add frameworks, CDNs or a build step to the library, and ask on the issue before adding any npm package.
 - Don't add photos of people, or anything not already published on iitr.ac.in, to the gallery. Use placeholder images from `test/assets/`.
+
+## Code of conduct
+
+Be kind, especially to people opening their first pull request. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## AI tools
+
+You can use AI tools, but say which ones in the pull request, and be ready to explain every line of your code.
