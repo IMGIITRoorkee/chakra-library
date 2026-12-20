@@ -3,7 +3,6 @@
   margin-left: auto;
   margin-right: auto;
   border-bottom: 1px solid var(--black);
-  /* padding-bottom: 15px; */
   display: flex;
   flex-direction: column;
   position: relative;
@@ -314,8 +313,6 @@
 
   .logo-link {
     width: 40px;
-    /* margin-right: -600px;
-   */
   }
 }
 

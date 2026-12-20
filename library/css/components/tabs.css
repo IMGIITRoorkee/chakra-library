@@ -1,6 +1,5 @@
 .ui.tabs-container {
   width: calc(100% - 60px);
-  /* padding: 30px; */
 }
 
 .ui.tabs-container.primary > .tabs {
@@ -29,9 +28,6 @@
   -webkit-box-sizing: border-box;
   overflow-x: auto;
 }
-/* .ui.tabs-container.secondary.inverted > .tabs {
-    border-bottom: 2px solid var(--white);
-} */
 .ui.tabs-container.primary > .tabs > .tab {
   padding: 1rem 2rem 1rem 2rem;
   text-transform: uppercase;

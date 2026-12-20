@@ -3,7 +3,6 @@
   font-weight: 500;
   font-size: 1.5rem;
   text-transform: uppercase;
-  /* padding: 1.25rem 0; */
   letter-spacing: 0.0625rem;
   line-height: 1.5rem;
   font-family: var(--font-lato);
@@ -13,7 +12,6 @@
   font-weight: 500;
   font-size: 1.5rem;
   text-transform: uppercase;
-  /* padding: 1.25rem 0; */
   letter-spacing: 0.0625rem;
   line-height: 1.5rem;
   font-family: var(--font-lato);
@@ -21,11 +19,9 @@
 
 .ui.inverted.section-heading {
   color: var(--white);
-  /* background-image: var(--gradient-blue); */
   font-weight: 500;
   font-size: 1.5rem;
   text-transform: uppercase;
-  /* padding: 1.25rem 0; */
   letter-spacing: 0.0625rem;
   line-height: 1.5rem;
 }
@@ -37,7 +33,6 @@
   color: var(--section-blue);
   font-weight: 600;
   font-size: 1.25rem;
-  /* padding: 1.25rem 0; */
   line-height: 1.5rem;
 }
 
@@ -55,39 +50,31 @@
   line-height: 1.3rem;
   color: var(--black);
   font-size: 1.25rem;
-  /* padding: 1.25rem 0; */
 }
 .ui.sub-heading-blue {
   line-height: 1.3rem;
   color: var(--bright-blue);
   font-size: 1.25rem;
-  /* padding: 1.25rem 0; */
 }
 
 .ui.inverted.sub-heading {
   line-height: 1.3rem;
   color: var(--white);
-  /* background-image: var(--gradient-blue); */
   font-size: 1.25rem;
-  /* padding: 1.25rem 0; */
 }
 
 .ui.one-liner-captions {
   color: var(--caption-grey);
   line-height: 1.2rem;
-  /* padding: 1rem 0; */
 }
 
 .ui.inverted.one-liner-captions {
   color: var(--very-gery-blue);
-  /* background-image: var(--gradient-blue); */
   line-height: 1.2rem;
-  /* padding: 1rem 0; */
 }
 
 .ui.intro-text {
   color: var(--grey);
-  /* padding: 1rem 0; */
   line-height: 1.2rem;
 }
 .ui.intro-text[onclick^="window"]:hover {
@@ -98,8 +85,6 @@
 }
 .ui.inverted.intro-text {
   color: var(--light-grey);
-  /* background-image: var(--gradient-blue); */
-  /* padding: 1rem 0; */
   line-height: 1.2rem;
 }
 

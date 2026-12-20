@@ -40,10 +40,6 @@
     vertical-align: middle;
 }
 
-/* .ui.accordion>.item>.ui.one-liner-captions {
-    padding: 20px 10px 20px 10px;
-    display: none;
-} */
 
 .ui.accordion>.divider {
     width: 100%;
@@ -55,7 +51,3 @@
 .ui.accordion > .divider.inverted {
     background-color: var(--white);
 }
-/* 
-.ui.accordion>.category.gray {
-    background-color: var(--light-grey);
-} */
