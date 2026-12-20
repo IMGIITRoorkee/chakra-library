@@ -1,5 +1,5 @@
 # Maintainers. Branch protection requires one of them to approve every pull request.
-* @IMGIITRoorkee/cms
+* @rtb-12 @Bhavi-1266 @APT-KK @sommye-ctr
 
 # Scripts here run on every institute page, so changes to them need two approvals.
-/library/javascript/ @IMGIITRoorkee/cms
+/library/javascript/ @rtb-12 @Bhavi-1266 @APT-KK @sommye-ctr
