@@ -80,7 +80,7 @@ At the end it lists any text file that still contains `cmsredesign.channeli.in`.
 
 `--base` must match the path the site is served from. For a project site at `https://<owner>.github.io/<repo>/` that is `/<repo>/`. Use `/` for a custom domain or a `<owner>.github.io` repository.
 
-The workflow `.github/workflows/gallery.yml` runs this build on every push to the `mergefest` branch (or by hand from the Actions tab) and deploys it to GitHub Pages. A maintainer must set **Settings → Pages → Source** to **GitHub Actions** once.
+The workflow `.github/workflows/gallery.yml` runs this build on every push to the `staging` branch (or by hand from the Actions tab) and deploys it to GitHub Pages. A maintainer must set **Settings → Pages → Source** to **GitHub Actions** once.
 
 To check a build under a sub-path locally, serve the folder that contains it:
 
