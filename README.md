@@ -1,19 +1,6 @@
 # chakra-library
 
-[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
-
 The CSS, JavaScript, icons and header/footer HTML behind every page of [iitr.ac.in](https://iitr.ac.in) built with Chakra, IIT Roorkee's content management system.
-Built and maintained by IMG, IIT Roorkee. This repo is taking part in MergeFest 2026, IMG's contribution event: see [how to take part](CONTRIBUTING.md#taking-part-in-mergefest).
-
-Chakra is five repos:
-
-| Repo | What it is |
-| --- | --- |
-| [chakra-frontend](https://github.com/IMGIITRoorkee/chakra-frontend) | The editor (Next.js) where departments build and publish their pages |
-| [chakra-backend](https://github.com/IMGIITRoorkee/chakra-backend) | The API (Django): page data, publishing, file manager, sign-in |
-| [chakra-core](https://github.com/IMGIITRoorkee/chakra-core) | The transpiler (Scala) that turns a page's XML into static HTML |
-| [chakra-library](https://github.com/IMGIITRoorkee/chakra-library) | This repo: the styles, scripts and fragments every page loads |
-| [chakra-docker](https://github.com/IMGIITRoorkee/chakra-docker) | The Docker stack, and the [setup guide](https://github.com/IMGIITRoorkee/chakra-docker#readme) for running all of Chakra locally |
 
 Pages made in Chakra don't bundle their own styles. Each one loads them from this repo, as it is served at `https://cmsredesign.channeli.in/library/...`, so a change here shows up on every department, centre and school page at once.
 
@@ -53,12 +40,11 @@ Run the checks with `npm test`.
 3. CSS and JavaScript changes reach every page straight away, the next time a browser loads it.
 4. Header, footer and menu fragments are copied into a page when Chakra builds it, so a page only shows a new fragment after it is published again.
 
-Because `staging` is live, every pull request needs screenshots, passing checks and a maintainer's approval before it is merged. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Because `staging` is live, outside contributions go to the `mergefest` branch first. Maintainers check them and move them to `staging` in batches. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Docs
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to take part in MergeFest, set up and open a pull request
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): how we treat each other
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to pick an issue, set up and open a pull request
 - [docs/local-development.md](docs/local-development.md): running the gallery locally
 - [docs/headers.md](docs/headers.md): how department, centre and school headers are generated
 - [docs/adding-a-centre-header.md](docs/adding-a-centre-header.md): wiring a new header into Chakra
