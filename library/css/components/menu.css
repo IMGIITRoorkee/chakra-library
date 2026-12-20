@@ -253,7 +253,7 @@ div.flexbox .menuItem {
     margin-left: 10px;
   }
   div.flexbox > .menuItem > ul div > ul.parentVisible > div > a {
-    font-family: Segoe UI;
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
     font-style: normal;
     font-weight: normal;
     font-size: 13px;

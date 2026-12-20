@@ -6,6 +6,7 @@ import hmac
 import os
 import sys
 import tempfile
+import unittest
 
 SECRET = 'topsecret'
 BODY = b'{"ref": "refs/heads/staging"}'
@@ -33,27 +34,67 @@ def sign(algorithm, prefix, body=BODY, secret=SECRET):
     return prefix + hmac.new(secret.encode(), body, algorithm).hexdigest()
 
 
-def main():
-    github = load_module()
-    matches = github.signature_matches
-    sha1 = sign(hashlib.sha1, 'sha1=')
-    sha256 = sign(hashlib.sha256, 'sha256=')
+github = load_module()
+SHA1 = sign(hashlib.sha1, 'sha1=')
+SHA256 = sign(hashlib.sha256, 'sha256=')
 
-    assert matches(SECRET, BODY, {'X-Hub-Signature': sha1})
-    assert matches(SECRET, BODY, {'X-Hub-Signature-256': sha256})
 
-    # The SHA-256 header wins when present, so a good SHA-1 must not rescue a bad SHA-256.
-    assert not matches(SECRET, BODY, {'X-Hub-Signature-256': 'sha256=' + '0' * 64,
-                                      'X-Hub-Signature': sha1})
+class SignatureMatchesTest(unittest.TestCase):
+    def matches(self, headers, body=BODY, secret=SECRET):
+        return github.signature_matches(secret, body, headers)
 
-    assert not matches(SECRET, BODY, {'X-Hub-Signature': 'sha1=' + '0' * 40})
-    assert not matches(SECRET, BODY, {'X-Hub-Signature': sha1[:-1]})
-    assert not matches(SECRET, b'tampered', {'X-Hub-Signature': sha1})
-    assert not matches('wrongsecret', BODY, {'X-Hub-Signature': sha1})
-    assert not matches(SECRET, BODY, {})
+    def test_accepts_valid_sha256(self):
+        self.assertTrue(self.matches({'X-Hub-Signature-256': SHA256}))
 
-    print('signature_matches: 8 checks pass')
+    def test_accepts_github_sending_both_headers(self):
+        self.assertTrue(self.matches({'X-Hub-Signature-256': SHA256, 'X-Hub-Signature': SHA1}))
+
+    def test_refuses_sha1_only(self):
+        self.assertFalse(self.matches({'X-Hub-Signature': SHA1}))
+
+    def test_good_sha1_does_not_rescue_bad_sha256(self):
+        self.assertFalse(self.matches({'X-Hub-Signature-256': 'sha256=' + '0' * 64, 'X-Hub-Signature': SHA1}))
+
+    def test_refuses_truncated_signature(self):
+        self.assertFalse(self.matches({'X-Hub-Signature-256': SHA256[:-1]}))
+
+    def test_refuses_tampered_body(self):
+        self.assertFalse(self.matches({'X-Hub-Signature-256': SHA256}, body=b'tampered'))
+
+    def test_refuses_wrong_secret(self):
+        self.assertFalse(self.matches({'X-Hub-Signature-256': SHA256}, secret='wrongsecret'))
+
+    def test_refuses_missing_header(self):
+        self.assertFalse(self.matches({}))
+
+    def test_refuses_non_ascii_header_without_raising(self):
+        self.assertFalse(self.matches({'X-Hub-Signature-256': 'sha256=\u00e9' * 8}))
+
+    def test_uses_constant_time_compare(self):
+        calls = []
+        original = github.hmac.compare_digest
+
+        def spy(a, b):
+            calls.append((a, b))
+            return original(a, b)
+
+        github.hmac.compare_digest = spy
+        try:
+            self.matches({'X-Hub-Signature-256': SHA256})
+        finally:
+            github.hmac.compare_digest = original
+        self.assertEqual(len(calls), 1)
+
+
+class WebhookRouteTest(unittest.TestCase):
+    def test_sha1_only_delivery_is_rejected_before_any_pull(self):
+        body = b'payload=%7B%22ref%22%3A%22refs%2Fheads%2Fstaging%22%7D'
+        response = github.app.test_client().post(
+            '/', data=body, content_type='application/x-www-form-urlencoded',
+            headers={'X-Hub-Signature': sign(hashlib.sha1, 'sha1=', body=body)})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.get_data(as_text=True), 'Invalid Signature')
 
 
 if __name__ == '__main__':
-    main()
+    unittest.main(verbosity=2)

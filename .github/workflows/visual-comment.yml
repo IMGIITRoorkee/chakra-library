@@ -1,0 +1,77 @@
+name: Visual checks comment
+
+# Runs from the default branch with a write token, so it never checks out or runs PR
+# code: it only reads the small artifact and treats its contents as untrusted text.
+on:
+  workflow_run:
+    workflows: ["Visual checks"]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download comment data
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: visual-comment
+          path: ${{ runner.temp }}/visual-comment
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Post or update the PR comment
+        if: steps.download.outcome == 'success'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        env:
+          DATA_DIR: ${{ runner.temp }}/visual-comment
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const MARKER = '<!-- chakra-visual-checks -->';
+            const readSmall = (name, limit) => {
+              const file = path.join(process.env.DATA_DIR, name);
+              const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+              if (!stat || !stat.isFile() || stat.size > limit) return null;
+              return fs.readFileSync(file, 'utf8');
+            };
+
+            const raw = (readSmall('pr-number', 32) ?? '').trim();
+            if (!/^[1-9][0-9]{0,9}$/.test(raw)) {
+              core.setFailed('Artifact does not hold a valid PR number.');
+              return;
+            }
+            const number = Number(raw);
+            const { owner, repo } = context.repo;
+
+            // The number comes from the PR's run, so only trust it if that PR is at the run's commit.
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            if (pr.head.sha !== process.env.HEAD_SHA) {
+              core.info(`PR #${number} is at ${pr.head.sha}, run was for ${process.env.HEAD_SHA}; not commenting.`);
+              return;
+            }
+
+            let summary = readSmall('summary.md', 60000);
+            if (summary === null) {
+              summary = `The visual checks finished with \`${process.env.CONCLUSION}\` but wrote no summary. See the run log.`;
+            }
+            summary = summary.split(MARKER).join('').replace(/@(?=[A-Za-z0-9_-])/g, '@\u200b').trim();
+            const body = `${MARKER}\n${summary}\n\n[Workflow run](${process.env.RUN_URL}) · commit ${process.env.HEAD_SHA.slice(0, 7)}`;
+
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number, per_page: 100 });
+            const mine = comments.find((c) => c.user?.login === 'github-actions[bot]' && c.body?.includes(MARKER));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+            }

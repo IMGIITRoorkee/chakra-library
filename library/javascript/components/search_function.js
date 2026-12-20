@@ -1,5 +1,30 @@
 var search_input = document.getElementById('search-input');
 
+var DEFAULT_SEARCH_ENDPOINT = 'https://elastic.channeli.in/xmlpages-000001/_search';
+var SEARCH_QUERY_MAX_LENGTH = 200;
+var HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
+}
+
+// Result links come from the index, so anything but http(s) is dropped to stop javascript: URLs.
+function safeLink(value) {
+  try {
+    var link = new URL(String(value == null ? '' : value).trim(), document.baseURI);
+    if (link.protocol === 'http:' || link.protocol === 'https:') return link.href;
+  } catch (e) {
+    return '#';
+  }
+  return '#';
+}
+
+// typeof check so an element with that id (DOM clobbering) cannot redirect searches.
+function searchEndpoint() {
+  var override = window.CHAKRA_SEARCH_ENDPOINT;
+  return typeof override === 'string' && override ? override : DEFAULT_SEARCH_ENDPOINT;
+}
+
 var startPageNumber = 1;
 var currPageListId;
 var previousPageListId;
@@ -19,10 +44,10 @@ if (search_input != null) {
   });
   function search(words, currentPageID) {
     const PAGINATION_LIMIT = 10;
+    words = String(words).slice(0, SEARCH_QUERY_MAX_LENGTH);
     if (startPageNumber === currentPageID && currentPageID != 1) {
       startPageNumber -= 1;
     }
-    const URL = `https://elastic.channeli.in/xmlpages-000001/_search`;
     let data = {
       sort: [
         {
@@ -34,21 +59,20 @@ if (search_input != null) {
       size: PAGINATION_LIMIT,
       from: (currentPageID - 1) * PAGINATION_LIMIT,
       query: {
-        query_string: {
-          default_field: 'search_keywords',
+        simple_query_string: {
+          fields: ['search_keywords'],
           query: words,
         },
       },
     };
-    let headers = new Headers();
-    headers.append('Content-Type', 'application/json');
-    headers.append('Accept', 'application/json');
-    headers.append('Origin', 'elastic.channeli.in');
-    fetch(URL, {
+    fetch(searchEndpoint(), {
       mode: 'cors',
-      credentials: 'include',
+      credentials: 'omit',
       method: 'POST',
-      headers: headers,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(data),
     })
       .then((data) => {
@@ -76,7 +100,7 @@ if (search_input != null) {
           </div>`;
           document.body.appendChild(searchResult);
         } else {
-          list_html = '';
+          let list_html = '';
           const { hits } = res;
           let { hits: pages } = hits;
           pages = pages.map((e) => e._source);
@@ -85,14 +109,14 @@ if (search_input != null) {
               `<div class="publicationListItem">
                     <div class="title-bar">
                     <div class="ui intro-text">` +
-              pages[page].title +
+              escapeHtml(pages[page].title) +
               `</div>
                     <a href=` +
-              `"${pages[page].page_link}"` +
+              `"${escapeHtml(safeLink(pages[page].page_link))}"` +
               ` class="ui button" target='_blank'>View</a>
                     </div>
                     <div class="ui intro-text">` +
-              pages[page].description +
+              escapeHtml(pages[page].description) +
               `</div>
                     <hr>
                     </div>`;
@@ -101,7 +125,7 @@ if (search_input != null) {
           searchResult.innerHTML =
             `<div class="ui full-width-container" style="max-height: 75vh; overflow-y: auto;">
                 <div class="ui section-heading">
-                  Showing search results for <span style="color:rgba(26, 118, 187, 0.87)">${words}</span>
+                  Showing search results for <span style="color:rgba(26, 118, 187, 0.87)">${escapeHtml(words)}</span>
                 </div>
                 <div class="ui publication-list" id="paginated-list" style="overflow:auto;">` +
             list_html +
@@ -121,8 +145,7 @@ if (search_input != null) {
                     </button>
                 </nav>
                 </div>
-                </div>
-                <script  src="https://cmsredesign.channeli.in/library/javascript/components/publication-list.js"></script>`;
+                </div>`;
 
           document.body.appendChild(searchResult);
           const paginationNumbers =

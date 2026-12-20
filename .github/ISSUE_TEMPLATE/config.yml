@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/IMGIITRoorkee/chakra-library/security/policy
+    about: Don't open a public issue. Report it privately as described in SECURITY.md.
+  - name: MergeFest rules and help
+    url: https://mergefest.channeli.in
+    about: How MergeFest works, points and deadlines.

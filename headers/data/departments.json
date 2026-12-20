@@ -1,0 +1,97 @@
+{
+  "applied": {
+    "en": { "name": "DEPARTMENT OF APPLIED MATHEMATICS AND SCIENTIFIC COMPUTING", "url": "https://ase.iitr.ac.in", "template": "centre" },
+    "hi": { "name": "अनुप्रयुक्त गणित और वैज्ञानिक कंप्यूटिंग विभाग", "url": "https://ase.iitr.ac.in/Hindi/" }
+  },
+  "archi": {
+    "en": { "name": "DEPARTMENT OF ARCHITECTURE AND PLANNING", "url": "https://ar.iitr.ac.in" },
+    "hi": { "name": "वास्तुकला और योजना विभाग", "url": "https://ar.iitr.ac.in/Hindi/" }
+  },
+  "bio": {
+    "en": { "name": "DEPARTMENT OF BIOSCIENCES AND BIOENGINEERING", "url": "https://bt.iitr.ac.in" },
+    "hi": { "name": "जैव विज्ञान और जैव इंजीनियरिंग विभाग", "url": "https://bt.iitr.ac.in/Hindi/" }
+  },
+  "chemical": {
+    "en": { "name": "DEPARTMENT OF CHEMICAL ENGINEERING", "url": "https://ch.iitr.ac.in" },
+    "hi": { "name": "रासायनिक अभियांत्रिकी विभाग", "url": "https://ch.iitr.ac.in/Hindi/" }
+  },
+  "chemistry": {
+    "en": { "name": "DEPARTMENT OF CHEMISTRY", "url": "https://cy.iitr.ac.in" },
+    "hi": { "name": "रसायनिकी विभाग", "url": "https://cy.iitr.ac.in/Hindi/" }
+  },
+  "civil": {
+    "en": { "name": "DEPARTMENT OF CIVIL ENGINEERING" },
+    "hi": { "name": "सिविल इंजीनियरिंग विभाग" }
+  },
+  "climatology": {
+    "en": { "name": "CLIMATOLOGY LAB", "url": "https://climatologylab.iitr.ac.in" }
+  },
+  "cse": {
+    "en": { "name": "DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING", "url": "https://cse.iitr.ac.in" },
+    "hi": { "name": "कंप्यूटर विज्ञान इंजीनियरिंग विभाग", "url": "https://cse.iitr.ac.in/Hindi/" }
+  },
+  "design": {
+    "en": { "name": "DEPARTMENT OF DESIGN", "url": "https://dod.iitr.ac.in" },
+    "hi": { "name": "डिजाइन विभाग", "url": "https://dod.iitr.ac.in/Hindi/" }
+  },
+  "earthquake": {
+    "en": { "name": "DEPARTMENT OF EARTHQUAKE ENGINEERING", "url": "https://eq.iitr.ac.in" },
+    "hi": { "name": "भूकंप इंजीनियरिंग विभाग", "url": "https://eq.iitr.ac.in/Hindi/" }
+  },
+  "earthsciences": {
+    "en": { "name": "DEPARTMENT OF EARTH SCIENCES", "url": "https://es.iitr.ac.in" },
+    "hi": { "name": "पृथ्वी विज्ञान विभाग", "url": "https://es.iitr.ac.in/Hindi/" }
+  },
+  "ece": {
+    "en": { "name": "DEPARTMENT OF ELECTRONICS AND COMMUNICATION", "extraLogo": { "src": "https://cmsredesign.channeli.in/library/assets/images/ece_header.png", "alt": "ECE Department logo" } },
+    "hi": { "name": "इलेक्ट्रॉनिक्स और संचार विभाग", "extraLogo": { "src": "https://cmsredesign.channeli.in/library/assets/images/ece_header.png", "alt": "ECE Department logo" } }
+  },
+  "electrical": {
+    "en": { "name": "DEPARTMENT OF ELECTRICAL ENGINEERING", "url": "https://ee.iitr.ac.in" },
+    "hi": { "name": "विद्युतीय अभियांत्रिकी विभाग", "url": "https://ee.iitr.ac.in/Hindi/" }
+  },
+  "humanities": {
+    "en": { "name": "DEPARTMENT OF HUMANITIES AND SOCIAL SCIENCES", "url": "https://hs.iitr.ac.in" },
+    "hi": { "name": "मानविकी और सामाजिक विज्ञान विभाग", "url": "https://hs.iitr.ac.in/Hindi/" }
+  },
+  "hydro": {
+    "en": { "name": "DEPARTMENT OF HYDRO AND RENEWABLE ENERGY", "url": "https://hre.iitr.ac.in" },
+    "hi": { "name": "जल और नवीकरणीय ऊर्जा विभाग", "url": "https://hre.iitr.ac.in/Hindi/" }
+  },
+  "hydrology": {
+    "en": { "name": "DEPARTMENT OF HYDROLOGY", "url": "https://hy.iitr.ac.in" },
+    "hi": { "name": "जल विज्ञान विभाग", "url": "https://hy.iitr.ac.in/Hindi/" }
+  },
+  "management": {
+    "en": { "name": "DEPARTMENT OF MANAGEMENT STUDIES", "url": "https://doms.iitr.ac.in" },
+    "hi": { "name": "प्रबंधन अध्ययन विभाग", "url": "https://doms.iitr.ac.in/Hindi/" }
+  },
+  "maths": {
+    "en": { "name": "DEPARTMENT OF MATHEMATICS", "url": "https://ma.iitr.ac.in" },
+    "hi": { "name": "गणित विभाग", "url": "https://ma.iitr.ac.in/Hindi/" }
+  },
+  "mech": {
+    "en": { "name": "DEPARTMENT OF MECHANICAL AND INDUSTRIAL ENGINEERING", "url": "https://me.iitr.ac.in" },
+    "hi": { "name": "यांत्रिक और औद्योगिक इंजीनियरिंग विभाग", "url": "https://me.iitr.ac.in/Hindi/" }
+  },
+  "meta": {
+    "en": { "name": "DEPARTMENT OF METALLURGICAL AND MATERIALS ENGINEERING", "url": "https://mt.iitr.ac.in" },
+    "hi": { "name": "धातुकर्म और सामग्री इंजीनियरिंग विभाग", "url": "https://mt.iitr.ac.in/Hindi/" }
+  },
+  "paper": {
+    "en": { "name": "DEPARTMENT OF PAPER AND PACKAGING TECHNOLOGY", "url": "https://dpt.iitr.ac.in" },
+    "hi": { "name": "कागज प्रौद्योगिकी विभाग", "url": "https://dpt.iitr.ac.in/Hindi/" }
+  },
+  "physics": {
+    "en": { "name": "DEPARTMENT OF PHYSICS", "url": "https://ph.iitr.ac.in" },
+    "hi": { "name": "भौतिकी विभाग", "url": "https://ph.iitr.ac.in/Hindi/" }
+  },
+  "polymer": {
+    "en": { "name": "DEPARTMENT OF POLYMER AND PROCESS ENGINEERING", "url": "https://ppe.iitr.ac.in" },
+    "hi": { "name": "पॉलिमर और प्रक्रिया इंजीनियरिंग विभाग", "url": "https://ppe.iitr.ac.in/Hindi/" }
+  },
+  "water": {
+    "en": { "name": "DEPARTMENT OF WATER RESOURCES DEVELOPMENT AND MANAGEMENT", "url": "https://wr.iitr.ac.in" },
+    "hi": { "name": "जल संसाधन विकास और प्रबंधन विभाग", "url": "https://wr.iitr.ac.in/Hindi/" }
+  }
+}

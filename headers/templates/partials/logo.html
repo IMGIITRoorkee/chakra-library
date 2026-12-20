@@ -1,0 +1,27 @@
+<div class="logo-header">
+  {{#extraLogo}}
+  <div class="logo-link" style="display: flex; align-items: center; gap: 20px; width: auto;">
+    <a href="{{homeUrl}}" class="link-content">
+      <img
+        src="https://cmsredesign.channeli.in/library/assets/images/IITR_Logo.svg"
+        alt="IIT Roorkee logo"
+        style="height: 70px; width: auto;"
+    /></a>
+    <img
+      src="{{src}}"
+      alt="{{alt}}"
+      style="height: 70px; width: auto;"
+    />
+  </div>
+  {{/extraLogo}}
+  {{^extraLogo}}
+  <div class="logo-link">
+    <a href="{{homeUrl}}" class="link-content">
+      <img
+        src="https://cmsredesign.channeli.in/library/assets/images/IITR_Logo.svg"
+        alt="IIT Roorkee logo"
+        width="100%"
+    /></a>
+  </div>
+  {{/extraLogo}}
+{{{spacerLine}}}</div>

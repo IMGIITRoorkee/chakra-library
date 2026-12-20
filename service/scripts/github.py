@@ -25,14 +25,10 @@ app = Flask(__name__)
 
 
 def signature_matches(shared_secret, body, headers):
-    """Compare the webhook signature in constant time, preferring SHA-256 over the deprecated SHA-1 header."""
-    sent = headers.get('X-Hub-Signature-256')
-    if sent:
-        expected = 'sha256=' + hmac.new(shared_secret.encode(), body, hashlib.sha256).hexdigest()
-    else:
-        sent = headers.get('X-Hub-Signature') or ''
-        expected = 'sha1=' + hmac.new(shared_secret.encode(), body, hashlib.sha1).hexdigest()
-    return hmac.compare_digest(expected, sent)
+    """Check X-Hub-Signature-256 in constant time; GitHub sends it on every signed delivery, so SHA-1 is refused."""
+    sent = headers.get('X-Hub-Signature-256') or ''
+    expected = 'sha256=' + hmac.new(shared_secret.encode(), body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected.encode(), sent.encode())
 
 
 @app.route('/', methods=['POST'])
