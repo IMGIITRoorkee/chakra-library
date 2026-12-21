@@ -268,7 +268,12 @@ export function headerFiles(root = DEFAULT_ROOT) {
   return files.sort();
 }
 
-// Lists generated files whose bytes differ from the render, and files in the
+// Git can check out LF text files with CRLF on Windows.
+function readGenerated(file) {
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
+// Lists generated files whose content differs from the render, and files in the
 // header folders that are neither generated nor listed as hand-maintained.
 export function check(root = DEFAULT_ROOT) {
   const { config } = loadConfig(root);
@@ -277,7 +282,7 @@ export function check(root = DEFAULT_ROOT) {
   for (const { out, content } of results) {
     const file = path.join(root, out);
     if (!fs.existsSync(file)) stale.push({ out, reason: 'missing' });
-    else if (!fs.readFileSync(file).equals(Buffer.from(content, 'utf8'))) stale.push({ out, reason: 'differs' });
+    else if (readGenerated(file) !== content) stale.push({ out, reason: 'differs' });
   }
   const known = new Set([...results.map((r) => r.out), ...config.handMaintained.map((f) => f.path)]);
   const unknown = headerFiles(root).filter((f) => !known.has(f));
@@ -289,8 +294,7 @@ export function build(root = DEFAULT_ROOT) {
   const results = renderAll(root);
   for (const { out, content } of results) {
     const file = path.join(root, out);
-    const before = fs.existsSync(file) ? fs.readFileSync(file) : null;
-    if (before && before.equals(Buffer.from(content, 'utf8'))) continue;
+    if (fs.existsSync(file) && readGenerated(file) === content) continue;
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, content);
     written.push(out);
