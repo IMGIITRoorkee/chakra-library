@@ -147,8 +147,26 @@ async function handleRoute(route, serverUrl, localHost, blocked, broken) {
   return isImage ? placeholder() : route.abort('blockedbyclient');
 }
 
+// Activates dark mode the same way a visitor does (contrast_dark() from color_change.js),
+// falling back to adding the `dark` body class and calling loadIcons() when that script is absent.
+async function enableDarkMode(page) {
+  await page.evaluate(() => {
+    if (typeof window.contrast_dark === 'function') {
+      try {
+        window.contrast_dark();
+        return;
+      } catch {
+        // Fall through when a page loads color_change.js without loadIcons().
+      }
+    }
+    document.body?.classList.remove('light');
+    document.body?.classList.add('dark');
+    if (typeof window.loadIcons === 'function') window.loadIcons();
+  });
+}
+
 async function captureOne(browser, server, task, outDir, blocked) {
-  const { page: name, width, withAxe } = task;
+  const { page: name, width, theme = 'light', variant = theme === 'dark' ? `${width}-dark` : String(width), withAxe } = task;
   const context = await browser.newContext({
     viewport: { width, height: 900 },
     deviceScaleFactor: 1,
@@ -164,13 +182,17 @@ async function captureOne(browser, server, task, outDir, blocked) {
   const broken = new Set();
   await context.route('**/*', (route) => handleRoute(route, server.url, local.host, blocked, broken).catch(() => route.abort().catch(() => {})));
   const page = await context.newPage();
-  const result = { page: name, width };
+  const result = { page: name, width, theme, variant };
   try {
     await page.clock.install({ time: FIXED_TIME });
     await page.clock.pauseAt(FIXED_TIME + 60000);
     await page.goto(`${server.url}/test/components/${name}.html`, { waitUntil: 'load', timeout: 30000 });
     await settle(page);
-    const file = path.join(outDir, name, `${width}.png`);
+    if (theme === 'dark') {
+      await enableDarkMode(page);
+      await settle(page);
+    }
+    const file = path.join(outDir, name, `${variant}.png`);
     await fs.mkdir(path.dirname(file), { recursive: true });
     await page.evaluate(() => window.__holdLayoutEvents());
     await page.screenshot({ path: file, fullPage: true, animations: 'disabled', caret: 'hide', timeout: 30000 });
@@ -193,11 +215,14 @@ async function captureOne(browser, server, task, outDir, blocked) {
   return result;
 }
 
-export async function capture({ root, pages, widths, axeWidth, outDir, jobs, log = console.log }) {
+export async function capture({ root, pages, widths, darkWidths = [], axeWidth, darkAxeWidth = null, outDir, jobs, log = console.log }) {
   const server = await startServer({ port: 0, root });
   const browser = await chromium.launch();
   const blocked = new Map();
-  const tasks = pages.flatMap((page) => widths.map((width) => ({ page, width, withAxe: width === axeWidth })));
+  const tasks = pages.flatMap((page) => [
+    ...widths.map((width) => ({ page, width, theme: 'light', variant: String(width), withAxe: width === axeWidth })),
+    ...darkWidths.map((width) => ({ page, width, theme: 'dark', variant: `${width}-dark`, withAxe: width === darkAxeWidth })),
+  ]);
   const results = [];
   let next = 0;
   let done = 0;
@@ -207,7 +232,7 @@ export async function capture({ root, pages, widths, axeWidth, outDir, jobs, log
       const result = await captureOne(browser, server, task, outDir, blocked);
       results.push(result);
       done += 1;
-      if (result.error) log(`  ${task.page} @${task.width}: ${result.error}`);
+      if (result.error) log(`  ${task.page} @${task.variant}: ${result.error}`);
       if (done % 25 === 0 || done === tasks.length) log(`  ${done}/${tasks.length} screenshots`);
     }
   };
