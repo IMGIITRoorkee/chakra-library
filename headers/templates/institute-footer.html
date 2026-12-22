@@ -2,8 +2,8 @@
   <div class="footer">
     <div class="footer-left">
       <div>
-        <img onclick='window.location="https://iitr.ac.in"'
-          src="https://cmsredesign.channeli.in/library/assets/images/IITR175.png" class="info-logo" />
+        <img onclick='window.location="{{#isHindi}}https://iitr.ac.in/Hindi{{/isHindi}}{{^isHindi}}https://iitr.ac.in{{/isHindi}}"'
+          src="https://cmsredesign.channeli.in/library/assets/images/IITR175.png" class="info-logo"{{#isHindi}} alt="IIT Roorkee logo"{{/isHindi}} />
       </div>
       <div class="footer-left-wrapper">
         {{#showHindiMap}}
@@ -11,32 +11,32 @@
         {{/showHindiMap}}
         <div class="footer-left-link-icons">
           <div class="footer-left-detail-element">
-            <img class="ui icon" data-icon="location" />
+            <img class="ui icon" data-icon="location"{{#isHindi}} alt=""{{/isHindi}} />
             <a class="footer-text" href="https://iitr.ac.in/Institute/How%20To%20Reach%20IIT%20Roorkee.html">
               {{#isHindi}}<span lang="hi">{{howToReach}}</span>{{/isHindi}}{{^isHindi}}{{howToReach}}{{/isHindi}}
             </a>
           </div>
           <!-- BEGIN CUSTOMIZABLE CONTACT SECTION -->
           <div class="footer-left-detail-element">
-            <img class="ui icon" data-icon="phone" />
+            <img class="ui icon" data-icon="phone"{{#isHindi}} alt=""{{/isHindi}} />
             <a class="footer-text" href="tel:{{{CONTACT_PHONE}}}">
               {{{CONTACT_PHONE_DISPLAY}}}
             </a>
           </div>
           <div class="footer-left-detail-element">
-            <img class="ui icon" data-icon="email" />
+            <img class="ui icon" data-icon="email"{{#isHindi}} alt=""{{/isHindi}} />
             <a class="footer-text" href="mailto:{{{CONTACT_EMAIL}}}">
               {{{CONTACT_EMAIL_DISPLAY}}}
             </a>
           </div>
           <!-- END CUSTOMIZABLE CONTACT SECTION -->
           <div class="footer-favicons">
-            <a class="ui social-icon facebook_icon" href="https://www.facebook.com/IITRoorkee.ICC"></a>
-            <a class="ui social-icon youtube_icon" href="https://www.youtube.com/@IITRoorkeeOfficialChannel"></a>
-            <a class="ui social-icon instagram_icon" href="https://www.instagram.com/iitroorkee/?hl=en"></a>
-            <a class="ui social-icon linkedin_icon"
+            <a class="ui social-icon facebook_icon"{{#isHindi}} aria-label="Facebook"{{/isHindi}} href="https://www.facebook.com/IITRoorkee.ICC"></a>
+            <a class="ui social-icon youtube_icon"{{#isHindi}} aria-label="YouTube"{{/isHindi}} href="https://www.youtube.com/@IITRoorkeeOfficialChannel"></a>
+            <a class="ui social-icon instagram_icon"{{#isHindi}} aria-label="Instagram"{{/isHindi}} href="https://www.instagram.com/iitroorkee/?hl=en"></a>
+            <a class="ui social-icon linkedin_icon"{{#isHindi}} aria-label="LinkedIn"{{/isHindi}}
               href="https://www.linkedin.com/school/indian-institute-of-technology-roorkee/"></a>
-            <a class="ui social-icon twitter_icon" href="https://twitter.com/iitroorkee"></a>
+            <a class="ui social-icon twitter_icon"{{#isHindi}} aria-label="Twitter"{{/isHindi}} href="https://twitter.com/iitroorkee"></a>
           </div>
         </div>
       </div>
@@ -47,13 +47,13 @@
         <div class="footer-headers">{{#isHindi}}<span lang="hi">{{explore}}</span>{{/isHindi}}{{^isHindi}}{{explore}}{{/isHindi}}</div>
         <div class="footer-links-columns">
           <div class="footer-links-column">
-            <a class="ui link" href="https://iitr.ac.in/Administration/index.html">
+            <a class="ui link" href="{{#isHindi}}https://iitr.ac.in/Hindi/Administration/index.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Administration/index.html{{/isHindi}}">
               {{#isHindi}}<span lang="hi">{{administration}}</span>{{/isHindi}}{{^isHindi}}{{administration}}{{/isHindi}}
             </a>
             <a class="ui link" href="https://iitr.ac.in/SCSP/Home/SCSP.html">
               {{#isHindi}}<span lang="hi">{{awards}}</span>{{/isHindi}}{{^isHindi}}{{awards}}{{/isHindi}}
             </a>
-            <a class="ui link" href="https://iitr.ac.in/Departments/index.html">
+            <a class="ui link" href="{{#isHindi}}https://iitr.ac.in/Hindi/Departments/index.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Departments/index.html{{/isHindi}}">
               {{#isHindi}}<span lang="hi">{{departments}}</span>{{/isHindi}}{{^isHindi}}{{departments}}{{/isHindi}}
             </a>
             <a class="ui link" href="https://ir.iitr.ac.in/">
