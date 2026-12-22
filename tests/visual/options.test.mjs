@@ -21,7 +21,7 @@ test('page filter, widths and compare', () => {
   assert.deepEqual(o.pages, ['card', 'menu']);
   assert.deepEqual(o.widths, [390, 768]);
   assert.equal(o.axeWidth, 768);
-  assert.equal(o.compare, '/work/base');
+  assert.equal(o.compare, path.resolve(ctx.cwd, 'base'));
   assert.equal(o.jobs, 2);
 });
 

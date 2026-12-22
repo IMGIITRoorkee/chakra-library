@@ -15,17 +15,34 @@
     "department": {
       "data": "departments.json",
       "dir": "department_headers",
-      "template": { "default": "department" }
+      "template": {
+        "default": "department"
+      }
     },
     "centre": {
       "data": "centres.json",
       "dir": "center_headers",
-      "template": { "default": "department", "en": "centre" }
+      "template": {
+        "default": "department",
+        "en": "centre"
+      }
     },
     "school": {
       "data": "schools.json",
       "dir": "school_headers",
-      "template": { "default": "department" }
+      "template": {
+        "default": "department"
+      }
+    }
+  },
+  "institute": {
+    "data": {
+      "en": "institute.en.json",
+      "hi": "institute.hi.json"
+    },
+    "files": {
+     "header": "header.html",
+    "footer": "footer.html"
     }
   },
   "handMaintained": [
