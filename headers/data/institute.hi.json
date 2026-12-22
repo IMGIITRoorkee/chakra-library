@@ -1,8 +1,8 @@
 {
-  "CONTACT_PHONE": "+91-1332-285311",
-  "CONTACT_PHONE_DISPLAY": "+91-1332-285311",
-  "CONTACT_EMAIL": "registrar@iitr.ac.in",
-  "CONTACT_EMAIL_DISPLAY": "registrar@iitr.ac.in",
+  "CONTACT_PHONE": "{{CONTACT_PHONE|+91-1332-285311}}",
+  "CONTACT_PHONE_DISPLAY": "{{CONTACT_PHONE_DISPLAY|+91-1332-285311}}",
+  "CONTACT_EMAIL": "{{CONTACT_EMAIL|registrar@iitr.ac.in}}",
+  "CONTACT_EMAIL_DISPLAY": "{{CONTACT_EMAIL_DISPLAY|registrar@iitr.ac.in}}",
   "showHindiMap": true,
   "showHindiWeather": true,
   "eol": "",
