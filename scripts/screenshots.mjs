@@ -39,21 +39,41 @@ async function runCapture(opts, pages) {
   await Promise.all(pages.map((p) => fs.rm(path.join(opts.out, p), { recursive: true, force: true })));
   await fs.rm(path.join(opts.out, DIFF_DIR), { recursive: true, force: true });
   const started = Date.now();
-  console.log(`Capturing ${pages.length} pages × ${opts.widths.length} widths from ${opts.root} (${opts.jobs} in parallel)`);
+  const variantNames = opts.variants.map((v) => v.name);
+  console.log(`Capturing ${pages.length} pages × ${opts.variants.length} variants (${variantNames.join(', ')}) from ${opts.root} (${opts.jobs} in parallel)`);
   const { results, blocked } = await capture({
-    root: opts.root, pages, widths: opts.widths, axeWidth: opts.axeWidth, outDir: opts.out, jobs: opts.jobs,
+    root: opts.root,
+    pages,
+    widths: opts.widths,
+    darkWidths: opts.darkWidths,
+    axeWidth: opts.axeWidth,
+    darkAxeWidth: opts.darkAxeWidth,
+    outDir: opts.out,
+    jobs: opts.jobs,
   });
   const axePages = {};
-  for (const r of results.filter((x) => x.width === opts.axeWidth)) {
-    axePages[r.page] = r.error ? { error: r.error } : { violations: r.violations };
+  for (const r of results) {
+    if (r.theme === 'light' && r.width === opts.axeWidth) {
+      axePages[r.page] = r.error ? { error: r.error } : { violations: r.violations };
+    } else if (r.theme === 'dark' && r.width === opts.darkAxeWidth) {
+      axePages[`${r.page}/dark`] = r.error ? { error: r.error } : { violations: r.violations };
+    }
   }
-  const captureErrors = results.filter((r) => r.error).map(({ page, width, error }) => ({ page, width, error }))
-    .sort((a, b) => (a.page < b.page ? -1 : a.page > b.page ? 1 : a.width - b.width));
-  const brokenRequests = Object.fromEntries(results.filter((r) => r.broken && r.width === opts.axeWidth)
-    .map((r) => [r.page, r.broken]).sort(([a], [b]) => (a < b ? -1 : 1)));
+  const captureErrors = results
+    .filter((r) => r.error)
+    .map(({ page, width, theme, variant, error }) => ({ page, width, theme, variant, error }))
+    .sort((a, b) => (a.page < b.page ? -1 : a.page > b.page ? 1 : a.theme < b.theme ? -1 : a.theme > b.theme ? 1 : a.width - b.width));
+  const brokenRequests = Object.fromEntries(
+    results
+      .filter((r) => r.broken && ((r.theme === 'light' && r.width === opts.axeWidth) || (r.theme === 'dark' && r.width === opts.darkAxeWidth)))
+      .map((r) => [r.theme === 'dark' ? `${r.page}/dark` : r.page, r.broken])
+      .sort(([a], [b]) => (a < b ? -1 : 1)),
+  );
   const seconds = Math.round((Date.now() - started) / 100) / 10;
-  await fs.writeFile(path.join(opts.out, 'axe.json'), stableStringify({ version: 1, tags: AXE_TAGS, width: opts.axeWidth, pages: axePages }));
-  await fs.writeFile(path.join(opts.out, 'manifest.json'), stableStringify({ pages, widths: opts.widths, blocked, brokenRequests, captureErrors, seconds }));
+  await fs.writeFile(path.join(opts.out, 'axe.json'), stableStringify({ version: 1, tags: AXE_TAGS, width: opts.axeWidth, darkWidth: opts.darkAxeWidth, pages: axePages }));
+  await fs.writeFile(path.join(opts.out, 'manifest.json'), stableStringify({
+    pages, widths: opts.widths, darkWidths: opts.darkWidths, variants: variantNames, blocked, brokenRequests, captureErrors, seconds,
+  }));
   const hosts = Object.entries(blocked);
   if (hosts.length) console.log(`Blocked ${hosts.map(([h, n]) => `${h} (${n})`).join(', ')}`);
   console.log(`Captured in ${seconds}s`);
@@ -63,19 +83,20 @@ async function compareRuns(opts, baseDir, pages) {
   const { diffImages } = await import('./visual/diff.mjs');
   const baseManifest = (await readJson(path.join(baseDir, 'manifest.json'))) ?? { pages: [] };
   const allPages = [...new Set([...pages, ...(opts.pagesFilter ? [] : baseManifest.pages)])].sort();
+  const variants = opts.variants.map((v) => v.name);
   const rows = [];
   for (const page of allPages) {
     const cells = {};
-    await Promise.all(opts.widths.map(async (w) => {
-      cells[w] = await diffImages(
-        path.join(baseDir, page, `${w}.png`),
-        path.join(opts.out, page, `${w}.png`),
-        path.join(opts.out, DIFF_DIR, page, `${w}.png`),
+    await Promise.all(variants.map(async (variant) => {
+      cells[variant] = await diffImages(
+        path.join(baseDir, page, `${variant}.png`),
+        path.join(opts.out, page, `${variant}.png`),
+        path.join(opts.out, DIFF_DIR, page, `${variant}.png`),
       );
     }));
     rows.push({ page, cells });
   }
-  return { widths: opts.widths, rows };
+  return { widths: opts.widths, darkWidths: opts.darkWidths, variants, rows };
 }
 
 function total(axeReport) {
@@ -98,7 +119,7 @@ async function main() {
   if (!axeReport) throw new Error(`no axe.json in ${opts.out}; run without --skip-capture first`);
   const manifest = (await readJson(path.join(opts.out, 'manifest.json'))) ?? {};
   if (opts.pagesFilter) {
-    axeReport.pages = Object.fromEntries(Object.entries(axeReport.pages).filter(([p]) => pages.includes(p)));
+    axeReport.pages = Object.fromEntries(Object.entries(axeReport.pages).filter(([p]) => pages.includes(p.replace(/\/dark$/, ''))));
   }
 
   if (opts.updateBaseline) {
