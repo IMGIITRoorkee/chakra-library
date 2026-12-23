@@ -163,6 +163,40 @@ function Pager (tableName, itemsPerPage, container) {
   }
 }
 
+const SORT_ARROWS = { ascending: '\u25B2', descending: '\u25BC', none: '' }
+
+// Puts the header's name in a button, so Tab reaches it and Enter and Space click it.
+function makeHeaderSortable (header) {
+  if (header.querySelector('.ui.table-sort')) return
+  let button = document.createElement('button')
+  // The table sits in a form, which any other kind of button would submit.
+  button.type = 'button'
+  button.className = 'ui table-sort'
+  while (header.firstChild) button.appendChild(header.firstChild)
+  let arrow = document.createElement('span')
+  arrow.className = 'ui table-sort-arrow'
+  arrow.setAttribute('aria-hidden', 'true')
+  button.appendChild(arrow)
+  header.appendChild(button)
+  // aria-sort is only read on a column header, and published pages use <td>.
+  if (header.tagName === 'TD') header.setAttribute('role', 'columnheader')
+  header.setAttribute('aria-sort', 'none')
+}
+
+function showSortOrder (sorted, order) {
+  for (let header of sorted.parentNode.children) {
+    let arrow = header.querySelector('.ui.table-sort-arrow')
+    if (!arrow) continue
+    let state = header === sorted ? order : 'none'
+    header.setAttribute('aria-sort', state)
+    arrow.textContent = SORT_ARROWS[state]
+  }
+}
+
+for (let header of document.querySelectorAll('.ui.table-head[onclick*="sortTable"]')) {
+  makeHeaderSortable(header)
+}
+
 let tables = document.querySelectorAll('.ui.table-container')
 
 for (let table of tables) {
@@ -222,6 +256,7 @@ function sortTable (container) {
     }
   }
   table = container.parentNode.parentNode
+  makeHeaderSortable(container)
   switching = true
   dir = 'asc'
   while (switching) {
@@ -254,27 +289,5 @@ function sortTable (container) {
       }
     }
   }
-  rows = table.rows[0]
-  if (dir === 'asc') {
-    for (let i = 0; i < rows.getElementsByTagName('TD').length; i++) {
-      x = rows.getElementsByTagName('TD')[i].innerHTML
-      rows.getElementsByTagName('TD')[i].innerHTML = x.slice(0, -1)
-      if (i === n) {
-        rows.getElementsByTagName('TD')[i].innerHTML += '&#9650;'
-      } else {
-        rows.getElementsByTagName('TD')[i].innerHTML += ' '
-      }
-    }
-  }
-  if (dir === 'desc') {
-    for (let i = 0; i < rows.getElementsByTagName('TD').length; i++) {
-      x = rows.getElementsByTagName('TD')[i].innerHTML
-      rows.getElementsByTagName('TD')[i].innerHTML = x.slice(0, -1)
-      if (i === n) {
-        rows.getElementsByTagName('TD')[i].innerHTML += '&#9660;'
-      } else {
-        rows.getElementsByTagName('TD')[i].innerHTML += ' '
-      }
-    }
-  }
+  showSortOrder(container, dir === 'asc' ? 'ascending' : 'descending')
 }
