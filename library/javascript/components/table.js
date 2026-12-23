@@ -85,10 +85,11 @@ function Pager (tableName, itemsPerPage, container) {
   }
 
   this.init = function () {
-    let rows = document.querySelector(`.${tableName}`).rows
+    let rows = this.container.querySelector(`.${tableName}`).rows
 
     let records = rows.length - 1
-    this.pages = Math.ceil(records / this.num_pages)
+    // A table with no records still gets page 1, which showPage(1) needs.
+    this.pages = Math.max(1, Math.ceil(records / this.num_pages))
 
     this.inited = true
   }
