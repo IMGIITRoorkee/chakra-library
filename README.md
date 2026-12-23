@@ -68,7 +68,8 @@ A few components from the gallery and the fragment preview, rendered locally wit
 | Image card in a slider | <img src="docs/images/readme/image-card-1440.png" alt="Image card in a slider with previous and next arrows, next to a section heading and text" width="520"> | <img src="docs/images/readme/image-card-390.png" alt="The same image card at 390 px, full width, with the arrows under it" width="180"> |
 | Stats cards, normal and inverted | <img src="docs/images/readme/stats-card-1440.png" alt="Two rows of four stats cards, one on a dark background and one on light blue" width="520"> | <img src="docs/images/readme/stats-card-390.png" alt="The same stats cards at 390 px, two per row" width="180"> |
 
-[`structure.md`](structure.md) lists which components can go inside which.
+[`structure.md`](structure.md) is the component reference listing every component's CSS classes, scripts, gallery page, and allowed child components.
+
 
 ## Quick start
 
