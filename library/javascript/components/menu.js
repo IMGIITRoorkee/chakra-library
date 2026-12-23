@@ -48,6 +48,22 @@ function handleSpClick(element, index) {
   menu_container_items.forEach((ele) => {
     ele.classList.remove("activeParentNode");
   });
+  updateExpanded();
+}
+
+function updateExpanded() {
+  menu_containers_list.forEach((ele) => {
+    ele.previousElementSibling?.setAttribute(
+      "aria-expanded",
+      ele.classList.contains("visible")
+    );
+  });
+  menu_parent_nodes_ul.forEach((ele) => {
+    ele.previousElementSibling?.setAttribute(
+      "aria-expanded",
+      ele.classList.contains("parentVisible")
+    );
+  });
 }
 
 // Open a nested menu to the right, or to the left when it would leave the screen.
@@ -59,14 +75,20 @@ function placeNestedMenu(parent) {
   nested.style.left = overflows ? "-100%" : "100%";
 }
 
-function menuContainerCallBack(element, index) {
+function closeNestedMenu() {
   if (active_parent_node !== null) {
     active_parent_node.childNodes[3].classList.remove("parentVisible");
     active_parent_node.classList.remove("activeParentNode");
     active_parent_node.childNodes[1].childNodes[1].childNodes[3].classList.remove(
       "activeParentNode"
     );
+    active_parent_node = null;
   }
+  updateExpanded();
+}
+
+function menuContainerCallBack(element, index) {
+  closeNestedMenu();
   if (element.classList.contains("menuParentNode")) {
     element.childNodes[1].childNodes[1].childNodes[3].classList.add(
       "activeParentNode"
@@ -75,12 +97,48 @@ function menuContainerCallBack(element, index) {
     placeNestedMenu(element);
     element.childNodes[3].classList.add("parentVisible");
     element.classList.add("activeParentNode");
-  } else {
-    active_parent_node = null;
+    updateExpanded();
   }
 }
 function navCallBack() {
-  flushClasses();
+  // Closing a submenu that holds keyboard focus would drop that focus.
+  if (!nav.querySelector("ul a:focus-visible")) {
+    flushClasses();
+  }
+}
+
+function focusOutCallBack(e) {
+  // A click on a gap in the menu also blurs the link, but the mouse is still using the menu.
+  const usingMouse = e.relatedTarget === null && nav.matches(":hover");
+  if (!nav.contains(e.relatedTarget) && !usingMouse) {
+    flushClasses();
+  }
+}
+
+function keyDownCallBack(e) {
+  const link = e.target.closest(".menuItem > a");
+  if (!link) return;
+  const own = link.nextElementSibling;
+  const expanded = link.getAttribute("aria-expanded") === "true";
+  if (e.key === "ArrowDown" && own && !expanded) {
+    e.preventDefault();
+    const index = Array.from(special_node_list).indexOf(link);
+    if (index === -1) {
+      menuContainerCallBack(link.parentElement);
+    } else {
+      handleSpClick(link, index);
+    }
+  } else if (e.key === "Escape") {
+    const open = expanded ? own : link.closest(".menuItem > ul");
+    if (!open) return;
+    // Focusing the trigger opens its submenu, so close it afterwards.
+    open.previousElementSibling.focus();
+    if (open.classList.contains("visible")) {
+      flushClasses();
+    } else {
+      closeNestedMenu();
+    }
+  }
 }
 
 function clickCallBack(element, index) {
@@ -90,11 +148,13 @@ function clickCallBack(element, index) {
     );
     element.childNodes[3].classList.toggle("parentVisible");
     element.classList.toggle("activeParentNode");
+    updateExpanded();
   }
 }
 
 function flushEvents() {
-  // TODO: A better way to flush events
+  controller.abort();
+  controller = new AbortController();
 }
 
 function flushClasses() {
@@ -110,37 +170,39 @@ function flushClasses() {
   special_node_list.forEach((ele) => {
     ele.classList.remove("activeParentNode");
   });
+  updateExpanded();
 }
 
 function performChange(mq) {
   flushClasses();
   flushEvents();
+  const signal = controller.signal;
   if (mq.matches === false) {
     nav.style.display = "";
-    controller = new AbortController();
-    special_node_list.forEach((element, index) => {
-      element.addEventListener(
-        "mouseover",
-        handleSpClick.bind(null, element, index),
-        { signal: controller.signal }
-      );
+    ["mouseover", "focusin"].forEach((type) => {
+      special_node_list.forEach((element, index) => {
+        element.addEventListener(
+          type,
+          handleSpClick.bind(null, element, index),
+          { signal }
+        );
+      });
+
+      menu_container_items.forEach((element, index) => {
+        element.addEventListener(
+          type,
+          menuContainerCallBack.bind(null, element, index),
+          { signal }
+        );
+      });
     });
 
-    menu_container_items.forEach((element, index) => {
-      element.addEventListener(
-        "mouseover",
-        menuContainerCallBack.bind(null, element, index),
-        { signal: controller.signal }
-      );
-    });
-
-    nav.addEventListener("mouseleave", navCallBack, {
-      signal: controller.signal,
-    });
+    nav.addEventListener("mouseleave", navCallBack, { signal });
+    nav.addEventListener("focusout", focusOutCallBack, { signal });
+    nav.addEventListener("keydown", keyDownCallBack, { signal });
   } else {
-    flushClasses();
-    controller.abort();
     nav.style.display = "none";
+    nav.classList.remove("navbarVisible");
 
     let hamburger = document.getElementById("hamBurger");
     let open = false;
@@ -153,16 +215,20 @@ function performChange(mq) {
         el.firstElementChild.firstElementChild !== null
       ) {
         let clicked = false;
-        el.onclick = function (e) {
-          if (!clicked) {
-            clicked = true;
-            clearTimeout(id);
-            var id = setTimeout(function () {
-              clicked = false;
-            }, 500);
-            e.preventDefault();
-          }
-        };
+        el.addEventListener(
+          "click",
+          function (e) {
+            if (!clicked) {
+              clicked = true;
+              clearTimeout(id);
+              var id = setTimeout(function () {
+                clicked = false;
+              }, 500);
+              e.preventDefault();
+            }
+          },
+          { signal }
+        );
       }
     });
     hamburger.addEventListener("click", (e) => {
@@ -174,29 +240,20 @@ function performChange(mq) {
         nav.classList.remove("navbarVisible");
         open = false;
       }
-      menu_containers_list.forEach((ele) => {
-        ele.classList.remove("visible");
-      });
-      menu_parent_nodes_ul.forEach((ele) => {
-        ele.classList.remove("parentVisible");
-      });
-      menu_container_items.forEach((ele) => {
-        ele.classList.remove("activeParentNode");
-      });
-      special_node_list.forEach((ele) => {
-        ele.classList.remove("activeParentNode");
-      });
-    });
+      flushClasses();
+    }, { signal });
     special_node_list.forEach((element, index) => {
       element.addEventListener(
         "click",
-        handleSpClick.bind(null, element, index)
+        handleSpClick.bind(null, element, index),
+        { signal }
       );
     });
     menu_container_items.forEach((element, index) => {
       element.addEventListener(
         "click",
-        clickCallBack.bind(null, element, index)
+        clickCallBack.bind(null, element, index),
+        { signal }
       );
     });
   }
