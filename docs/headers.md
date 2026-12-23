@@ -133,3 +133,32 @@ A pull request that edits header HTML directly will conflict with, or fail, the 
 2. Drop its edits to the generated HTML, apply the change in `headers/`, run `npm run headers:build`, and commit the result.
 
 For example, a PR that once "synced the Hindi headers with the English design" by editing 38 Hindi files is no longer needed as such: every Hindi and English header now renders from the same `upper-head.html` and `logo.html`, so they cannot drift apart again.
+## Institute header and footer
+
+The institute-wide header and footer are generated from shared templates for both English and Hindi.
+
+| Output | Source |
+|---|---|
+| `library/html/header.html` | `templates/institute-header.html` |
+| `Hindi/library/html/header.html` | `templates/institute-header.html` |
+| `library/html/footer.html` | `templates/institute-footer.html` |
+| `Hindi/library/html/footer.html` | `templates/institute-footer.html` |
+
+Language-specific strings live in:
+
+- `headers/data/institute.en.json`
+- `headers/data/institute.hi.json`
+
+Edit these JSON files to change translated labels. Do not edit the generated HTML directly.
+
+The Hindi footer retains its existing Google Maps iframe and weather widget through the conditional partials in `templates/partials/`. Keep these third-party embeds intact when changing the footer.
+
+The CMS phone and email placeholders in the footer must also be preserved.
+
+After changing a template or strings file, run:
+
+```bash
+npm run headers:build
+npm run headers:check
+npm test
+```

@@ -44,7 +44,50 @@ test('--check exits 0 on the repository', () => {
   assert.equal(res.status, 0, res.stderr);
   assert.match(res.stdout, /generated files up to date/);
 });
+test('institute fragments are generated for both languages with translations and embeds', () => {
+  const generated = new Map(renderAll().map(({ out, content }) => [out, content]));
 
+  const enHeader = generated.get('library/html/header.html');
+  const hiHeader = generated.get('Hindi/library/html/header.html');
+  const enFooter = generated.get('library/html/footer.html');
+  const hiFooter = generated.get('Hindi/library/html/footer.html');
+
+  assert.ok(enHeader);
+  assert.ok(hiHeader);
+  assert.ok(enFooter);
+  assert.ok(hiFooter);
+
+  assert.match(enHeader, /lang="hi"/);
+  assert.match(hiHeader, /संपर्क करें/);
+  assert.match(hiHeader, /lang="en"/);
+
+  assert.match(hiFooter, /प्रशासन/);
+  assert.match(hiFooter, /त्वरित पहुँच/);
+  assert.match(hiFooter, /maps\.google\.com/);
+  assert.match(hiFooter, /forecast7\.com/);
+  assert.match(hiFooter, /weather-widget\.js/);
+  assert.match(hiFooter, /lang="en"/);
+
+  assert.ok(enFooter.includes('{{CONTACT_PHONE|+91-1332-285311}}'));
+  assert.ok(enFooter.includes('{{CONTACT_EMAIL|registrar@iitr.ac.in}}'));
+  assert.doesNotMatch(enFooter, /maps\.google\.com|weather-widget\.js/);
+});
+
+test('--check catches a hand edit to an institute fragment', (t) => {
+  const dir = tempRepo(t);
+  const file = path.join(dir, 'Hindi/library/html/footer.html');
+
+  fs.writeFileSync(
+    file,
+    fs.readFileSync(file, 'utf8').replace('footer-container', 'changed-footer-container'),
+  );
+
+  const result = check(dir);
+
+  assert.deepEqual(result.stale, [
+    { out: 'Hindi/library/html/footer.html', reason: 'differs' },
+  ]);
+});
 test('a new department in the data produces the expected fragment in both languages', (t) => {
   const dir = tempRepo(t);
   editJson(path.join(dir, 'headers/data/departments.json'), (d) => {
@@ -64,7 +107,10 @@ test('a new department in the data produces the expected fragment in both langua
     'library/html/department_headers/header_testing.html',
   ]);
   const en = fs.readFileSync(path.join(dir, 'library/html/department_headers/header_testing.html'), 'utf8');
-  assert.equal(en, fs.readFileSync(path.join(FIXTURES, 'header_testing.expected'), 'utf8'));
+assert.equal(
+  en.replace(/\r\n/g, '\n'),
+  fs.readFileSync(path.join(FIXTURES, 'header_testing.expected'), 'utf8').replace(/\r\n/g, '\n'),
+);
 
   const hi = fs.readFileSync(path.join(dir, 'Hindi/library/html/department_headers/header_testing.html'), 'utf8');
   assert.match(hi, /<a href="https:\/\/iitr\.ac\.in\/Hindi\/" class="link-content">/);

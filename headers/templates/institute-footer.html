@@ -1,0 +1,174 @@
+<div class="footer-container">
+  <div class="footer">
+    <div class="footer-left">
+      <div>
+        <img onclick='window.location="{{#isHindi}}https://iitr.ac.in/Hindi{{/isHindi}}{{^isHindi}}https://iitr.ac.in{{/isHindi}}"'
+          src="https://cmsredesign.channeli.in/library/assets/images/IITR175.png" class="info-logo"{{#isHindi}} alt="IIT Roorkee logo"{{/isHindi}} />
+      </div>
+      <div class="footer-left-wrapper">
+                {{#showHindiMap}}
+        {{> hindi-footer-map}}
+
+        {{/showHindiMap}}
+        <div class="footer-left-link-icons">
+          <div class="footer-left-detail-element">
+            <img class="ui icon" data-icon="location"{{#isHindi}} alt=""{{/isHindi}} />
+            <a class="footer-text" href="{{#isHindi}}https://iitr.ac.in/Hindi/Institute/How%20To%20Reach%20IIT%20Roorkee.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Institute/How%20To%20Reach%20IIT%20Roorkee.html{{/isHindi}}">
+              {{#isHindi}}<span lang="hi">{{howToReach}}</span>{{/isHindi}}{{^isHindi}}{{howToReach}}{{/isHindi}}
+            </a>
+          </div>
+          <!-- BEGIN CUSTOMIZABLE CONTACT SECTION -->
+          <div class="footer-left-detail-element">
+            <img class="ui icon" data-icon="phone"{{#isHindi}} alt=""{{/isHindi}} />
+            <a class="footer-text" href="tel:{{{CONTACT_PHONE}}}">
+              {{{CONTACT_PHONE_DISPLAY}}}
+            </a>
+          </div>
+          <div class="footer-left-detail-element">
+            <img class="ui icon" data-icon="email"{{#isHindi}} alt=""{{/isHindi}} />
+            <a class="footer-text" href="mailto:{{{CONTACT_EMAIL}}}">
+              {{{CONTACT_EMAIL_DISPLAY}}}
+            </a>
+          </div>
+          <!-- END CUSTOMIZABLE CONTACT SECTION -->
+          <div class="footer-favicons">
+            <a class="ui social-icon facebook_icon"{{#isHindi}} aria-label="Facebook"{{/isHindi}} href="https://www.facebook.com/IITRoorkee.ICC"></a>
+            <a class="ui social-icon youtube_icon"{{#isHindi}} aria-label="YouTube"{{/isHindi}} href="https://www.youtube.com/@IITRoorkeeOfficialChannel"></a>
+            <a class="ui social-icon instagram_icon"{{#isHindi}} aria-label="Instagram"{{/isHindi}} href="https://www.instagram.com/iitroorkee/?hl=en"></a>
+            <a class="ui social-icon linkedin_icon"{{#isHindi}} aria-label="LinkedIn"{{/isHindi}}
+              href="https://www.linkedin.com/school/indian-institute-of-technology-roorkee/"></a>
+            <a class="ui social-icon twitter_icon"{{#isHindi}} aria-label="Twitter"{{/isHindi}} href="https://twitter.com/iitroorkee"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-mid">
+      <div class="footer-mid-left">
+        <div class="footer-headers">{{#isHindi}}<span lang="hi">{{explore}}</span>{{/isHindi}}{{^isHindi}}{{explore}}{{/isHindi}}</div>
+        <div class="footer-links-columns">
+          <div class="footer-links-column">
+            <a class="ui link" href="{{#isHindi}}https://iitr.ac.in/Hindi/Administration/index.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Administration/index.html{{/isHindi}}">
+              {{#isHindi}}<span lang="hi">{{administration}}</span>{{/isHindi}}{{^isHindi}}{{administration}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://iitr.ac.in/SCSP/Home/SCSP.html">
+              {{#isHindi}}<span lang="hi">{{awards}}</span>{{/isHindi}}{{^isHindi}}{{awards}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="{{#isHindi}}https://iitr.ac.in/Hindi/Departments/index.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Departments/index.html{{/isHindi}}">
+              {{#isHindi}}<span lang="hi">{{departments}}</span>{{/isHindi}}{{^isHindi}}{{departments}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://ir.iitr.ac.in/">
+              {{#isHindi}}<span lang="hi">{{internationalStudents}}</span>{{/isHindi}}{{^isHindi}}{{internationalStudents}}{{/isHindi}}
+            </a>
+          </div>
+          <div class="footer-links-column">
+            <a class="ui link" href="https://mm.iitr.ac.in/mmweb/">
+              {{#isHindi}}<span lang="hi">{{tenders}}</span>{{/isHindi}}{{^isHindi}}{{tenders}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://www.iitr.ac.in/rti/"> {{#isHindi}}<span lang="hi">{{rti}}</span>{{/isHindi}}{{^isHindi}}{{rti}}{{/isHindi}} </a>
+            <a class="ui link" href="https://iitr.ac.in/sric/">
+              {{#isHindi}}<span lang="hi">{{industry}}</span>{{/isHindi}}{{^isHindi}}{{industry}}{{/isHindi}}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="basic footer-mid-right">
+        <div class="footer-headers">{{#isHindi}}<span lang="hi">{{quickAccess}}</span>{{/isHindi}}{{^isHindi}}{{quickAccess}}{{/isHindi}}</div>
+        <div class="footer-links-columns">
+          <div class="footer-links-column">
+            <a class="ui link" href="https://iitrdora.iitr.ac.in/donors/infoCopy.php">
+              {{#isHindi}}<span lang="hi">{{donate}}</span>{{/isHindi}}{{^isHindi}}{{donate}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://channeli.in/"> {{#isHindi}}<span lang="hi">{{intranet}}</span>{{/isHindi}}{{^isHindi}}{{intranet}}{{/isHindi}} </a>
+            <a class="ui link" href="https://newwebmail.iitr.ac.in/">
+              {{#isHindi}}<span lang="hi">{{webmail}}</span>{{/isHindi}}{{^isHindi}}{{webmail}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://ghbooking.iitr.ac.in/">
+              {{#isHindi}}<span lang="hi">{{guestHouse}}</span>{{/isHindi}}{{^isHindi}}{{guestHouse}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://www.education.gov.in/">
+              {{#isHindi}}<span lang="hi">{{moe}}</span>{{/isHindi}}{{^isHindi}}{{moe}}{{/isHindi}}
+            </a>
+          </div>
+          <div class="footer-links-column">
+            <a class="ui link" href="https://www.iitr.ac.in/support/">
+              {{#isHindi}}<span lang="hi">{{support}}</span>{{/isHindi}}{{^isHindi}}{{support}}{{/isHindi}}
+            </a>
+
+            <a class="ui link" href="mailto:img@iitr.ac.in"> {{#isHindi}}<span lang="hi">{{feedback}}</span>{{/isHindi}}{{^isHindi}}{{feedback}}{{/isHindi}} </a>
+            <a class="ui link" href="https://www.iitr.ac.in/internalcomplaintscommittee/">
+              {{#isHindi}}<span lang="hi">{{icc}}</span>{{/isHindi}}{{^isHindi}}{{icc}}{{/isHindi}}
+            </a>
+            <a class="ui link" href="https://www.iitsystem.ac.in/">
+              {{#isHindi}}<span lang="hi">{{iitCouncil}}</span>{{/isHindi}}{{^isHindi}}{{iitCouncil}}{{/isHindi}}
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="basic footer-right">
+
+      <div class="footer-right-top">
+        <div class="footer-headers">{{#isHindi}}<span lang="hi">{{quickLinks}}</span>{{/isHindi}}{{^isHindi}}{{quickLinks}}{{/isHindi}}</div>
+        <div class="basic footer-right-links">
+
+          <a href="https://www.iitr.ac.in/safety/index.html" class="ui link">
+            {{#isHindi}}<span lang="hi">{{safety}}</span>{{/isHindi}}{{^isHindi}}{{safety}}{{/isHindi}}
+          </a>
+          <a href="https://iitr.ac.in/security/index.html" class="ui link">
+            {{#isHindi}}<span lang="hi">{{security}}</span>{{/isHindi}}{{^isHindi}}{{security}}{{/isHindi}}
+          </a>
+
+          <a href="https://www.iitr.ac.in/hindicell/index.html" class="ui link">
+            {{#isHindi}}<span lang="hi">{{hindiCell}}</span>{{/isHindi}}{{^isHindi}}{{hindiCell}}{{/isHindi}}
+          </a>
+
+
+        </div>
+        <div class="footer-headers">{{#isHindi}}<span lang="hi">{{rankings}}</span>{{/isHindi}}{{^isHindi}}{{rankings}}{{/isHindi}}</div>
+        <div class="basic footer-right-links">
+
+          <a href="{{#isHindi}}https://iitr.ac.in/Hindi/Institute/NIRF.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Institute/NIRF.html{{/isHindi}}" class="ui link">
+            {{#isHindi}}<span lang="en">{{nirf}}</span>{{/isHindi}}{{^isHindi}}{{nirf}}{{/isHindi}}
+          </a>
+          <a href="{{#isHindi}}https://iitr.ac.in/Hindi/Institute/ARIIA.html{{/isHindi}}{{^isHindi}}https://iitr.ac.in/Institute/ARIIA.html{{/isHindi}}" class="ui link">
+            {{#isHindi}}<span lang="en">{{ariia}}</span>{{/isHindi}}{{^isHindi}}{{ariia}}{{/isHindi}}
+          </a>
+          <a href="https://www.topuniversities.com/universities/indian-institute-technology-roorkee-iitr"
+            class="ui link">
+            {{#isHindi}}<span lang="en">{{qs}}</span>{{/isHindi}}{{^isHindi}}{{qs}}{{/isHindi}}
+          </a>
+        </div>
+
+      </div>
+      <div class="footer-right-bottom">
+        {{#showHindiWeather}}
+        {{> hindi-footer-weather}}
+
+        {{/showHindiWeather}}
+        <div class="madebylabel">
+          {{#isHindi}}<span lang="hi">{{madeWithLove}}</span>{{/isHindi}}{{^isHindi}}{{madeWithLove}}{{/isHindi}} </br>
+          <a href="https://www.iitr.ac.in/team_chakra/" class="ui link">{{#isHindi}}<span lang="en">{{img}}</span>{{/isHindi}}{{^isHindi}}{{img}}{{/isHindi}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="footer-bottom-flex">
+      <div class="footer-accessibility-flex">
+        <a href="https://iitr.ac.in/sitemap.txt" class="ui link"> {{#isHindi}}<span lang="hi">{{sitemap}}</span>{{/isHindi}}{{^isHindi}}{{sitemap}}{{/isHindi}} </a>
+        <div class="ui link">{{#isHindi}}<span lang="hi">{{privacy}}</span>{{/isHindi}}{{^isHindi}}{{privacy}}{{/isHindi}}</div>
+        <div class="ui link">{{#isHindi}}<span lang="hi">{{accessibility}}</span>{{/isHindi}}{{^isHindi}}{{accessibility}}{{/isHindi}}</div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div>{{#isHindi}}<span lang="hi">{{copyright}}</span>{{/isHindi}}{{^isHindi}}{{copyright}}{{/isHindi}} <span id="footer-year"></span>{{#isHindi}}<span lang="en">{{instituteComputerCentre}}</span>{{/isHindi}}{{^isHindi}}{{instituteComputerCentre}}{{/isHindi}}</div>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+</script>
