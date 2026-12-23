@@ -51,8 +51,9 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
+      # The runner already has Chromium's libraries. Skipping --with-deps avoids an apt download that sometimes takes minutes.
       - name: Install Chromium
-        run: npx playwright install --with-deps --only-shell chromium
+        run: npx playwright install --only-shell chromium
 
       - name: Run the browser tests
         run: npm run test:browser
