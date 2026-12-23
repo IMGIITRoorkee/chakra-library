@@ -1,6 +1,9 @@
 // Dark means inverted here, in gradient blue background all icons should be white
 const paths = {
   accessibility_blue_arrow: 'library/assets/icons/accessibility-arrow.svg',
+  accessibility_committee: 'library/assets/icons/accessibility-committee-icon.svg',
+  committee: 'library/assets/icons/committee-icon.svg',
+  website: 'library/assets/icons/website.svg',
   blue_arrow: 'library/assets/icons/arrow.svg',
   accessibility_alumni: 'library/assets/icons/accessibility-alumni.svg',
   alumni: 'library/assets/icons/alumni.svg',
@@ -168,7 +171,6 @@ const paths = {
   wellness_dark: 'library/assets/icons/wellness-dark.svg',
   accessibility_youtube_logo: 'library/assets/icons/accessibility-youtube-logo.svg', // Remove option from frontend
   youtube_logo: 'library/assets/icons/youtube-logo.svg', // Remove option from frontend
-  website :'library/assets/icons/website.svg',
   accessibility_telegram_logo: 'library/assets/icons/accessibility-telegram.svg', // Remove option from frontend
   telegram_logo: 'library/assets/icons/telegram-logo.svg',
   leftarrow: 'library/assets/icons/left-arrow.svg'
@@ -197,55 +199,38 @@ function getAccessibility(icons) {
   }
 }
 
+// Tries the name as given, without the accessibility_ prefix, and without a _dark or _hover ending.
+function resolveIconPath(key) {
+  const plain = key.startsWith('accessibility_') ? key.substring(14) : key
+  const names = [key, plain, key.replace(/_(dark|hover)$/, ''), plain.replace(/_(dark|hover)$/, '')]
+  const name = names.find((candidate) => typeof paths[candidate] === 'string')
+  return name === undefined ? undefined : paths[name]
+}
+
+const unknownIcons = new Set()
+
+// An unknown name leaves the image empty and warns once, instead of requesting /undefined.
+function setIconSource(element, key) {
+  const path = resolveIconPath(key)
+  if (path === undefined) {
+    if (!unknownIcons.has(key)) {
+      unknownIcons.add(key)
+      console.warn('Unknown icon: ' + key)
+    }
+    element.removeAttribute('src')
+    return
+  }
+  element.setAttribute('src', 'https://cmsredesign.channeli.in/' + path)
+}
+
 function hover(element) {
-  var src = 'https://cmsredesign.channeli.in/'
-
-  let key = element.getAttribute('data-icon')
-  let path = paths[key]
-
-  if (key.startsWith('accessibility_')) {
-    key = key.substring(key.length - 14, key.length)
-  }
-
-  if (key.endsWith('_dark')) {
-    key = key.substring(0, key.length - 5)
-  }
-  key = key + '_hover'
-  if (path === null || path === undefined) {
-    path = paths[key.substring(0, key.length - 6)]
-  }
-  // var src = '../../'
-  element.setAttribute('src', src + path)
+  setIconSource(element, element.getAttribute('data-icon'))
 }
 
 var loadedIconLibrary = true
 
 function unhover(element) {
-  var src = 'https://cmsredesign.channeli.in/'
-
-  const key = element.getAttribute('data-icon')
-  // var src = '../../'
-  let path = paths[key]
-
-  if (key.startsWith('accessibility_')) {
-    if (path === null || path === undefined) {
-      path = paths[key.substring(key.length - 14, key.length)]
-    }
-  }
-
-  if (key.endsWith('_dark')) {
-    if (path === null || path === undefined) {
-      path = paths[key.substring(0, key.length - 5)]
-    }
-  }
-
-
-  if (key.endsWith('_hover')) {
-    if (path === null || path === undefined) {
-      path = paths[key.substring(0, key.length - 6)]
-    }
-  }
-  element.setAttribute('src', src + path)
+  setIconSource(element, element.getAttribute('data-icon'))
 }
 
 function loadIcons() {
@@ -255,30 +240,8 @@ function loadIcons() {
   getAccessibility(documentIcons);
 
   for (let i = 0; i < x; i++) {
-    var src = 'https://cmsredesign.channeli.in/'
-
     const icon = documentIcons[i]
-    const key = icon.getAttribute('data-icon')
-    // var src = '../../'
-    let path = paths[key]
-
-    if (key.startsWith('accessibility_')) {
-      if (path === null || path === undefined) {
-        path = paths[key.substring(key.length - 14, key.length)]
-      }
-    }
-
-    if (key.endsWith('_dark')) {
-      if (path === null || path === undefined) {
-        path = paths[key.substring(0, key.length - 5)]
-      }
-    }
-    if (key.endsWith('_hover')) {
-      if (path === null || path === undefined) {
-        path = paths[key.substring(0, key.length - 6)]
-      }
-    }
-    icon.setAttribute('src', src + path)
+    setIconSource(icon, icon.getAttribute('data-icon'))
     icon.setAttribute('onmouseover', 'hover(this)')
     icon.setAttribute('onmouseout', 'unhover(this)')
     icon.className += ' icon_image'
