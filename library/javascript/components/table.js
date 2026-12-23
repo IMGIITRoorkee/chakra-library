@@ -204,6 +204,23 @@ function call (container, action, page) {
   }
 }
 
+// 25, -3.5, 1,20,000, ₹500 and 80% are numbers.
+const NUMBER = /^[₹$]?\s?-?(\d+|\d{1,3}(,\d{2,3})+)(\.\d+)?\s?%?$/
+
+// Returns what to compare a row by: the number in a column that has only numbers, else the text people see.
+function columnSortKey (table, n) {
+  let textOf = row => {
+    let cell = row.getElementsByTagName('TD')[n]
+    return cell ? cell.textContent.trim().toLowerCase() : ''
+  }
+  let texts = Array.from(table.rows).slice(1).map(textOf).filter(text => text !== '')
+  if (!texts.length || !texts.every(text => NUMBER.test(text))) return textOf
+  return row => {
+    let text = textOf(row)
+    return text === '' ? -Infinity : Number(text.replace(/[^\d.-]/g, ''))
+  }
+}
+
 function sortTable (container) {
   let table,
     rows,
@@ -225,20 +242,21 @@ function sortTable (container) {
   table = container.parentNode.parentNode
   switching = true
   dir = 'asc'
+  let sortKey = columnSortKey(table, n)
   while (switching) {
     switching = false
     rows = table.rows
     for (i = 1; i < rows.length - 1; i++) {
       shouldSwitch = false
-      x = rows[i].getElementsByTagName('TD')[n]
-      y = rows[i + 1].getElementsByTagName('TD')[n]
+      x = sortKey(rows[i])
+      y = sortKey(rows[i + 1])
       if (dir === 'asc') {
-        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+        if (x > y) {
           shouldSwitch = true
           break
         }
       } else if (dir === 'desc') {
-        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+        if (x < y) {
           shouldSwitch = true
           break
         }
