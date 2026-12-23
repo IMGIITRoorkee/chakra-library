@@ -35,16 +35,33 @@ const toInvertClasses = [
   'date'
 ]
 
+function applyContrast(dark) {
+  const root = document.documentElement
+  root.classList.toggle('dark', dark)
+  root.classList.toggle('light', !dark)
+  document.body.classList.remove('dark', 'light')
+  const selector = '.darkmode button, .accessibility-hamburger .ABox, .accessibility-hamburger .ABoxFilled'
+  document.querySelectorAll(selector).forEach(button => {
+    button.setAttribute('aria-pressed', button.matches('.dark-button, .ABoxFilled') === dark)
+  })
+  if (typeof loadIcons === 'function') loadIcons()
+}
+
+function setContrast(dark) {
+  applyContrast(dark)
+  try {
+    localStorage.setItem('chakra-theme', dark ? 'dark' : 'light')
+  } catch {
+    // The theme has already been applied.
+  }
+}
+
 function contrast_light() {
-  let body=document.getElementsByTagName('body')[0]
-  body.className='light'
-  loadIcons()
+  setContrast(false)
 }
 
 function contrast_dark() {
-  let body=document.getElementsByTagName('body')[0]
-  body.className='dark'
-  loadIcons()
+  setContrast(true)
 }
 
 function flipIcon (iconElement) {
