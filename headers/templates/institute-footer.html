@@ -6,8 +6,9 @@
           src="https://cmsredesign.channeli.in/library/assets/images/IITR175.png" class="info-logo"{{#isHindi}} alt="IIT Roorkee logo"{{/isHindi}} />
       </div>
       <div class="footer-left-wrapper">
-        {{#showHindiMap}}
+                {{#showHindiMap}}
         {{> hindi-footer-map}}
+
         {{/showHindiMap}}
         <div class="footer-left-link-icons">
           <div class="footer-left-detail-element">
@@ -145,6 +146,7 @@
       <div class="footer-right-bottom">
         {{#showHindiWeather}}
         {{> hindi-footer-weather}}
+
         {{/showHindiWeather}}
         <div class="madebylabel">
           {{#isHindi}}<span lang="hi">{{madeWithLove}}</span>{{/isHindi}}{{^isHindi}}{{madeWithLove}}{{/isHindi}} </br>
