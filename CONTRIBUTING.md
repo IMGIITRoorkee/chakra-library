@@ -34,7 +34,7 @@ Open every pull request against `staging`.
 
 ## Setup
 
-You need Git and Node.js 20 or newer. Check with `node --version`. There's nothing to install: the library has no dependencies.
+You need Git and Node.js 22 or newer. Check with `node --version`. There's nothing to install: the library has no dependencies.
 
 Fork the repo on GitHub, then clone your fork:
 
