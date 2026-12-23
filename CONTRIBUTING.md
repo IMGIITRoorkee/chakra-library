@@ -61,6 +61,8 @@ npm test
 
 CI runs it too, along with the checks in [Code style](#code-style).
 
+If you changed `library/javascript/`, also run `npm run test:browser`. It clicks through the menu, tabs, accordions, sliders and tables in Chromium, and needs `npm ci` and `npx playwright install chromium` once. See [docs/browser-tests.md](docs/browser-tests.md).
+
 ## Working on an issue
 
 Claim the issue first (see [Taking part in MergeFest](#taking-part-in-mergefest)) and start once you're assigned. If the issue asks for a proposal, post your plan as a comment first and wait for a maintainer to agree.
@@ -142,7 +144,7 @@ git ls-files -z '*.js' '*.mjs' '*.sh' '*.py' | xargs -0 python3 .github/scripts/
 
 Every pull request needs, before it can be merged:
 
-- **CI passing**: unit tests, comment style, JavaScript syntax, fragment checks, copy-paste detection, the linked issue, and the visual and accessibility checks.
+- **CI passing**: unit tests, browser tests, comment style, JavaScript syntax, fragment checks, copy-paste detection, the linked issue, and the visual and accessibility checks.
 - **Approval from a maintainer** from [`.github/CODEOWNERS`](.github/CODEOWNERS) (the IMG CMS team, who are asked to review automatically), or two for changes to `library/javascript/`.
 
 Reviewers may ask for changes. Push new commits to the same branch instead of opening a new pull request, reply to every comment, and resolve a conversation only once you've dealt with it. A new push dismisses earlier approvals, so ask for a re-review when you're done.
