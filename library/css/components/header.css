@@ -8,39 +8,50 @@
   position: relative;
 }
 
-.ui.header .darkmode {
+.ui.header .darkmode,
+.ui.header .sizechange {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  text-align: center;
   gap: 4px;
 }
 
-.ui.header .light-button {
+.ui.header .accessibility button,
+.accessibility-hamburger button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 0;
+  background: transparent;
   color: var(--black);
-  width: 20px;
-  height: 20px;
-  border-radius: 2px;
-  font-family: var(--font-lato);
-  font-size: 1rem;
-  text-align: center;
-  line-height: 20px;
-  border: 2px solid var(--bright-blue);
   cursor: pointer;
 }
 
-.ui.header .dark-button {
-  color: var(--white);
-  width: 20px;
-  height: 20px;
-  border-radius: 2px;
-  font-family: var(--font-lato);
-  font-size: 1rem;
-  line-height: 20px;
-  text-align: center;
-  background-color: var(--bright-blue);
+.ui.header .darkmode button,
+.accessibility-hamburger button:is(.ABox, .ABoxFilled) {
+  font: 1rem var(--font-lato);
   border: 2px solid var(--bright-blue);
-  cursor: pointer;
+}
+
+.ui.header .darkmode .dark-button,
+.accessibility-hamburger button.ABoxFilled {
+  color: var(--white);
+  background-color: var(--bright-blue);
+}
+
+.ui.header .accessibility button[aria-pressed="true"],
+.accessibility-hamburger button[aria-pressed="true"] {
+  box-shadow: 0 3px 0 var(--black);
+}
+
+.ui.header .accessibility button:focus-visible,
+.accessibility-hamburger button:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
 }
 
 .ui.header > .ui.main-head > .upperleft {
@@ -89,14 +100,6 @@
   align-items: center;
 }
 
-.ui.header .sizechange {
-  display: flex;
-  align-items: baseline;
-  font-size: 0.75rem;
-  justify-content: space-between;
-  width: 3.5rem;
-}
-
 .ui.header .accessibility {
   display: flex;
   justify-content: space-between;
@@ -111,12 +114,6 @@
 }
 
 .language > a:hover {
-  cursor: pointer;
-}
-
-.ui.header .sizechange .small,
-.ui.header .sizechange .medium,
-.ui.header .sizechange .big {
   cursor: pointer;
 }
 
@@ -221,7 +218,31 @@
   }
 
   .ui.header .upper-head {
+    justify-content: center;
+    padding: 6px 8px;
+  }
+
+  .ui.header .accessibility {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .ui.header .accessibility button,
+  .accessibility-hamburger .sizechange button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ui.header > .upper-head > .left-container,
+  .ui.header .page-options,
+  .ui.header .page-search {
     display: none;
+  }
+
+  .menuContainer .flexbox:not(.navbarVisible) .accessibility-hamburger {
+    visibility: hidden;
   }
 
   .ui.header.department .top-nav {
@@ -232,22 +253,11 @@
     display: unset;
   }
 
-  .ui.header .sizechange,
-  .ui.header .page-options,
-  .ui.header .divider,
-  .ui.header .right-container,
-  .ui.header .left-container,
-  .ui.header .language,
-  .ui.header .dark-light-mode {
-    display: none;
-  }
-
-  .ui.header .accessibility {
-    max-width: 1rem;
-  }
-
   /* 44px tap target; the negative margin keeps the 20px icon on the 16px gutter */
   .ui.header .hamburger-container {
+    border: 0;
+    background: transparent;
+    padding: 0;
     display: flex;
     flex: none;
     align-items: center;
@@ -280,6 +290,25 @@
   .ui.header.department .main-head {
     display: flex;
     margin: 0;
+  }
+
+  /* Older headers put the toolbar beside the logos. Give it its own row. */
+  .ui.header .main-head:has(> .upperleft) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .ui.header .main-head:has(> .upperleft) > .g20-logo {
+    width: min(18vw, 6rem);
+  }
+
+  .ui.header .main-head > .upperleft {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .ui.header .upperleft .accessibility {
+    column-gap: 8px;
   }
 
   .ui.header.department .logo-header {

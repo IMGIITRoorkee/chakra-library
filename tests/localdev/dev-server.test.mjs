@@ -58,13 +58,13 @@ test('test pages point at this server instead of production', async () => {
     assert.doesNotMatch(body, /localhost:5500/, page);
   }
   const header = await (await fetch(`${server.url}/test/components/header.html`)).text();
-  assert.ok(header.includes(`src="${server.url}/library/javascript/components/menu.js`));
+  assert.ok(header.includes(`src="${server.url}/library/javascript/components/header.js`));
 });
 
 test('rewrites use the Host the browser asked for', async () => {
   const { port } = new URL(server.url);
   const res = await rawRequest('/test/components/header.html', { headers: { Host: `localhost:${port}` } });
-  assert.ok(res.body.includes(`src="http://localhost:${port}/library/javascript/components/menu.js`));
+  assert.ok(res.body.includes(`src="http://localhost:${port}/library/javascript/components/header.js`));
   const odd = await rawRequest('/test/components/header.html', { headers: { Host: 'evil"><script>' } });
   assert.ok(odd.body.includes(`src="${server.url}/library/`));
 });
