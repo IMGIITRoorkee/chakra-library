@@ -17,6 +17,29 @@ function makeHash(length) {
 const intervalIDs = {};
 const sliderMap = {};
 const sliderHeights = {};
+const sliderAutoState = {};
+const SLIDER_PAUSE_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"></rect><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"></rect></svg>';
+const SLIDER_PLAY_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><polygon points="4,2 14,8 4,14" fill="currentColor"></polygon></svg>';
+const sliderMatchMedia = (typeof window !== "undefined" && window.matchMedia) || (typeof matchMedia === "function" ? matchMedia : null);
+const sliderMotionQuery = sliderMatchMedia
+  ? sliderMatchMedia("(prefers-reduced-motion: reduce)")
+  : { matches: false };
+
+const updateSliderPauseButton = (sliderHash) => {
+  const state = sliderAutoState[sliderHash];
+  if (!state || !state.button) return;
+  const paused = state.userPaused || state.isHovered || state.hasFocus;
+  state.button.setAttribute("aria-label", state.userPaused ? "Play slider" : "Pause slider");
+  state.button.innerHTML = state.userPaused ? SLIDER_PLAY_ICON : SLIDER_PAUSE_ICON;
+  state.button.classList.toggle("is-paused", paused);
+};
+
+const stopAutoSlide = (sliderHash) => {
+  if (intervalIDs[sliderHash]) {
+    clearInterval(intervalIDs[sliderHash]);
+    intervalIDs[sliderHash] = null;
+  }
+};
 
 const calculateMaxSliderHeight = (sliderHash) => {
   const sliderElement = document.getElementById(sliderHash);
@@ -288,9 +311,14 @@ const startAutoSlide = (sliderHash, numCards) => {
   }, AUTO_SLIDE_INTERVAL_MS);
 };
 
-const stopAutoSlide = (sliderHash) => {
-  clearInterval(intervalIDs[sliderHash]);
-  intervalIDs[sliderHash] = null;
+const syncSliderAutoSlide = (sliderHash) => {
+  updateSliderPauseButton(sliderHash);
+  const state = sliderAutoState[sliderHash];
+  if (!state || state.userPaused || state.isHovered || state.hasFocus) {
+    stopAutoSlide(sliderHash);
+  } else {
+    startAutoSlide(sliderHash, sliderMap[sliderHash]);
+  }
 };
 
 const layoutSlider = (hash) => {
@@ -346,34 +374,83 @@ const initSliders = () => {
     rightArrowElement.setAttribute("src", rightArrow);
     rightArrowContainer.appendChild(rightArrowElement);
 
+    const pauseButton = document.createElement("button");
+    pauseButton.type = "button";
+    pauseButton.className = "slider-pause";
+    sliderAutoState[hash] = {
+      userPaused: Boolean(sliderMotionQuery.matches),
+      isHovered: false,
+      hasFocus: false,
+      button: pauseButton,
+    };
+
+    const bindSliderArrow = (arrowEl, label, isLeft) => {
+      arrowEl.setAttribute("role", "button");
+      arrowEl.setAttribute("tabindex", "0");
+      arrowEl.setAttribute("aria-label", label);
+      const trigger = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        reorderSlides(hash, sliderMap[hash], isLeft);
+        syncSliderAutoSlide(hash);
+      };
+      arrowEl.addEventListener("click", trigger);
+      arrowEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") trigger(e);
+      });
+    };
+
     outerContainer.appendChild(container);
     sliders[i].appendChild(leftArrowContainer);
     sliders[i].appendChild(outerContainer);
     sliders[i].appendChild(rightArrowContainer);
+    sliders[i].appendChild(pauseButton);
 
-    leftArrowElement.addEventListener("click", function (e) {
+    bindSliderArrow(leftArrowElement, "Previous cards", true);
+    bindSliderArrow(rightArrowElement, "Next cards", false);
+
+    pauseButton.addEventListener("click", (e) => {
       e.stopPropagation();
-      e.preventDefault();
-      reorderSlides(hash, sliderMap[hash], true);
-      startAutoSlide(hash, sliderMap[hash]);
+      sliderAutoState[hash].userPaused = !sliderAutoState[hash].userPaused;
+      if (!sliderAutoState[hash].userPaused) sliderAutoState[hash].hasFocus = false;
+      syncSliderAutoSlide(hash);
     });
 
-    rightArrowElement.addEventListener("click", function (e) {
-      e.stopPropagation();
-      e.preventDefault();
-      reorderSlides(hash, sliderMap[hash], false);
-      startAutoSlide(hash, sliderMap[hash]);
+    sliders[i].addEventListener("mouseenter", () => {
+      sliderAutoState[hash].isHovered = true;
+      syncSliderAutoSlide(hash);
     });
-
-    sliders[i].addEventListener("mouseenter", () => stopAutoSlide(hash));
-    sliders[i].addEventListener("mouseleave", () => startAutoSlide(hash, sliderMap[hash]));
+    sliders[i].addEventListener("mouseleave", () => {
+      sliderAutoState[hash].isHovered = false;
+      syncSliderAutoSlide(hash);
+    });
+    sliders[i].addEventListener("focusin", (e) => {
+      if (e.target === pauseButton) return;
+      sliderAutoState[hash].hasFocus = true;
+      syncSliderAutoSlide(hash);
+    });
+    sliders[i].addEventListener("focusout", (e) => {
+      if (e.relatedTarget && sliders[i].contains(e.relatedTarget)) return;
+      sliderAutoState[hash].hasFocus = false;
+      syncSliderAutoSlide(hash);
+    });
 
     container.querySelectorAll("img").forEach((image) => {
       if (!image.complete) image.addEventListener("load", () => relayoutSlider(hash));
     });
 
     layoutSlider(hash);
-    startAutoSlide(hash, sliderMap[hash]);
+    syncSliderAutoSlide(hash);
+  }
+
+  if (sliderMotionQuery.addEventListener) {
+    sliderMotionQuery.addEventListener("change", (e) => {
+      const reduced = Boolean(e.matches);
+      for (const hash of Object.keys(sliderAutoState)) {
+        sliderAutoState[hash].userPaused = reduced;
+        syncSliderAutoSlide(hash);
+      }
+    });
   }
 
   document.fonts.ready.then(() => Object.keys(sliderMap).forEach(relayoutSlider));
