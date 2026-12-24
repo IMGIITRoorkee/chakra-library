@@ -42,3 +42,19 @@ test('it moves on by itself every four seconds', () => browser.withPage('carouse
   await page.clock.runFor(8000);
   assert.equal((await shown(page)).slide, 3);
 }));
+
+test('the pause button stops it moving on, and pressing it again starts it', () => browser.withPage('carousel', options, async (page) => {
+  const button = page.locator('.carousel-pause');
+  assert.equal(await button.getAttribute('aria-label'), 'Pause carousel');
+  await button.click();
+  await page.mouse.move(0, 0);
+  assert.equal(await button.getAttribute('aria-label'), 'Play carousel');
+  await page.clock.runFor(12000);
+  assert.equal((await shown(page)).slide, 0);
+
+  await button.click();
+  await page.mouse.move(0, 0);
+  assert.equal(await button.getAttribute('aria-label'), 'Pause carousel');
+  await page.clock.runFor(4000);
+  assert.equal((await shown(page)).slide, 1);
+}));

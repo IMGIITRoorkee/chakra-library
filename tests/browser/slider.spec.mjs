@@ -35,3 +35,19 @@ test('it moves on by itself after five seconds', () => browser.withPage('slider'
   await page.clock.runFor(1200);
   assert.notEqual((await visibleCards(page))[0], 'aliceblue');
 }));
+
+test('the pause button stops it moving on, and pressing it again starts it', () => browser.withPage('slider', { clock: true }, async (page) => {
+  const button = page.locator('.slider-pause');
+  assert.equal(await button.getAttribute('aria-label'), 'Pause slider');
+  await button.click();
+  await page.mouse.move(0, 0);
+  assert.equal(await button.getAttribute('aria-label'), 'Play slider');
+  await page.clock.runFor(15000);
+  assert.equal((await visibleCards(page))[0], 'aliceblue');
+
+  await button.click();
+  await page.mouse.move(0, 0);
+  assert.equal(await button.getAttribute('aria-label'), 'Pause slider');
+  await page.clock.runFor(6000);
+  assert.notEqual((await visibleCards(page))[0], 'aliceblue');
+}));
