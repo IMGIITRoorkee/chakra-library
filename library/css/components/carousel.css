@@ -301,3 +301,44 @@
     top: 16%;
   }
 }
+
+.ui.carousel > .dot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui.carousel > .dot-container > .carousel-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--very-gery-blue);
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+
+.ui.carousel > .dot-container > .carousel-pause:hover {
+  border-color: var(--bright-blue);
+  background-color: var(--grey-blue);
+}
+
+.ui.carousel > .dot-container > .carousel-pause:focus-visible,
+.ui.carousel > .flexbox > .prev:focus-visible,
+.ui.carousel > .flexbox > .next:focus-visible {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui.carousel > .ui.image.fluid,
+  .ui.carousel > .ui.image > .ui.section-heading,
+  .ui.carousel > .ui.image > .ui.intro-text {
+    animation: none;
+  }
+}

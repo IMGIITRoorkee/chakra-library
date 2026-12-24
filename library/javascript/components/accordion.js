@@ -33,7 +33,7 @@ for (var i = 0; accordions !== null && i < accordions.length; i++) {
       title.addEventListener('click', function (e) {
         e.stopPropagation()
         e.preventDefault()
-        var accesibility = document.body.classList.contains('dark') ? 'accessibility_' : ''
+        var accesibility = document.body.closest('.dark') ? 'accessibility_' : ''
 
         if (e.target) {
           if (e.target === arrow) {

@@ -45,21 +45,25 @@ function capped(rows, render, noun) {
 
 function visualSection(visual) {
   const out = ['### Screenshots'];
+  const columns = visual.variants ?? visual.widths;
   const changed = visual.rows.filter(isChanged);
-  out.push('', `${visual.rows.length} pages × ${visual.widths.length} widths (${visual.widths.join(', ')} px) compared with the base branch.`);
+  const scope = visual.darkWidths?.length
+    ? `${visual.rows.length} pages × ${columns.length} variants (${visual.widths.join(', ')} px light; ${visual.darkWidths.join(', ')} px dark)`
+    : `${visual.rows.length} pages × ${columns.length} widths (${columns.join(', ')} px)`;
+  out.push('', `${scope} compared with the base branch.`);
   if (!changed.length) {
     out.push('', 'No visual differences.');
   } else {
     out.push('', `**${changed.length}** ${changed.length === 1 ? 'page looks' : 'pages look'} different. Values are the share of pixels that changed; this never fails the check.`);
-    out.push('', capped(changed, (rows) => visualTable(rows, visual.widths), 'pages'));
-    out.push('', '<details><summary>All pages</summary>', '', visualTable(visual.rows, visual.widths), '', '</details>');
+    out.push('', capped(changed, (rows) => visualTable(rows, columns), 'pages'));
+    out.push('', '<details><summary>All pages</summary>', '', visualTable(visual.rows, columns), '', '</details>');
   }
   return out.join('\n');
 }
 
 function axeSection(axe) {
   const { diff, raises = [], headTotal, baseTotal } = axe;
-  const out = ['### Accessibility (axe-core, WCAG 2 A/AA, 1440 px)'];
+  const out = ['### Accessibility (axe-core, WCAG 2 A/AA, 1440 px, light and dark)'];
   if (typeof headTotal === 'number') {
     const delta = typeof baseTotal === 'number' ? ` (base branch: ${baseTotal})` : '';
     out.push('', `Violating elements on this branch: ${headTotal}${delta}.`);
@@ -109,7 +113,7 @@ export function renderSummary({ visual = null, axe, blocked = {}, captureErrors 
   if (visual) out.push('', visualSection(visual));
   out.push('', axeSection(axe));
   if (captureErrors.length) {
-    out.push('', '### Screenshots that failed', '', ...captureErrors.slice(0, MAX_ROWS).map((e) => `- ${cell(e.page)} @ ${e.width}: ${cell(e.error)}`));
+    out.push('', '### Screenshots that failed', '', ...captureErrors.slice(0, MAX_ROWS).map((e) => `- ${cell(e.page)} @ ${e.variant ?? e.width}: ${cell(e.error)}`));
   }
   const hosts = Object.entries(blocked);
   if (hosts.length) {
