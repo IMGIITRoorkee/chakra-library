@@ -12,31 +12,66 @@
       "image-alt": 4,
       "select-name": 1
     },
+    "100083/dark": {
+      "color-contrast": 153,
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 8,
+      "select-name": 1
+    },
+    "100550/dark": {
+      "color-contrast": 153,
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 4,
+      "select-name": 1
+    },
     "bread-crumbs": {
+      "image-alt": 2
+    },
+    "bread-crumbs/dark": {
       "image-alt": 2
     },
     "bulleted-list": {
       "image-alt": 10
     },
-    "carousel": {
-      "image-alt": 2
+    "bulleted-list/dark": {
+      "image-alt": 10
     },
+    "carousel": {},
+    "carousel/dark": {},
     "center-header": {
+      "image-alt": 4
+    },
+    "center-header/dark": {
       "image-alt": 4
     },
     "color-test": {
       "color-contrast": 6,
       "image-alt": 20
     },
+    "color-test/dark": {
+      "image-alt": 20
+    },
     "complete-info-card": {
       "color-contrast": 4,
+      "image-alt": 16
+    },
+    "complete-info-card/dark": {
       "image-alt": 16
     },
     "contact-card": {
       "image-alt": 8,
       "link-name": 6
     },
+    "contact-card/dark": {
+      "image-alt": 8,
+      "link-name": 6
+    },
     "department-header": {
+      "image-alt": 4
+    },
+    "department-header/dark": {
       "image-alt": 4
     },
     "description": {},
@@ -44,8 +79,17 @@
       "color-contrast": 15,
       "image-alt": 9
     },
+    "description-card/dark": {
+      "image-alt": 9
+    },
+    "description/dark": {},
     "eighty-twenty-container": {
       "color-contrast": 3,
+      "html-has-lang": 1,
+      "image-alt": 42,
+      "link-name": 18
+    },
+    "eighty-twenty-container/dark": {
       "html-has-lang": 1,
       "image-alt": 42,
       "link-name": 18
@@ -53,6 +97,7 @@
     "event-item": {
       "color-contrast": 1
     },
+    "event-item/dark": {},
     "faculty-card": {
       "image-alt": 20,
       "scrollable-region-focusable": 2
@@ -64,8 +109,24 @@
       "image-alt": 60,
       "scrollable-region-focusable": 3
     },
+    "faculty-card-test/dark": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 60,
+      "scrollable-region-focusable": 3
+    },
+    "faculty-card/dark": {
+      "image-alt": 20,
+      "scrollable-region-focusable": 2
+    },
     "faculty-list-page": {
       "color-contrast": 32,
+      "html-has-lang": 1,
+      "image-alt": 113,
+      "list": 9,
+      "scrollable-region-focusable": 4
+    },
+    "faculty-list-page/dark": {
       "html-has-lang": 1,
       "image-alt": 113,
       "list": 9,
@@ -81,26 +142,59 @@
       "list": 9,
       "select-name": 1
     },
+    "faculty-profile-page/dark": {
+      "color-contrast": 165,
+      "html-has-lang": 1,
+      "image-alt": 17,
+      "list": 9,
+      "select-name": 1
+    },
+    "faculty-profile/dark": {
+      "color-contrast": 6,
+      "image-alt": 5,
+      "scrollable-region-focusable": 1
+    },
     "flexbox": {
+      "color-contrast": 4,
+      "image-alt": 16
+    },
+    "flexbox/dark": {
       "color-contrast": 12,
       "image-alt": 16
     },
     "floating-button": {
       "image-alt": 1
     },
+    "floating-button/dark": {
+      "image-alt": 1
+    },
     "footer": {
+      "image-alt": 9,
+      "link-name": 5
+    },
+    "footer/dark": {
       "image-alt": 9,
       "link-name": 5
     },
     "full-width-container": {
       "html-has-lang": 1,
-      "image-alt": 4
+      "image-alt": 2
+    },
+    "full-width-container/dark": {
+      "html-has-lang": 1,
+      "image-alt": 2
     },
     "gallery": {
       "document-title": 1
     },
+    "gallery/dark": {
+      "document-title": 1
+    },
     "half-width-container": {
       "color-contrast": 2,
+      "html-has-lang": 1
+    },
+    "half-width-container/dark": {
       "html-has-lang": 1
     },
     "header": {
@@ -113,51 +207,101 @@
       "html-has-lang": 1,
       "image-alt": 5
     },
+    "header-hindi/dark": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 5
+    },
+    "header/dark": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 4
+    },
     "homepage": {
       "color-contrast": 5,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 76,
+      "image-alt": 62,
+      "link-name": 18,
+      "list": 15
+    },
+    "homepage/dark": {
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 62,
       "link-name": 18,
       "list": 15
     },
     "icon-card": {
       "image-alt": 4
     },
+    "icon-card/dark": {
+      "image-alt": 4
+    },
     "icon-library": {
       "html-has-lang": 1,
-      "image-alt": 37
+      "image-alt": 35
     },
     "icon-library-dark": {
       "html-has-lang": 1,
-      "image-alt": 11
+      "image-alt": 6
+    },
+    "icon-library-dark/dark": {
+      "html-has-lang": 1,
+      "image-alt": 6
+    },
+    "icon-library/dark": {
+      "html-has-lang": 1,
+      "image-alt": 35
     },
     "iframe": {
+      "html-has-lang": 1
+    },
+    "iframe/dark": {
       "html-has-lang": 1
     },
     "iitr": {
       "color-contrast": 8,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 79,
+      "image-alt": 67,
       "link-name": 18,
       "list": 15
     },
-    "image": {
-      "color-contrast": 3
+    "iitr/dark": {
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 67,
+      "link-name": 18,
+      "list": 15
     },
+    "image": {},
     "image-accordion": {
+      "image-alt": 4
+    },
+    "image-accordion/dark": {
       "image-alt": 4
     },
     "image-card": {
       "color-contrast": 1,
-      "image-alt": 13
+      "image-alt": 7
     },
-    "image-desc-card": {
-      "image-alt": 2
+    "image-card/dark": {
+      "image-alt": 7
+    },
+    "image-desc-card": {},
+    "image-desc-card/dark": {},
+    "image/dark": {
+      "color-contrast": 3
     },
     "inline_test": {
       "color-contrast": 3,
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 5,
+      "scrollable-region-focusable": 1
+    },
+    "inline_test/dark": {
       "document-title": 1,
       "html-has-lang": 1,
       "image-alt": 5,
@@ -167,7 +311,14 @@
       "color-contrast": 7,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 75,
+      "image-alt": 61,
+      "link-name": 18,
+      "list": 15
+    },
+    "institiue-page/dark": {
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 61,
       "link-name": 18,
       "list": 15
     },
@@ -175,7 +326,14 @@
       "color-contrast": 6,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 75,
+      "image-alt": 61,
+      "link-name": 18,
+      "list": 15
+    },
+    "institute/dark": {
+      "frame-title": 3,
+      "html-has-lang": 1,
+      "image-alt": 61,
       "link-name": 18,
       "list": 15
     },
@@ -183,10 +341,21 @@
       "color-contrast": 5,
       "image-alt": 3
     },
+    "link/dark": {
+      "image-alt": 3
+    },
     "list": {
       "document-title": 1
     },
+    "list/dark": {
+      "document-title": 1
+    },
     "menu": {
+      "image-alt": 27,
+      "link-name": 6,
+      "list": 15
+    },
+    "menu/dark": {
       "image-alt": 27,
       "link-name": 6,
       "list": 15
@@ -196,15 +365,35 @@
       "list": 10,
       "target-size": 112
     },
+    "menu_test/dark": {
+      "color-contrast": 161,
+      "image-alt": 43,
+      "list": 10,
+      "target-size": 112
+    },
     "messed-up-carousel": {
       "color-contrast": 1,
       "html-has-lang": 1,
-      "image-alt": 36,
+      "image-alt": 24,
+      "link-name": 7,
+      "list": 7,
+      "select-name": 1
+    },
+    "messed-up-carousel/dark": {
+      "color-contrast": 1,
+      "html-has-lang": 1,
+      "image-alt": 24,
       "link-name": 7,
       "list": 7,
       "select-name": 1
     },
     "nested-vertical-list": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "select-name": 4
+    },
+    "nested-vertical-list/dark": {
+      "color-contrast": 4,
       "document-title": 1,
       "html-has-lang": 1,
       "select-name": 4
@@ -218,24 +407,50 @@
       "link-name": 5,
       "select-name": 1
     },
+    "new-fac-prof/dark": {
+      "color-contrast": 51,
+      "document-title": 1,
+      "frame-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 13,
+      "link-name": 5,
+      "select-name": 1
+    },
     "normal-accordion": {
       "image-alt": 8
     },
+    "normal-accordion/dark": {
+      "image-alt": 8
+    },
     "notice-item": {},
+    "notice-item/dark": {},
     "numbered-card": {},
+    "numbered-card/dark": {},
     "numbered-list": {
       "color-contrast": 3
     },
+    "numbered-list/dark": {},
     "page-title-box": {
+      "image-alt": 2
+    },
+    "page-title-box/dark": {
       "image-alt": 2
     },
     "profile-placeholder": {
       "color-contrast": 1,
       "image-alt": 1
     },
+    "profile-placeholder/dark": {
+      "image-alt": 1
+    },
     "publication-list": {},
+    "publication-list/dark": {},
     "quote-card": {
       "color-contrast": 6,
+      "image-alt": 6
+    },
+    "quote-card/dark": {
+      "color-contrast": 1,
       "image-alt": 6
     },
     "search": {
@@ -244,15 +459,29 @@
       "link-name": 6,
       "list": 15
     },
+    "search/dark": {
+      "html-has-lang": 1,
+      "image-alt": 25,
+      "link-name": 6,
+      "list": 15
+    },
     "sixty-forty-container": {
       "color-contrast": 5,
       "html-has-lang": 1,
-      "image-alt": 9
+      "image-alt": 3
     },
-    "slider": {
-      "image-alt": 2
+    "sixty-forty-container/dark": {
+      "html-has-lang": 1,
+      "image-alt": 3
     },
+    "slider": {},
+    "slider/dark": {},
     "social-icon": {
+      "html-has-lang": 1,
+      "image-alt": 7,
+      "link-name": 7
+    },
+    "social-icon/dark": {
       "html-has-lang": 1,
       "image-alt": 7,
       "link-name": 7
@@ -261,14 +490,28 @@
       "color-contrast": 4,
       "image-alt": 8
     },
+    "stats-card/dark": {
+      "image-alt": 8
+    },
     "table": {
+      "select-name": 3
+    },
+    "table/dark": {
+      "color-contrast": 4,
       "select-name": 3
     },
     "tabs": {
       "color-contrast": 2,
       "image-alt": 10
     },
+    "tabs/dark": {
+      "image-alt": 10
+    },
     "test": {
+      "document-title": 1,
+      "html-has-lang": 1
+    },
+    "test/dark": {
       "document-title": 1,
       "html-has-lang": 1
     },
@@ -276,11 +519,20 @@
       "color-contrast": 3,
       "image-alt": 3
     },
+    "text-card/dark": {
+      "image-alt": 3
+    },
     "title-bar": {
+      "color-contrast": 1
+    },
+    "title-bar/dark": {
       "color-contrast": 1
     },
     "typography": {
       "color-contrast": 1,
+      "image-alt": 3
+    },
+    "typography/dark": {
       "image-alt": 3
     }
   },

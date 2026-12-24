@@ -76,7 +76,7 @@ test('no production URLs remain in any output text file', async () => {
 
 test('production URLs are rewritten to the base prefix', async () => {
   const header = await readFile(path.join(out, 'test/components/header.html'), 'utf8');
-  assert.ok(header.includes(`src="${BASE}library/javascript/components/menu.js`));
+  assert.ok(header.includes(`src="${BASE}library/javascript/components/header.js`));
   const accordion = await readFile(path.join(out, 'library/javascript/components/accordion.js'), 'utf8');
   assert.match(accordion, /var src = '\/chakra-library\/'/);
   const css = await readFile(path.join(out, 'library/css/components/header.css'), 'utf8');

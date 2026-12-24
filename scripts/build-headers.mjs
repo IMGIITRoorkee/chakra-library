@@ -233,6 +233,7 @@ export function renderAll(root = DEFAULT_ROOT) {
         if (legacy.preset && !preset) throw new Error(`${out}: unknown legacy-format preset "${legacy.preset}"`);
         const ctx = {
           ...FORMAT_DEFAULTS,
+          toolbar: langConf.toolbar,
           homeUrl: langConf.homeUrl,
           subheading: langConf.subheading,
           template: kindConf.template[lang] || kindConf.template.default,
