@@ -11,8 +11,8 @@
     }
 
     function initTabsContainer(container) {
-        var tabs = container.querySelector(':scope > .tabs');
-        var contents = container.querySelector(':scope > .contents');
+        var tabs = container.getElementsByClassName('tabs')[0];
+        var contents = container.getElementsByClassName('contents')[0];
 
         if (!tabs || !contents) {
             console.error("List of tabs or content is NULL for ", container);
@@ -22,7 +22,7 @@
         var tabList = tabs.querySelectorAll(':scope > .tab');
         var contentList = contents.querySelectorAll(':scope > .content');
 
-        if (tabList.length === 0 || tabList.length !== contentList.length) {
+        if (tabList.length === 0 || contentList.length === 0) {
             console.error("Tabs and content don't match up in ", container);
             return;
         }
@@ -36,7 +36,9 @@
                 tabList[k].classList.toggle('active', isSelected);
                 tabList[k].setAttribute('aria-selected', isSelected ? 'true' : 'false');
                 tabList[k].setAttribute('tabindex', isSelected ? '0' : '-1');
-                contentList[k].style.display = isSelected ? 'block' : 'none';
+            }
+            for (var m = 0; m < contentList.length; m++) {
+                contentList[m].style.display = m === index ? 'block' : 'none';
             }
             if (shouldFocus) {
                 tabList[index].focus();
