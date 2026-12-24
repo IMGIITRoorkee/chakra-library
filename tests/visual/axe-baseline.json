@@ -13,14 +13,14 @@
       "select-name": 1
     },
     "100083/dark": {
-      "color-contrast": 152,
+      "color-contrast": 153,
       "document-title": 1,
       "html-has-lang": 1,
       "image-alt": 8,
       "select-name": 1
     },
     "100550/dark": {
-      "color-contrast": 152,
+      "color-contrast": 153,
       "document-title": 1,
       "html-has-lang": 1,
       "image-alt": 4,
@@ -38,17 +38,12 @@
     "bulleted-list/dark": {
       "image-alt": 10
     },
-    "carousel": {
-      "image-alt": 2
-    },
-    "carousel/dark": {
-      "image-alt": 2
-    },
+    "carousel": {},
+    "carousel/dark": {},
     "center-header": {
       "image-alt": 4
     },
     "center-header/dark": {
-      "color-contrast": 6,
       "image-alt": 4
     },
     "color-test": {
@@ -75,7 +70,6 @@
       "image-alt": 4
     },
     "department-header/dark": {
-      "color-contrast": 6,
       "image-alt": 4
     },
     "description": {},
@@ -141,15 +135,16 @@
       "select-name": 1
     },
     "faculty-profile-page/dark": {
-      "color-contrast": 163,
+      "color-contrast": 165,
       "html-has-lang": 1,
       "image-alt": 17,
       "list": 9,
       "select-name": 1
     },
     "faculty-profile/dark": {
-      "color-contrast": 4,
-      "image-alt": 5
+      "color-contrast": 6,
+      "image-alt": 5,
+      "scrollable-region-focusable": 1
     },
     "flexbox": {
       "image-alt": 16
@@ -174,11 +169,11 @@
     },
     "full-width-container": {
       "html-has-lang": 1,
-      "image-alt": 4
+      "image-alt": 2
     },
     "full-width-container/dark": {
       "html-has-lang": 1,
-      "image-alt": 4
+      "image-alt": 2
     },
     "gallery": {
       "document-title": 1
@@ -208,7 +203,6 @@
       "image-alt": 5
     },
     "header/dark": {
-      "color-contrast": 6,
       "document-title": 1,
       "html-has-lang": 1,
       "image-alt": 4
@@ -216,15 +210,14 @@
     "homepage": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 76,
+      "image-alt": 62,
       "link-name": 18,
       "list": 15
     },
     "homepage/dark": {
-      "color-contrast": 6,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 76,
+      "image-alt": 62,
       "link-name": 18,
       "list": 15
     },
@@ -236,19 +229,19 @@
     },
     "icon-library": {
       "html-has-lang": 1,
-      "image-alt": 37
+      "image-alt": 35
     },
     "icon-library-dark": {
       "html-has-lang": 1,
-      "image-alt": 11
+      "image-alt": 6
     },
     "icon-library-dark/dark": {
       "html-has-lang": 1,
-      "image-alt": 11
+      "image-alt": 6
     },
     "icon-library/dark": {
       "html-has-lang": 1,
-      "image-alt": 37
+      "image-alt": 35
     },
     "iframe": {
       "html-has-lang": 1
@@ -259,20 +252,18 @@
     "iitr": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 79,
+      "image-alt": 67,
       "link-name": 18,
       "list": 15
     },
     "iitr/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 79,
+      "image-alt": 67,
       "link-name": 18,
       "list": 15
     },
-    "image": {
-      "color-contrast": 3
-    },
+    "image": {},
     "image-accordion": {
       "image-alt": 4
     },
@@ -280,17 +271,13 @@
       "image-alt": 4
     },
     "image-card": {
-      "image-alt": 13
+      "image-alt": 7
     },
     "image-card/dark": {
-      "image-alt": 13
+      "image-alt": 7
     },
-    "image-desc-card": {
-      "image-alt": 2
-    },
-    "image-desc-card/dark": {
-      "image-alt": 2
-    },
+    "image-desc-card": {},
+    "image-desc-card/dark": {},
     "image/dark": {
       "color-contrast": 3
     },
@@ -309,30 +296,28 @@
     "institiue-page": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 75,
+      "image-alt": 61,
       "link-name": 18,
       "list": 15
     },
     "institiue-page/dark": {
-      "color-contrast": 6,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 75,
+      "image-alt": 61,
       "link-name": 18,
       "list": 15
     },
     "institute": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 75,
+      "image-alt": 61,
       "link-name": 18,
       "list": 15
     },
     "institute/dark": {
-      "color-contrast": 6,
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 75,
+      "image-alt": 61,
       "link-name": 18,
       "list": 15
     },
@@ -371,7 +356,7 @@
     },
     "messed-up-carousel": {
       "html-has-lang": 1,
-      "image-alt": 36,
+      "image-alt": 24,
       "link-name": 7,
       "list": 7,
       "select-name": 1
@@ -379,7 +364,7 @@
     "messed-up-carousel/dark": {
       "color-contrast": 1,
       "html-has-lang": 1,
-      "image-alt": 36,
+      "image-alt": 24,
       "link-name": 7,
       "list": 7,
       "select-name": 1
@@ -405,7 +390,7 @@
       "select-name": 1
     },
     "new-fac-prof/dark": {
-      "color-contrast": 48,
+      "color-contrast": 51,
       "document-title": 1,
       "frame-title": 1,
       "html-has-lang": 1,
@@ -460,18 +445,14 @@
     },
     "sixty-forty-container": {
       "html-has-lang": 1,
-      "image-alt": 9
+      "image-alt": 3
     },
     "sixty-forty-container/dark": {
       "html-has-lang": 1,
-      "image-alt": 9
+      "image-alt": 3
     },
-    "slider": {
-      "image-alt": 2
-    },
-    "slider/dark": {
-      "image-alt": 2
-    },
+    "slider": {},
+    "slider/dark": {},
     "social-icon": {
       "html-has-lang": 1,
       "image-alt": 7,
