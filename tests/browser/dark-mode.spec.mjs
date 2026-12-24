@@ -9,7 +9,7 @@ after(() => browser.close());
 const look = (page) => page.evaluate(() => {
   const icon = document.querySelector('#hamBurger img');
   return {
-    theme: document.body.className,
+    theme: document.documentElement.className,
     background: getComputedStyle(document.body).backgroundColor,
     name: icon.getAttribute('data-icon'),
     file: icon.getAttribute('src').split('/').pop(),
