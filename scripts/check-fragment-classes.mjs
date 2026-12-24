@@ -7,6 +7,7 @@ const FRAGMENTS = ['library/html', 'Hindi/library/html'];
 const BASELINE = 'scripts/fragment-class-baseline.json';
 
 const HOOKS = new Map([
+  ['light-button', 'library/javascript/components/header.js selects it to label the light mode button and remember the choice.'],
   ['weatherwidget-io', 'library/javascript/components/weather-widget.js finds these anchors and supplies their styles when embedding the weather iframe.'],
 ]);
 

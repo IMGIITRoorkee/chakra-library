@@ -17,6 +17,8 @@ transpiler hook that needs no CSS, add its exact name to the hook map in the
 checker with a reason and a reference to the code that consumes it.
 The initial exception is `weatherwidget-io`, consumed by
 `library/javascript/components/weather-widget.js`.
+`light-button`, the light mode button in the headers, is selected by
+`library/javascript/components/header.js`.
 
 ## Existing unstyled classes
 
