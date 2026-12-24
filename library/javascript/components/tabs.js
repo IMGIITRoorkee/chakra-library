@@ -53,12 +53,13 @@
 
             tab.id = tabId;
             tab.setAttribute('role', 'tab');
-            tab.setAttribute('aria-controls', panelId);
 
-            panel.id = panelId;
-            panel.setAttribute('role', 'tabpanel');
-            panel.setAttribute('aria-labelledby', tabId);
-
+            if(panel){
+                tab.setAttribute('aria-controls', panelId);
+                panel.id = panelId;
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', tabId);
+            }
             (function (index) {
                 tab.addEventListener('click', function (e) {
                     e.stopPropagation();
