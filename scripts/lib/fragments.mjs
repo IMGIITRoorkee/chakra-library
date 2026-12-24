@@ -6,7 +6,7 @@ export const FRAGMENT_DIRS = ['library/html', 'Hindi/library/html'];
 export const PREVIEW_PREFIX = 'preview';
 
 // Same scripts, in the same order, that generated iitr.ac.in pages load after the body.
-const PAGE_SCRIPTS = ['search', 'menu', 'header', 'color_change', 'social-icon', 'icon-library'];
+const PAGE_SCRIPTS = ['search', 'menu', 'color_change', 'social-icon', 'icon-library'];
 
 const PRODUCTION = 'https://cmsredesign.channeli.in';
 
@@ -47,7 +47,7 @@ export function isFragmentPath(relPath) {
 // Production absolute URLs on purpose: the caller runs the page through the same rewrite as every other file.
 export function fragmentPreviewHtml(relPath, fragment) {
   const lang = relPath.startsWith('Hindi/') ? 'hi' : 'en';
-  const scripts = PAGE_SCRIPTS.map(
+  const scripts = PAGE_SCRIPTS.filter(name => name !== 'menu' || fragment.includes('menuContainer')).map(
     (name) => `<script src="${PRODUCTION}/library/javascript/components/${name}.js"></script>`,
   ).join('\n');
   return `<!DOCTYPE html>
@@ -56,11 +56,12 @@ export function fragmentPreviewHtml(relPath, fragment) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Preview: ${escapeHtml(relPath)}</title>
+<script src="${PRODUCTION}/library/javascript/components/header.js"></script>
 <link rel="stylesheet" href="${PRODUCTION}/library/css/index.css">
 </head>
 <body>
 ${fragment}
-<p style="margin:2rem;font:14px/1.5 sans-serif;color:#555">
+<p style="margin:2rem;font:14px/1.5 sans-serif;color:var(--black);overflow-wrap:anywhere">
 Fragment preview of <code>${escapeHtml(relPath)}</code>, wrapped the way generated pages include it.
 </p>
 ${scripts}

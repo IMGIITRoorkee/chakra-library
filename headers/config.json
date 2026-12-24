@@ -2,11 +2,29 @@
   "languages": {
     "en": {
       "dir": "library/html",
+      "toolbar": {
+        "small": "Smaller text",
+        "medium": "Default text size",
+        "big": "Larger text",
+        "light": "Light mode",
+        "dark": "Dark mode",
+        "menu": "Menu",
+        "search": "Search"
+      },
       "homeUrl": "https://iitr.ac.in/",
       "subheading": "INDIAN INSTITUTE OF TECHNOLOGY ROORKEE"
     },
     "hi": {
       "dir": "Hindi/library/html",
+      "toolbar": {
+        "small": "छोटा पाठ",
+        "medium": "सामान्य आकार का पाठ",
+        "big": "बड़ा पाठ",
+        "light": "लाइट मोड",
+        "dark": "डार्क मोड",
+        "menu": "मेनू",
+        "search": "खोजें"
+      },
       "homeUrl": "https://iitr.ac.in/Hindi/",
       "subheading": "भारतीय प्रौद्योगिकी संस्थान रुड़की"
     }
