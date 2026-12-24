@@ -52,7 +52,19 @@ sortingTest('empty cells come first in a column of numbers', ['100', '', '25'], 
 
 sortingTest('a column with any other text still sorts as text', ['100', '8 seats', '25', 'NA'], ['100', '25', '8 seats', 'NA']);
 
-sortingTest('dates and codes are not taken for numbers', ['12-2024', '3-2025', '1.2.3'], ['1.2.3', '12-2024', '3-2025']);
+sortingTest('months and years sort by date, both ways', ['3-2025', '12-2025', '12-2024'],
+  ['12-2024', '3-2025', '12-2025'], ['12-2025', '3-2025', '12-2024']);
+
+sortingTest('full dates sort by date, day first', ['05/01/2025', '10/12/2024', '31/01/2025', '1/2/2025'],
+  ['10/12/2024', '05/01/2025', '31/01/2025', '1/2/2025']);
+
+sortingTest('dates can be written in different ways', ['15 Mar 2025', 'April 2025', 'March 2, 2025', '2025-03-10', '1st Sept. 2024', '20.3.2025', ''],
+  ['', '1st Sept. 2024', 'March 2, 2025', '2025-03-10', '15 Mar 2025', '20.3.2025', 'April 2025']);
+
+sortingTest('codes and dates that cannot exist sort as text', ['12-2024', '3-2025', '13-2023', '1.2.3'],
+  ['1.2.3', '12-2024', '13-2023', '3-2025']);
+
+sortingTest('years and academic years keep their order', ['2025-26', '2010-11', '2024-25'], ['2010-11', '2024-25', '2025-26']);
 
 sortingTest('text ignores capitals', ['banana', 'Cherry', 'apple'], ['apple', 'banana', 'Cherry'], ['Cherry', 'banana', 'apple']);
 
