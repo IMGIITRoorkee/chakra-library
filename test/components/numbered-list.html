@@ -9,43 +9,13 @@
   </head>
 
   <body>
-    Numbered List
+    Numbered List (Legacy div markup)
     <hr />
     <div class="ui full-width-container light-blue">
       <div class="ui numbered-list">
         <div class="listItem">
           <div class="content">
             <div class="ui sub-heading">Contact the faculty Members</div>
-            <div class="ui one-liner-captions">
-              If the client has identified an individual faculty member who can
-              handle his problem, he can write a few words If the client has
-              identified an individual faculty member who can handle his
-              problem, he can write a few words If the client has identified an
-              individual faculty member who can handle his problem, he can write
-              a few words If the client has identified an individual faculty
-              member who can handle his problem, he can write a few words If the
-              client has identified an individual faculty member who can handle
-              his problem, he can write a few words
-            </div>
-          </div>
-        </div>
-        <div class="listItem">
-          <div class="content">
-            <div class="ui sub-heading">
-              Contact the faculty Members Contact the faculty Members
-            </div>
-            <div class="ui one-liner-captions">
-              If the client has identified an individual faculty member who can
-              handle his problem, he can write a few words If the client has
-              identified an individual faculty member who can handle his
-              problem, he can write a few words If the client has identified an
-              individual faculty member who can handle his problem, he can write
-              a few words
-            </div>
-          </div>
-        </div>
-        <div class="listItem">
-          <div class="content">
             <div class="ui one-liner-captions">
               If the client has identified an individual faculty member who can
               handle his problem, he can write a few words
@@ -58,6 +28,37 @@
           </div>
         </div>
       </div>
+    </div>
+
+    Semantic Numbered List (ol/li with linked item)
+    <hr />
+    <div class="ui full-width-container light-blue">
+      <ol class="ui numbered-list" role="list">
+        <li class="listItem">
+          <div class="content">
+            <div class="ui sub-heading">Contact the faculty Members</div>
+            <div class="ui one-liner-captions">
+              If the client has identified an individual faculty member who can
+              handle his problem, he can write a few words
+            </div>
+          </div>
+        </li>
+        <li class="listItem">
+          <a class="listItem-link" href="#step-two">
+            <div class="content">
+              <div class="ui sub-heading">Contact the faculty Members (Linked Item)</div>
+              <div class="ui one-liner-captions">
+                Keyboard-focusable linked numbered list item with aria-hidden visual counter
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="listItem">
+          <div class="content">
+            <div class="ui sub-heading">Contact the faculty Members</div>
+          </div>
+        </li>
+      </ol>
     </div>
     <script src="../../library/javascript/components/numbered-list.js"></script>
     <script src="../../library/javascript/components/color_change.js"></script>
