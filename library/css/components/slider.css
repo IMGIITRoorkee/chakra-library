@@ -125,3 +125,41 @@
 .ui.slider > .right-arrow-container > .arrow:hover {
     cursor: pointer;
 }
+.ui.slider > .slider-pause {
+  grid-area: 2 / 2 / 3 / 3;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--very-gery-blue);
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+
+.ui.slider > .slider-pause:hover {
+  border-color: var(--bright-blue);
+  background-color: var(--grey-blue);
+}
+
+.ui.slider > .slider-pause:focus-visible,
+.ui.slider .arrow:focus-visible {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 2px;
+}
+
+@media only screen and (max-width: 600px) {
+  .ui.slider {
+    grid-template: auto auto auto / 1fr 1fr;
+  }
+
+  .ui.slider > .slider-pause {
+    grid-area: 3 / 1 / 4 / 3;
+    margin-top: 0.5rem;
+  }
+}
