@@ -1,3 +1,4 @@
+html:not(.dark),
 .light {
   --gradient-blue: linear-gradient(
     180deg,

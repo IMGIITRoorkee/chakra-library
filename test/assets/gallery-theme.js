@@ -30,6 +30,10 @@
 
   function init() {
     var fromUrl = new URLSearchParams(window.location.search).get('theme');
+    if (document.querySelector('.ui.header .darkmode button') && typeof applyContrast === 'function') {
+      if (fromUrl === 'dark' || fromUrl === 'light') applyContrast(fromUrl === 'dark');
+      return;
+    }
     var theme = fromUrl === 'dark' || fromUrl === 'light' ? fromUrl : stored() || 'light';
 
     var button = document.createElement('button');
