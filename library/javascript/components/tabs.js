@@ -1,102 +1,97 @@
 
-function makeid(length) {
-    var result = '';
-    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    var charactersLength = characters.length;
-    for (var i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
-    }
-    return result;
-}
-
-var tabsContainers = document.querySelectorAll('.ui.tabs-container')
-for (var i = 0; (tabsContainers !== null) && (i < tabsContainers.length); i++) {
-
-
-    // Assign IDs
-    const tabsHash = makeid(15)
-    var tabIterator = 0;
-    var contentIterator = 0
-    if(tabsContainers[i].children){
-        const tabsIDAssignment = tabsContainers[i].children[0]
-        const contentsIDAssignment = tabsContainers[i].children[1]
-
-        for(var j = 0; j < tabsIDAssignment.children.length; j++){
-            tabsIDAssignment.children[j].id = `tabs-${tabsHash}-tab-${j}`
+(function () {
+    function makeid(length) {
+        var result = '';
+        var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for (var i = 0; i < length; i++) {
+            result += characters.charAt(Math.floor(Math.random() * charactersLength));
         }
-
-        for(var j = 0; j < contentsIDAssignment.children.length; j++){
-            contentsIDAssignment.children[j].id = `tabs-${tabsHash}-content-${j}`
-        }
+        return result;
     }
 
+    function initTabsContainer(container) {
+        var tabs = container.querySelector(':scope > .tabs');
+        var contents = container.querySelector(':scope > .contents');
 
-    const tabsList = tabsContainers[i].getElementsByClassName('tabs')
-    const contentsList = tabsContainers[i].getElementsByClassName('contents')
+        if (!tabs || !contents) {
+            console.error("List of tabs or content is NULL for ", container);
+            return;
+        }
 
-    if ((tabsList !== null) && (contentsList !== null)) {
+        var tabList = tabs.querySelectorAll(':scope > .tab');
+        var contentList = contents.querySelectorAll(':scope > .content');
 
-        const tabs = tabsList[0]
-        const contents = contentsList[0]
+        if (tabList.length === 0 || tabList.length !== contentList.length) {
+            console.error("Tabs and content don't match up in ", container);
+            return;
+        }
 
-        if ((tabs !== null) && (contents !== null) && (tabs.length === contents.length)) {
+        var tabsHash = makeid(15);
+        tabs.setAttribute('role', 'tablist');
 
-            // const tabsHash = makeid(15)
-            const tabList = tabs.getElementsByClassName('tab')
-            const contentList = contents.getElementsByClassName('content')
-            const size = tabList.length
-
-
-            if (tabList !== null && contentList !== null) {
-
-                // Make the first tab active by default
-                tabList[0].classList += " active"
-                contentList[0].style.display = "block"
-
-                // Handle click
-                for (var j = 0; j < size; j++) {
-
-                    tabList[j].addEventListener('click', function (e) {
-                        e.stopPropagation()
-                        e.preventDefault()
-
-                        if (e.target) {
-
-                            if (!e.target.classList.contains("active")) {
-
-                                // Find the element that is active and render it inactive
-                                const activeTabs = e.target.parentElement.getElementsByClassName('active')
-                                if (activeTabs && activeTabs[0]) {
-                                    const activeTab = activeTabs[0]
-                                    activeTab.classList.toggle("active", false)
-                                    const activeID = activeTab.id
-
-                                    const tabDetail = activeID.split('-')
-                                    const activeContent = document.getElementById(`tabs-${tabDetail[1]}-content-${tabDetail[3]}`)
-                                    activeContent.style.display = "none"
-                                }
-
-                                // Render the current element active
-                                e.target.classList += " active"
-                                const targetDetail = e.target.id.split('-')
-                                const targetContent = document.getElementById(`tabs-${targetDetail[1]}-content-${targetDetail[3]}`)
-                                targetContent.style.display = "block"
-
-                            }
-
-                        }
-                    })
-
-                }
-
-            } else {
-                console.error("List of tabs or content is NULL for ", tabsContainers[i])
+        function activateTab(index, shouldFocus) {
+            for (var k = 0; k < tabList.length; k++) {
+                var isSelected = k === index;
+                tabList[k].classList.toggle('active', isSelected);
+                tabList[k].setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                tabList[k].setAttribute('tabindex', isSelected ? '0' : '-1');
+                contentList[k].style.display = isSelected ? 'block' : 'none';
             }
-
-        } else {
-            console.error("Tabs and content don't match up in ", tabsContainers[i])
+            if (shouldFocus) {
+                tabList[index].focus();
+            }
         }
 
+        for (var j = 0; j < tabList.length; j++) {
+            var tab = tabList[j];
+            var panel = contentList[j];
+            var tabId = 'tabs-' + tabsHash + '-tab-' + j;
+            var panelId = 'tabs-' + tabsHash + '-content-' + j;
+
+            tab.id = tabId;
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-controls', panelId);
+
+            panel.id = panelId;
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tabId);
+
+            (function (index) {
+                tab.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    activateTab(index, false);
+                });
+
+                tab.addEventListener('keydown', function (e) {
+                    var targetIndex = null;
+                    if (e.key === 'ArrowRight') {
+                        targetIndex = (index + 1) % tabList.length;
+                    } else if (e.key === 'ArrowLeft') {
+                        targetIndex = (index - 1 + tabList.length) % tabList.length;
+                    } else if (e.key === 'Home') {
+                        targetIndex = 0;
+                    } else if (e.key === 'End') {
+                        targetIndex = tabList.length - 1;
+                    } else if (e.key === 'Enter' || e.key === ' ') {
+                        targetIndex = index;
+                    }
+
+                    if (targetIndex !== null) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        activateTab(targetIndex, true);
+                    }
+                });
+            })(j);
+        }
+
+        activateTab(0, false);
     }
 
-}
+    var tabsContainers = document.querySelectorAll('.ui.tabs-container');
+    for (var i = 0; i < tabsContainers.length; i++) {
+        initTabsContainer(tabsContainers[i]);
+    }
+})();
