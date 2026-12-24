@@ -74,12 +74,8 @@
 }
 
 .ui.tabs-container > .tabs > .tab:focus-visible {
-  outline: 2px solid var(--bright-blue);
+  outline: 2px solid currentColor;
   outline-offset: -2px;
-}
-
-.ui.tabs-container.inverted > .tabs > .tab:focus-visible {
-  outline-color: var(--white);
 }
 
 .ui.tabs-container.primary > .tabs > .tab.active {
