@@ -5,7 +5,7 @@ function loadSearchScript() {
   if (!searchScript) {
     searchScript = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'https://cmsredesign.channeli.in/library/javascript/components/search_function.js';
+      script.src = 'https://cmsredesign.channeli.in/library/javascript/components/search_function.js?v=2';
       script.onload = () => resolve();
       script.onerror = () => {
         searchScript = null;
