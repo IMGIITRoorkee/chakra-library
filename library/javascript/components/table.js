@@ -167,6 +167,7 @@ let tables = document.querySelectorAll('.ui.table-container')
 
 for (let table of tables) {
   let mango = table.querySelector('.listDisplayPerPg')
+  if (!mango) continue
   let reportsPerPage = mango.options[mango.selectedIndex].value
   let pager = new Pager('tadminViewReport', reportsPerPage, table)
   tableMap.set(table, pager)
