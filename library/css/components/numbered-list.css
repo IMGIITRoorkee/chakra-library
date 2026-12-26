@@ -1,6 +1,21 @@
 .ui.numbered-list {
     max-width: 100%;
     padding: 1.25rem;
+    list-style: none;
+    margin: 0;
+}
+
+.ui.numbered-list > .listItem > a.listItem-link,
+.ui.numbered-list > .listItem > a.listItem-link:visited {
+    display: flex;
+    color: inherit;
+    text-decoration: none;
+    width: 100%;
+}
+
+.ui.numbered-list > .listItem > a.listItem-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 
@@ -10,22 +25,26 @@
     line-height: 1.3;
 }
 
-.ui.numbered-list > .listItem > .content {
+.ui.numbered-list > .listItem > .content,
+.ui.numbered-list > .listItem > a.listItem-link > .content {
     display: flex;
     flex-direction: column;
 }
 
-.ui.numbered-list > .listItem > .item-no {
+.ui.numbered-list > .listItem > .item-no,
+.ui.numbered-list > .listItem > a.listItem-link > .item-no {
     color: var(--black);
     font-size: 1.4rem;
     margin-right: 0.625rem;
 }
 
-.ui.numbered-list.inverted > .listItem > .item-no {
+.ui.numbered-list.inverted > .listItem > .item-no,
+.ui.numbered-list.inverted > .listItem > a.listItem-link > .item-no {
     color: var(--white);
 }
 
-.ui.numbered-list > .listItem > .content > .sub-heading {
+.ui.numbered-list > .listItem > .content > .sub-heading,
+.ui.numbered-list > .listItem > a.listItem-link > .content > .sub-heading {
     text-transform: uppercase;
     font-size: 1.4rem;
     margin-bottom: 0.5rem;
@@ -34,7 +53,7 @@
 }
 
 
-.ui.numbered-list > .listItem > .content > .ui.one-liner-captions{
+.ui.numbered-list > .listItem > .content > .ui.one-liner-captions,
+.ui.numbered-list > .listItem > a.listItem-link > .content > .ui.one-liner-captions {
     padding: 0.125rem 0rem;
 }
-

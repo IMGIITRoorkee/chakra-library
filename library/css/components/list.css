@@ -1,7 +1,23 @@
 .ui.list {
     max-width: 100%;
     background-color: inherit;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
+
+.ui.list > .listItem > a.listItem-link,
+.ui.list > .listItem > a.listItem-link:visited {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ui.list > .listItem > a.listItem-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
 .ui.list.list-bluebg {
     background-color: var(--grey-blue);
 }
@@ -13,13 +29,15 @@
     word-break: break-word;
 }
 
-.ui.list > .listItem > .ui.sub-heading {
+.ui.list > .listItem > .ui.sub-heading,
+.ui.list > .listItem > a.listItem-link > .ui.sub-heading {
     font-size: 1rem;
     padding: 0.625rem;
 }
 
-.ui.list > .listItem > .ui.intro-text {
-    padding: 0 0.625rem 0.625rem 0.625rem;    
+.ui.list > .listItem > .ui.intro-text,
+.ui.list > .listItem > a.listItem-link > .ui.intro-text {
+    padding: 0 0.625rem 0.625rem 0.625rem;
     font-size: 0.875rem;
 }
 
