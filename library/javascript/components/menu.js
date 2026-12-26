@@ -174,6 +174,7 @@ function flushClasses() {
 }
 
 function performChange(mq) {
+  if (!nav) return;
   flushClasses();
   flushEvents();
   const signal = controller.signal;
@@ -231,7 +232,7 @@ function performChange(mq) {
         );
       }
     });
-    hamburger.addEventListener("click", (e) => {
+    hamburger?.addEventListener("click", (e) => {
       nav.style.display = "";
       if (open === false) {
         open = true;

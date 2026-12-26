@@ -39,7 +39,10 @@ Header fragments are generated from `headers/`; do not create or edit the HTML b
 
 ## Step 2 — Wait for deployment
 
-Once the PR merges to `staging`, Jenkins job `canvas-chakra-library` pulls `staging` on the deploy host. Fragments are served from:
+Merging to `staging` does not publish anything.
+Run the **Deploy** workflow with target `staging` and check the header there.
+Then promote `staging` to `master` and run **Deploy** from `master` with target `production`, which starts the Jenkins job `chakra-library-prod`.
+Fragments are then served from:
 
 ```
 https://cmsredesign.channeli.in/library/html/center_headers/header_<slug>.html
@@ -125,4 +128,4 @@ Leave `url` out of the centre's entry in `headers/data/centres.json` for now —
 - Header model + lookup: `chakra-backend/generator/models/header.py`
 - Transpile entry: `chakra-backend/generator/utils/transpiler.py`
 - Header XML spec: `chakra-core/src/main/scala/transpiler/format/specs/HeaderSpec.scala`
-- Jenkins job: `canvas-chakra-library`
+- Deploy workflow: `.github/workflows/deploy.yml` (this repo), which starts the Jenkins jobs `chakra-library-staging` and `chakra-library-prod`
