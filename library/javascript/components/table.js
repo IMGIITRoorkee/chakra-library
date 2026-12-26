@@ -85,10 +85,9 @@ function Pager (tableName, itemsPerPage, container) {
   }
 
   this.init = function () {
-    let rows = document.querySelector(`.${tableName}`).rows
-
-    let records = rows.length - 1
-    this.pages = Math.ceil(records / this.num_pages)
+    const records = table.rows.length - 1
+    if (this.num_pages === 'all') this.num_pages = table.rows.length
+    this.pages = Math.max(1, Math.ceil(records / this.num_pages))
 
     this.inited = true
   }
@@ -201,6 +200,7 @@ let tables = document.querySelectorAll('.ui.table-container')
 
 for (let table of tables) {
   let mango = table.querySelector('.listDisplayPerPg')
+  if (!mango) continue
   let reportsPerPage = mango.options[mango.selectedIndex].value
   let pager = new Pager('tadminViewReport', reportsPerPage, table)
   tableMap.set(table, pager)
@@ -209,17 +209,10 @@ for (let table of tables) {
   pager.showPage(1)
 }
 
-function changeNumberOfPages (container) {
-  let table = container.parentNode.parentNode.parentNode.parentNode
-  let x = table.querySelector('.listDisplayPerPg')
-  let pager = tableMap.get(table)
-  pager.showPage(1)
-  if(x.value === "all"){
-    pager.num_pages = pager.container.querySelector('table').rows.length;
-  }
-  else{
-    pager.num_pages = x.value
-  }
+function changeNumberOfPages (select) {
+  const table = select.closest('.ui.table-container')
+  const pager = tableMap.get(table)
+  pager.num_pages = select.value
   pager.init()
   pager.showPageNav('pager', 'pageNavPosition')
   pager.showPage(1)
@@ -289,5 +282,9 @@ function sortTable (container) {
       }
     }
   }
+  // Visibility follows the row nodes when they move, so reapply the current page.
+  const pager = tableMap.get(container.closest('.ui.table-container'))
+  if (pager) pager.showPage(pager.currentPage)
+
   showSortOrder(container, dir === 'asc' ? 'ascending' : 'descending')
 }

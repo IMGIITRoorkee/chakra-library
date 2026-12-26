@@ -180,7 +180,8 @@ async function captureOne(browser, server, task, outDir, blocked) {
   await context.addInitScript(SEED_RANDOM);
   await context.addInitScript(HOLD_LAYOUT_EVENTS);
   const broken = new Set();
-  await context.route('**/*', (route) => handleRoute(route, server.url, local.host, blocked, broken).catch(() => route.abort().catch(() => {})));
+  let recordTo = broken;
+  await context.route('**/*', (route) => handleRoute(route, server.url, local.host, blocked, recordTo).catch(() => route.abort().catch(() => {})));
   const page = await context.newPage();
   const result = { page: name, width, theme, variant };
   try {
@@ -203,6 +204,8 @@ async function captureOne(browser, server, task, outDir, blocked) {
         for (let id = Math.max(1, last - 100000); id <= last; id++) { clearTimeout(id); clearInterval(id); }
       });
       await page.clock.resume();
+      // axe fetches the stylesheets again and resolves nested @imports against the page, so its 404s aren't the page's.
+      recordTo = new Set();
       const axe = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
       result.violations = simplifyViolations(axe.violations);
     }

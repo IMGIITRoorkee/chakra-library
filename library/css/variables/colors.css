@@ -2,12 +2,12 @@ html:not(.dark),
 .light {
   --gradient-blue: linear-gradient(
     180deg,
-    rgba(0, 103, 179, 0.8) 1.04%,
-    #5183b8 30.21%,
-    #5183b8 76.56%
+    #1976bb 1.04%,
+    #3d6a9c 30.21%,
+    #3d6a9c 76.56%
   );
-  --formal-blue: #5183b8;
-  --section-blue: rgba(26, 118, 187, 0.87);
+  --formal-blue: #3d6a9c;
+  --section-blue: #0067b3;
   --bright-blue: #0067b3;
   --light-blue: rgba(229, 238, 244, 0.49);
   --grey-blue: #f0f1f6;
@@ -17,7 +17,9 @@ html:not(.dark),
   --grey: #666666;
   --light-grey: #f7f7f7;
   --yellow: #ffd53d;
-  --caption-grey: #999999;
+  --caption-grey: #6c6c6c;
+  --inverted-caption-grey: #e9eff4;
+  --tab-strip-grey: #8c8c8c;
   --hover-black: #181818;
   --very-gery-blue: #cfdbe6;
   --social-icon-facebook-hover-color: #3b5998;
@@ -42,6 +44,8 @@ html:not(.dark),
   --light-grey: #111111;
   --yellow: #ffd53d;
   --caption-grey: #999999;
+  --inverted-caption-grey: #4C4C4C;
+  --tab-strip-grey: #111111;
   --hover-black: #f7f7f7;
   --very-gery-blue: #4C4C4C;
   --social-icon-facebook-hover-color: #3b5998;
