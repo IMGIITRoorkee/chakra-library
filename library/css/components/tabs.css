@@ -19,7 +19,7 @@
 }
 .ui.tabs-container.secondary > .tabs {
   width: 100%;
-  border-bottom: 2px solid var(--light-grey);
+  border-bottom: 2px solid var(--tab-strip-grey);
   display: flex;
   justify-content: flex-start;
   align-items: center;

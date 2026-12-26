@@ -69,7 +69,7 @@
 }
 
 .ui.inverted.one-liner-captions {
-  color: var(--very-gery-blue);
+  color: var(--inverted-caption-grey);
   line-height: 1.2rem;
 }
 

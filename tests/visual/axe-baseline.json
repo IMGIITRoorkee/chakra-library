@@ -35,14 +35,12 @@
     "center-header": {},
     "center-header/dark": {},
     "color-test": {
-      "color-contrast": 6,
       "image-alt": 20
     },
     "color-test/dark": {
       "image-alt": 20
     },
     "complete-info-card": {
-      "color-contrast": 4,
       "image-alt": 16
     },
     "complete-info-card/dark": {
@@ -60,7 +58,6 @@
     "department-header/dark": {},
     "description": {},
     "description-card": {
-      "color-contrast": 15,
       "image-alt": 9
     },
     "description-card/dark": {
@@ -68,7 +65,7 @@
     },
     "description/dark": {},
     "eighty-twenty-container": {
-      "color-contrast": 3,
+      "html-has-lang": 1,
       "image-alt": 42,
       "link-name": 18
     },
@@ -76,16 +73,15 @@
       "image-alt": 42,
       "link-name": 18
     },
-    "event-item": {
-      "color-contrast": 1
-    },
+    "event-item": {},
     "event-item/dark": {},
     "faculty-card": {
       "image-alt": 20,
       "scrollable-region-focusable": 2
     },
     "faculty-card-test": {
-      "color-contrast": 20,
+      "document-title": 1,
+      "html-has-lang": 1,
       "image-alt": 60,
       "scrollable-region-focusable": 3
     },
@@ -98,7 +94,7 @@
       "scrollable-region-focusable": 2
     },
     "faculty-list-page": {
-      "color-contrast": 32,
+      "html-has-lang": 1,
       "image-alt": 113,
       "scrollable-region-focusable": 4
     },
@@ -125,7 +121,6 @@
       "scrollable-region-focusable": 1
     },
     "flexbox": {
-      "color-contrast": 4,
       "image-alt": 16
     },
     "flexbox/dark": {
@@ -155,7 +150,15 @@
     "gallery": {},
     "gallery/dark": {},
     "half-width-container": {
-      "color-contrast": 2
+      "html-has-lang": 1
+    },
+    "half-width-container/dark": {
+      "html-has-lang": 1
+    },
+    "header": {
+      "document-title": 1,
+      "html-has-lang": 1,
+      "image-alt": 4
     },
     "half-width-container/dark": {},
     "header": {},
@@ -167,7 +170,6 @@
     },
     "header/dark": {},
     "homepage": {
-      "color-contrast": 5,
       "frame-title": 3,
       "image-alt": 62,
       "link-name": 18
@@ -198,7 +200,6 @@
     "iframe": {},
     "iframe/dark": {},
     "iitr": {
-      "color-contrast": 8,
       "frame-title": 3,
       "image-alt": 67,
       "link-name": 18
@@ -216,7 +217,6 @@
       "image-alt": 4
     },
     "image-card": {
-      "color-contrast": 1,
       "image-alt": 7
     },
     "image-card/dark": {
@@ -228,7 +228,8 @@
       "color-contrast": 3
     },
     "inline_test": {
-      "color-contrast": 3,
+      "document-title": 1,
+      "html-has-lang": 1,
       "image-alt": 5,
       "scrollable-region-focusable": 1
     },
@@ -237,7 +238,6 @@
       "scrollable-region-focusable": 1
     },
     "institiue-page": {
-      "color-contrast": 7,
       "frame-title": 3,
       "image-alt": 61,
       "link-name": 18
@@ -248,7 +248,6 @@
       "link-name": 18
     },
     "institute": {
-      "color-contrast": 6,
       "frame-title": 3,
       "image-alt": 61,
       "link-name": 18
@@ -259,7 +258,6 @@
       "link-name": 18
     },
     "link": {
-      "color-contrast": 5,
       "image-alt": 3
     },
     "link/dark": {
@@ -287,7 +285,7 @@
       "target-size": 112
     },
     "messed-up-carousel": {
-      "color-contrast": 1,
+      "html-has-lang": 1,
       "image-alt": 24,
       "link-name": 7,
       "select-name": 1
@@ -306,7 +304,8 @@
       "select-name": 4
     },
     "new-fac-prof": {
-      "color-contrast": 6,
+      "color-contrast": 5,
+      "document-title": 1,
       "frame-title": 1,
       "image-alt": 13,
       "link-name": 5,
@@ -329,9 +328,7 @@
     "notice-item/dark": {},
     "numbered-card": {},
     "numbered-card/dark": {},
-    "numbered-list": {
-      "color-contrast": 3
-    },
+    "numbered-list": {},
     "numbered-list/dark": {},
     "page-title-box": {
       "image-alt": 2
@@ -340,7 +337,6 @@
       "image-alt": 2
     },
     "profile-placeholder": {
-      "color-contrast": 1,
       "image-alt": 1
     },
     "profile-placeholder/dark": {
@@ -349,7 +345,6 @@
     "publication-list": {},
     "publication-list/dark": {},
     "quote-card": {
-      "color-contrast": 6,
       "image-alt": 6
     },
     "quote-card/dark": {
@@ -365,7 +360,7 @@
       "link-name": 6
     },
     "sixty-forty-container": {
-      "color-contrast": 5,
+      "html-has-lang": 1,
       "image-alt": 3
     },
     "sixty-forty-container/dark": {
@@ -382,7 +377,6 @@
       "link-name": 7
     },
     "stats-card": {
-      "color-contrast": 4,
       "image-alt": 8
     },
     "stats-card/dark": {
@@ -396,7 +390,6 @@
       "select-name": 3
     },
     "tabs": {
-      "color-contrast": 2,
       "image-alt": 10
     },
     "tabs/dark": {
@@ -405,20 +398,16 @@
     "test": {},
     "test/dark": {},
     "text-card": {
-      "color-contrast": 3,
       "image-alt": 3
     },
     "text-card/dark": {
       "image-alt": 3
     },
-    "title-bar": {
-      "color-contrast": 1
-    },
+    "title-bar": {},
     "title-bar/dark": {
       "color-contrast": 1
     },
     "typography": {
-      "color-contrast": 1,
       "image-alt": 3
     },
     "typography/dark": {
