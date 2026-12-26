@@ -4,8 +4,8 @@ How the search box on iitr.ac.in pages works, what it sends where, and what main
 
 ## How it works
 
-1. Every header fragment loads `library/javascript/components/search.js`. Clicking the search icon calls `open_search()`, which draws the dark search modal and injects `library/javascript/components/search_function.js` (from `https://cmsredesign.channeli.in/...`, like every other library file).
-2. Pressing Enter in the modal calls `search(words, page)`, which POSTs an Elasticsearch query to the search endpoint:
+1. Every header fragment loads `library/javascript/components/search.js`. Activating the search icon calls `open_search()`, which opens a native `<dialog>` and focuses the search input. Escape and Go back close the dialog, cancel any pending request and restore focus and scroll position.
+2. Pressing Enter or clicking Search submits the form. On the first submission, `loadSearchScript()` loads `search_function.js?v=2` from `cmsredesign.channeli.in`. The dialog calls `searchPages(words, page, signal)` to POST an Elasticsearch query to the search endpoint. A search for “library” starts with this request body.
 
    ```json
    {
@@ -16,7 +16,7 @@ How the search box on iitr.ac.in pages works, what it sends where, and what main
    }
    ```
 
-3. The response's `hits.hits[]._source` objects (`title`, `description`, `page_link`) are rendered as `.publicationListItem` rows in a `#results-list` overlay, with page buttons below. Pagination lives entirely in `search_function.js`: each page button runs a new search with a different `from`.
+3. `renderSearchResults` fills the dialog’s `#results-list` region with `.publicationListItem` rows or a “No search results” message. Each page button requests the same query with a different `from` offset. The dialog ignores late responses after the visitor edits the query, starts another request or closes the dialog.
 
 There is no build step: whatever is on `staging` is what every page runs a minute after merge.
 
