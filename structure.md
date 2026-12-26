@@ -214,6 +214,12 @@
 - **Gallery:** [`test/components/publication-list.html`](test/components/publication-list.html)
 - **Contains:** List items (`.listItem` / `.publicationListItem`)
 
+### Project List
+- **Main class:** `.ui.project-list` (a `<ul>` with `role="list"`)
+- **CSS:** [`library/css/components/project-list.css`](library/css/components/project-list.css)
+- **Gallery:** [`test/components/project-list.html`](test/components/project-list.html)
+- **Contains:** ProjectItem (`li.projectItem`) -> Meta (`.meta`, `.period`), Title (`h3.title`, `.department`), People (`.people`), Description (`.description`), Links (`.links`, optional)
+
 ### Table
 - **Main class:** `.ui.table` (wrapper: `.ui.table-container`)
 - **CSS:** [`library/css/components/table.css`](library/css/components/table.css)
