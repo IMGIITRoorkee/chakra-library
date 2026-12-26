@@ -32,3 +32,14 @@
     justify-content: space-evenly;
     gap: 0.5rem;
 }
+
+@media (max-width: 767px) {
+  .event-item > .date {
+    width: 54px;
+    height: 54px;
+  }
+
+  .event-item > .info {
+    margin-left: 1.3rem;
+  }
+}
