@@ -74,6 +74,10 @@
 }
 
 /* Phones: arrows move under the cards so a single card can span the full row. */
+/* slider.js sizes the outer box to the card height, so a vertical margin would clip the card. */
+    .ui.slider > .outer-container > .container {
+        margin: 0;
+    }
 @media only screen and (max-width: 600px) {
     .ui.slider {
         grid-template: auto auto / 1fr 1fr;
@@ -83,10 +87,7 @@
         grid-area: 1 / 1 / 2 / 3;
     }
 
-    /* slider.js sizes the outer box to the card height, so a vertical margin would clip the card. */
-    .ui.slider > .outer-container > .container {
-        margin: 0;
-    }
+    
 
     .ui.slider .container > :is(.image-card, .image-description-card) {
         width: 100%;

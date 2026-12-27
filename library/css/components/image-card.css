@@ -1,7 +1,9 @@
 .ui.image-card {
   width: var(--image-card-width);
+  max-width: 100%;
   position: relative;
-  height: 32rem;
+  display: flex;
+  flex-direction: column;
   border-radius: 0.25rem;
   box-sizing: border-box;
   border: 0.0625rem solid var(--caption-grey);
@@ -20,7 +22,7 @@
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  flex: 1;
 }
 
 .ui.image-card > .content > .ui.sub-heading {
@@ -34,12 +36,12 @@
   max-height: 6.1rem;
   overflow: hidden;
   text-align: justify;
+  margin-bottom: 1.25rem;
 }
 
 .ui.image-card > .content > .ui.button {
-  margin-top: 0.5rem;
-  position: absolute;
-  bottom: 0.9rem;
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .ui.image-card > .content > .ui.section-heading {
