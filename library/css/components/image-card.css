@@ -13,9 +13,15 @@
 .ui.image-card > .ui.image {
   height: 15rem;
   width: 100%;
-  object-fit: contain;
   overflow: hidden;
   cursor: pointer;
+}
+
+.ui.image-card > .ui.image > img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .ui.image-card > .content {
@@ -26,17 +32,16 @@
 }
 
 .ui.image-card > .content > .ui.sub-heading {
-  padding: 0.5rem 0rem;
+  margin: 0.5rem 0rem;
+  padding: 0rem;
 }
 
 .ui.image-card > .content > .ui.intro-text {
   padding-top: 1rem;
   padding-bottom: 0rem;
-  word-wrap: break-word;
-  max-height: 6.1rem;
-  overflow: hidden;
-  text-align: justify;
   margin-bottom: 1.25rem;
+  word-wrap: break-word;
+  text-align: justify;
 }
 
 .ui.image-card > .content > .ui.button {
@@ -47,8 +52,17 @@
 .ui.image-card > .content > .ui.section-heading {
   padding: 0rem;
   word-wrap: break-word;
-  max-height: 4.5rem;
+}
+
+.ui.image-card > .content > :is(.ui.sub-heading, .ui.section-heading, .ui.intro-text) {
   overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.ui.image-card > .content > .ui.intro-text {
+  -webkit-line-clamp: 4;
 }
 
 .ui.mini-image-card {
@@ -81,47 +95,14 @@
 @media only screen and (max-width: 520px) {
   .ui.image-card {
     width: 17rem;
-    height: auto;
-    border-radius: 0.25rem;
-    box-sizing: border-box;
-    border: 0.0625rem solid var(--caption-grey);
-
-    background-color: var(--white);
   }
+
   .ui.image-card > .ui.image {
     height: 13rem;
-    object-fit: cover;
-    overflow: hidden;
-  }
-
-  /* slider.js sets an inline card height; filling it keeps the in-flow button at the bottom. */
-  .ui.image-card > .content {
-    box-sizing: border-box;
-    min-height: calc(100% - 13rem);
-    justify-content: flex-start;
-  }
-
-  .ui.image-card > .ui.image > img {
-    max-width: 100%;
-  }
-
-  .ui.image-card > .content > :is(.ui.sub-heading, .ui.section-heading, .ui.intro-text) {
-    max-height: none;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
   }
 
   .ui.image-card > .content > .ui.intro-text {
-    margin-bottom: 1.25rem;
     /* Beats the global .justify utility: justified narrow columns leave wide word gaps. */
     text-align: left !important;
-    -webkit-line-clamp: 4;
-  }
-
-  .ui.image-card > .content > .ui.button {
-    position: static;
-    margin-top: auto;
   }
 }
