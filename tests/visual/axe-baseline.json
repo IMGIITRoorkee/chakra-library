@@ -32,12 +32,8 @@
     "bread-crumbs/dark": {
       "image-alt": 2
     },
-    "bulleted-list": {
-      "image-alt": 10
-    },
-    "bulleted-list/dark": {
-      "image-alt": 10
-    },
+    "bulleted-list": {},
+    "bulleted-list/dark": {},
     "carousel": {},
     "carousel/dark": {},
     "center-header": {

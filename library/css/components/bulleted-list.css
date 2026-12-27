@@ -1,5 +1,21 @@
 .ui.bulleted-list {
     max-width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ui.bulleted-list > .listItem > a.listItem-link,
+.ui.bulleted-list > .listItem > a.listItem-link:visited {
+    display: flex;
+    color: inherit;
+    text-decoration: none;
+    width: 100%;
+}
+
+.ui.bulleted-list > .listItem > a.listItem-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 
@@ -22,13 +38,14 @@
     }
 }
 
-.ui.bulleted-list > .listItem > .icon_image {
+.ui.bulleted-list > .listItem > .icon_image,
+.ui.bulleted-list > .listItem > a.listItem-link > .icon_image {
     width: 1rem;
     height: 1rem;
     margin-right: 0.625rem;
 }
 
-.ui.bulleted-list > .listItem > .ui.one-liner-captions{
+.ui.bulleted-list > .listItem > .ui.one-liner-captions,
+.ui.bulleted-list > .listItem > a.listItem-link > .ui.one-liner-captions {
     padding: 0;
 }
-
