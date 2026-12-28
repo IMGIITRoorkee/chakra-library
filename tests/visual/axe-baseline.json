@@ -3,71 +3,49 @@
     "100083": {
       "document-title": 1,
       "html-has-lang": 1,
-      "image-alt": 8,
       "select-name": 1
     },
     "100550": {
       "document-title": 1,
       "html-has-lang": 1,
-      "image-alt": 4,
       "select-name": 1
     },
     "100083/dark": {
       "color-contrast": 153,
       "document-title": 1,
       "html-has-lang": 1,
-      "image-alt": 8,
       "select-name": 1
     },
     "100550/dark": {
       "color-contrast": 153,
       "document-title": 1,
       "html-has-lang": 1,
-      "image-alt": 4,
       "select-name": 1
     },
-    "bread-crumbs": {
-      "image-alt": 2
-    },
-    "bread-crumbs/dark": {
-      "image-alt": 2
-    },
+    "bread-crumbs": {},
+    "bread-crumbs/dark": {},
     "bulleted-list": {},
     "bulleted-list/dark": {},
     "carousel": {},
     "carousel/dark": {},
-    "center-header": {
-      "image-alt": 4
-    },
-    "center-header/dark": {
-      "image-alt": 4
-    },
+    "center-header": {},
+    "center-header/dark": {},
     "color-test": {
-      "image-alt": 20
+      "image-alt": 4
     },
     "color-test/dark": {
-      "image-alt": 20
+      "image-alt": 4
     },
-    "complete-info-card": {
-      "image-alt": 16
-    },
-    "complete-info-card/dark": {
-      "image-alt": 16
-    },
+    "complete-info-card": {},
+    "complete-info-card/dark": {},
     "contact-card": {
-      "image-alt": 8,
       "link-name": 6
     },
     "contact-card/dark": {
-      "image-alt": 8,
       "link-name": 6
     },
-    "department-header": {
-      "image-alt": 4
-    },
-    "department-header/dark": {
-      "image-alt": 4
-    },
+    "department-header": {},
+    "department-header/dark": {},
     "description": {},
     "description-card": {
       "image-alt": 9
@@ -78,89 +56,75 @@
     "description/dark": {},
     "eighty-twenty-container": {
       "html-has-lang": 1,
-      "image-alt": 42,
+      "image-alt": 18,
       "link-name": 18
     },
     "eighty-twenty-container/dark": {
       "html-has-lang": 1,
-      "image-alt": 42,
+      "image-alt": 18,
       "link-name": 18
     },
     "event-item": {},
     "event-item/dark": {},
     "faculty-card": {
-      "image-alt": 20,
+      "image-alt": 5,
       "scrollable-region-focusable": 2
     },
     "faculty-card-test": {
       "document-title": 1,
       "html-has-lang": 1,
-      "image-alt": 60,
       "scrollable-region-focusable": 3
     },
     "faculty-card-test/dark": {
       "document-title": 1,
       "html-has-lang": 1,
-      "image-alt": 60,
       "scrollable-region-focusable": 3
     },
     "faculty-card/dark": {
-      "image-alt": 20,
+      "image-alt": 5,
       "scrollable-region-focusable": 2
     },
     "faculty-list-page": {
       "html-has-lang": 1,
-      "image-alt": 113,
-      "list": 9,
       "scrollable-region-focusable": 4
     },
     "faculty-list-page/dark": {
       "html-has-lang": 1,
-      "image-alt": 113,
-      "list": 9,
       "scrollable-region-focusable": 4
     },
     "faculty-profile": {
-      "image-alt": 5,
+      "image-alt": 1,
       "scrollable-region-focusable": 1
     },
     "faculty-profile-page": {
       "html-has-lang": 1,
-      "image-alt": 17,
-      "list": 9,
       "select-name": 1
     },
     "faculty-profile-page/dark": {
       "color-contrast": 165,
       "html-has-lang": 1,
-      "image-alt": 17,
-      "list": 9,
       "select-name": 1
     },
     "faculty-profile/dark": {
       "color-contrast": 6,
-      "image-alt": 5,
+      "image-alt": 1,
       "scrollable-region-focusable": 1
     },
     "flexbox": {
-      "image-alt": 16
+      "image-alt": 4
     },
     "flexbox/dark": {
       "color-contrast": 12,
-      "image-alt": 16
+      "image-alt": 4
     },
-    "floating-button": {
-      "image-alt": 1
-    },
-    "floating-button/dark": {
-      "image-alt": 1
-    },
+    "floating-button": {},
+    "floating-button/dark": {},
     "footer": {
-      "image-alt": 9,
+      "image-alt": 1,
       "link-name": 5
     },
     "footer/dark": {
-      "image-alt": 9,
+      "image-alt": 1,
       "link-name": 5
     },
     "full-width-container": {
@@ -185,8 +149,7 @@
     },
     "header": {
       "document-title": 1,
-      "html-has-lang": 1,
-      "image-alt": 4
+      "html-has-lang": 1
     },
     "header-hindi": {
       "document-title": 1,
@@ -200,44 +163,33 @@
     },
     "header/dark": {
       "document-title": 1,
-      "html-has-lang": 1,
-      "image-alt": 4
+      "html-has-lang": 1
     },
     "homepage": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 62,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "homepage/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 62,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
-    "icon-card": {
-      "image-alt": 4
-    },
-    "icon-card/dark": {
-      "image-alt": 4
-    },
+    "icon-card": {},
+    "icon-card/dark": {},
     "icon-library": {
-      "html-has-lang": 1,
-      "image-alt": 35
+      "html-has-lang": 1
     },
     "icon-library-dark": {
-      "html-has-lang": 1,
-      "image-alt": 6
+      "html-has-lang": 1
     },
     "icon-library-dark/dark": {
-      "html-has-lang": 1,
-      "image-alt": 6
+      "html-has-lang": 1
     },
     "icon-library/dark": {
-      "html-has-lang": 1,
-      "image-alt": 35
+      "html-has-lang": 1
     },
     "iframe": {
       "html-has-lang": 1
@@ -248,16 +200,14 @@
     "iitr": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 67,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "iitr/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 67,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "image": {},
     "image-accordion": {
@@ -279,43 +229,35 @@
     },
     "inline_test": {
       "document-title": 1,
-      "html-has-lang": 1,
-      "image-alt": 5,
-      "scrollable-region-focusable": 1
+      "html-has-lang": 1
     },
     "inline_test/dark": {
       "document-title": 1,
-      "html-has-lang": 1,
-      "image-alt": 5,
-      "scrollable-region-focusable": 1
+      "html-has-lang": 1
     },
     "institiue-page": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 61,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "institiue-page/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 61,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "institute": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 61,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "institute/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
-      "image-alt": 61,
-      "link-name": 18,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 18
     },
     "link": {
       "image-alt": 3
@@ -330,39 +272,33 @@
       "document-title": 1
     },
     "menu": {
-      "image-alt": 27,
-      "link-name": 6,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 6
     },
     "menu/dark": {
-      "image-alt": 27,
-      "link-name": 6,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 6
     },
     "menu_test": {
-      "image-alt": 43,
       "list": 10,
       "target-size": 112
     },
     "menu_test/dark": {
       "color-contrast": 161,
-      "image-alt": 43,
       "list": 10,
       "target-size": 112
     },
     "messed-up-carousel": {
       "html-has-lang": 1,
-      "image-alt": 24,
+      "image-alt": 1,
       "link-name": 7,
-      "list": 7,
       "select-name": 1
     },
     "messed-up-carousel/dark": {
       "color-contrast": 1,
       "html-has-lang": 1,
-      "image-alt": 24,
+      "image-alt": 1,
       "link-name": 7,
-      "list": 7,
       "select-name": 1
     },
     "nested-vertical-list": {
@@ -381,7 +317,7 @@
       "document-title": 1,
       "frame-title": 1,
       "html-has-lang": 1,
-      "image-alt": 13,
+      "image-alt": 1,
       "link-name": 5,
       "select-name": 1
     },
@@ -390,54 +326,40 @@
       "document-title": 1,
       "frame-title": 1,
       "html-has-lang": 1,
-      "image-alt": 13,
+      "image-alt": 1,
       "link-name": 5,
       "select-name": 1
     },
-    "normal-accordion": {
-      "image-alt": 8
-    },
-    "normal-accordion/dark": {
-      "image-alt": 8
-    },
+    "normal-accordion": {},
+    "normal-accordion/dark": {},
     "notice-item": {},
     "notice-item/dark": {},
     "numbered-card": {},
     "numbered-card/dark": {},
     "numbered-list": {},
     "numbered-list/dark": {},
-    "page-title-box": {
-      "image-alt": 2
-    },
-    "page-title-box/dark": {
-      "image-alt": 2
-    },
-    "profile-placeholder": {
-      "image-alt": 1
-    },
-    "profile-placeholder/dark": {
-      "image-alt": 1
-    },
+    "page-title-box": {},
+    "page-title-box/dark": {},
+    "profile-placeholder": {},
+    "profile-placeholder/dark": {},
     "publication-list": {},
     "publication-list/dark": {},
     "quote-card": {
-      "image-alt": 6
+      "image-alt": 3
     },
     "quote-card/dark": {
       "color-contrast": 1,
-      "image-alt": 6
+      "image-alt": 3
     },
     "search": {
       "html-has-lang": 1,
-      "image-alt": 25,
-      "link-name": 6,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 6
     },
     "search/dark": {
       "html-has-lang": 1,
-      "image-alt": 25,
-      "link-name": 6,
-      "list": 15
+      "image-alt": 1,
+      "link-name": 6
     },
     "sixty-forty-container": {
       "html-has-lang": 1,
@@ -451,20 +373,14 @@
     "slider/dark": {},
     "social-icon": {
       "html-has-lang": 1,
-      "image-alt": 7,
       "link-name": 7
     },
     "social-icon/dark": {
       "html-has-lang": 1,
-      "image-alt": 7,
       "link-name": 7
     },
-    "stats-card": {
-      "image-alt": 8
-    },
-    "stats-card/dark": {
-      "image-alt": 8
-    },
+    "stats-card": {},
+    "stats-card/dark": {},
     "table": {
       "select-name": 3
     },
@@ -496,12 +412,8 @@
     "title-bar/dark": {
       "color-contrast": 1
     },
-    "typography": {
-      "image-alt": 3
-    },
-    "typography/dark": {
-      "image-alt": 3
-    }
+    "typography": {},
+    "typography/dark": {}
   },
   "tags": [
     "wcag2a",

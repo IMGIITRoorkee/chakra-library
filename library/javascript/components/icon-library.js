@@ -240,6 +240,16 @@ function loadIcons() {
 
   for (let i = 0; i < x; i++) {
     const icon = documentIcons[i]
+    const key = icon.getAttribute('data-icon') || ''
+    if (!icon.hasAttribute('alt')) {
+      const plain = key.replace(/^accessibility_/, '').replace(/_(dark|hover)$/, '')
+      if (plain === 'search') {
+        const isHindi = document.documentElement.lang === 'hi' || window.location.pathname.includes('/Hindi/')
+        icon.setAttribute('alt', isHindi ? 'खोजें' : 'Search')
+      } else {
+        icon.setAttribute('alt', '')
+      }
+    }
     setIconSource(icon, icon.getAttribute('data-icon'))
     icon.setAttribute('onmouseover', 'hover(this)')
     icon.setAttribute('onmouseout', 'unhover(this)')
