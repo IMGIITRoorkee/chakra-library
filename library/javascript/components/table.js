@@ -87,6 +87,7 @@ function Pager (tableName, itemsPerPage, container) {
   this.init = function () {
     const records = table.rows.length - 1
     if (this.num_pages === 'all') this.num_pages = table.rows.length
+    // A table with no records still gets page 1, which showPage(1) needs.
     this.pages = Math.max(1, Math.ceil(records / this.num_pages))
 
     this.inited = true
@@ -196,6 +197,43 @@ function call (container, action, page) {
   }
 }
 
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july',
+  'august', 'september', 'october', 'november', 'december']
+
+// 25, -3.5, 1,20,000, ₹500 and 80% are numbers. Returns NaN for any other text.
+function numberIn (text) {
+  if (!/^[₹$]?\s?-?(\d+|\d{1,3}(,\d{2,3})+)(\.\d+)?\s?%?$/.test(text)) return NaN
+  return Number(text.replace(/[^\d.-]/g, ''))
+}
+
+// 3-2025, 15/3/2025, 2025-03-15, 15 Mar 2025, March 15, 2025 and March 2025 are dates, day first as in India.
+function dateIn (text) {
+  let day, month, year, found
+  if ((found = text.match(/^(?:(\d{1,2})[-/.])?(\d{1,2})[-/.](\d{4})$/))) [, day, month, year] = found
+  else if ((found = text.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) [, year, month, day] = found
+  else if ((found = text.match(/^(?:(\d{1,2})(?:st|nd|rd|th)?[ -])?([a-z]{3,9})\.?,?[ -](\d{4})$/))) [, day, month, year] = found
+  else if ((found = text.match(/^([a-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})$/))) [, month, day, year] = found
+  else return NaN
+  if (/[a-z]/.test(month)) month = MONTHS.findIndex(name => name.startsWith(month)) + 1
+  if (month < 1 || month > 12 || day < 1 || day > 31) return NaN
+  return year * 10000 + month * 100 + Number(day || 0)
+}
+
+// Returns what to compare a row by: a number or date if the whole column has only those, else the text people see.
+function columnSortKey (table, n) {
+  let textOf = row => {
+    let cell = row.getElementsByTagName('TD')[n]
+    return cell ? cell.textContent.trim().replace(/\s+/g, ' ').toLowerCase() : ''
+  }
+  let texts = Array.from(table.rows).slice(1).map(textOf).filter(text => text !== '')
+  let valueIn = [numberIn, dateIn].find(read => texts.every(text => !isNaN(read(text))))
+  if (!texts.length || !valueIn) return textOf
+  return row => {
+    let text = textOf(row)
+    return text === '' ? -Infinity : valueIn(text)
+  }
+}
+
 function sortTable (container) {
   let table,
     rows,
@@ -217,20 +255,21 @@ function sortTable (container) {
   table = container.parentNode.parentNode
   switching = true
   dir = 'asc'
+  let sortKey = columnSortKey(table, n)
   while (switching) {
     switching = false
     rows = table.rows
     for (i = 1; i < rows.length - 1; i++) {
       shouldSwitch = false
-      x = rows[i].getElementsByTagName('TD')[n]
-      y = rows[i + 1].getElementsByTagName('TD')[n]
+      x = sortKey(rows[i])
+      y = sortKey(rows[i + 1])
       if (dir === 'asc') {
-        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+        if (x > y) {
           shouldSwitch = true
           break
         }
       } else if (dir === 'desc') {
-        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+        if (x < y) {
           shouldSwitch = true
           break
         }
