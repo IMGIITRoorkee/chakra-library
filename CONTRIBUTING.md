@@ -109,6 +109,7 @@ Every script in `library/javascript/` runs on every institute page that loads it
 - Match the style of the file you're editing, and don't reformat code you aren't changing. A pull request that changes every line of a file can't be reviewed.
 - CSS classes follow the existing pattern: `.ui.<component>` with child classes. Use the colour variables in `library/css/variables/colors.css` instead of new hard-coded colours, so dark mode keeps working.
 - Fragments in `library/html/` and `Hindi/library/html/` keep their absolute `https://cmsredesign.channeli.in/...` links. They're pasted into pages on other domains, where relative links would break.
+- Fragment classes must have a CSS selector or a documented hook. See [Fragment class styling check](docs/fragment-class-check.md) for the baseline and how to run the check locally.
 - Use `https://` for every URL in `library/` and `Hindi/`.
 - Don't add files whose names differ only by case from an existing file (`Logo.png` and `logo.png`).
 - Don't copy a whole component to change it slightly. CI measures copy-pasted code and fails if it grows.
