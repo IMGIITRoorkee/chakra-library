@@ -112,6 +112,7 @@ To run the whole CMS (editor, API, transpiler and this library) on your machine,
 
 ```sh
 npm test                  # node --test "tests/**/*.test.mjs", as the Unit tests workflow runs it on Node 22
+npm run test:browser      # clicks through the interactive components in Chromium; needs npm ci and npx playwright install chromium
 npm run headers:check     # generated headers match headers/, as the Headers workflow runs it
 npm run headers:build     # regenerate the headers after changing headers/
 ```
@@ -163,6 +164,7 @@ It also checks that every `<div>` in a fragment is closed, that every icon in `i
 
 - [docs/local-development.md](docs/local-development.md): the dev server, fragment preview and static gallery
 - [docs/visual-checks.md](docs/visual-checks.md): screenshots, visual diff and accessibility checks
+- [docs/browser-tests.md](docs/browser-tests.md): tests that click through the menu, tabs, accordions, sliders and tables in Chromium
 - [docs/headers.md](docs/headers.md): how department, centre and school headers are generated
 - [docs/adding-a-centre-header.md](docs/adding-a-centre-header.md): wiring a new header into Chakra
 - [docs/search.md](docs/search.md): the search page and its configuration
