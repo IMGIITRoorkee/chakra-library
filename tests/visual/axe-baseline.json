@@ -38,12 +38,8 @@
     },
     "complete-info-card": {},
     "complete-info-card/dark": {},
-    "contact-card": {
-      "link-name": 6
-    },
-    "contact-card/dark": {
-      "link-name": 6
-    },
+    "contact-card": {},
+    "contact-card/dark": {},
     "department-header": {},
     "department-header/dark": {},
     "description": {},
@@ -56,13 +52,11 @@
     "description/dark": {},
     "eighty-twenty-container": {
       "html-has-lang": 1,
-      "image-alt": 18,
-      "link-name": 18
+      "image-alt": 18
     },
     "eighty-twenty-container/dark": {
       "html-has-lang": 1,
-      "image-alt": 18,
-      "link-name": 18
+      "image-alt": 18
     },
     "event-item": {},
     "event-item/dark": {},
@@ -120,12 +114,10 @@
     "floating-button": {},
     "floating-button/dark": {},
     "footer": {
-      "image-alt": 1,
-      "link-name": 5
+      "image-alt": 1
     },
     "footer/dark": {
-      "image-alt": 1,
-      "link-name": 5
+      "image-alt": 1
     },
     "full-width-container": {
       "html-has-lang": 1,
@@ -169,13 +161,13 @@
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "homepage/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "icon-card": {},
     "icon-card/dark": {},
@@ -201,13 +193,13 @@
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "iitr/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "image": {},
     "image-accordion": {
@@ -239,25 +231,25 @@
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "institiue-page/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "institute": {
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "institute/dark": {
       "frame-title": 3,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 18
+      "link-name": 13
     },
     "link": {
       "image-alt": 3
@@ -291,14 +283,14 @@
     "messed-up-carousel": {
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 7,
+      "link-name": 2,
       "select-name": 1
     },
     "messed-up-carousel/dark": {
       "color-contrast": 1,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 7,
+      "link-name": 2,
       "select-name": 1
     },
     "nested-vertical-list": {
@@ -318,7 +310,6 @@
       "frame-title": 1,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 5,
       "select-name": 1
     },
     "new-fac-prof/dark": {
@@ -327,7 +318,6 @@
       "frame-title": 1,
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 5,
       "select-name": 1
     },
     "normal-accordion": {},
@@ -342,6 +332,8 @@
     "page-title-box/dark": {},
     "profile-placeholder": {},
     "profile-placeholder/dark": {},
+    "project-list": {},
+    "project-list/dark": {},
     "publication-list": {},
     "publication-list/dark": {},
     "quote-card": {
@@ -354,12 +346,12 @@
     "search": {
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 6
+      "link-name": 1
     },
     "search/dark": {
       "html-has-lang": 1,
       "image-alt": 1,
-      "link-name": 6
+      "link-name": 1
     },
     "sixty-forty-container": {
       "html-has-lang": 1,
@@ -372,12 +364,10 @@
     "slider": {},
     "slider/dark": {},
     "social-icon": {
-      "html-has-lang": 1,
-      "link-name": 7
+      "html-has-lang": 1
     },
     "social-icon/dark": {
-      "html-has-lang": 1,
-      "link-name": 7
+      "html-has-lang": 1
     },
     "stats-card": {},
     "stats-card/dark": {},
