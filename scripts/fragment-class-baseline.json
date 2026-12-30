@@ -1,0 +1,17 @@
+[
+  ["Hindi/library/html/footer.html", "basic"],
+  ["Hindi/library/html/footer.html", "footer-links-column"],
+  ["Hindi/library/html/footer.html", "footer-map"],
+  ["Hindi/library/html/footer.html", "footer-mid-left"],
+  ["Hindi/library/html/footer.html", "footer-mid-right"],
+  ["library/html/footer.html", "basic"],
+  ["library/html/footer.html", "footer-links-column"],
+  ["library/html/footer.html", "footer-mid-left"],
+  ["library/html/footer.html", "footer-mid-right"],
+  ["library/html/menu.html", "dropdown-icon"],
+  ["library/html/menu.html", "endHorizontal"],
+  ["library/html/menu.html", "endInnerContainer"],
+  ["library/html/menu.html", "menuParentNodeUL"],
+  ["library/html/menu.html", "menuSpecialNode"],
+  ["library/html/menu.html", "menuWrapper"]
+]

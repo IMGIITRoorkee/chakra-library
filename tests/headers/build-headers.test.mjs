@@ -64,7 +64,7 @@ test('a new department in the data produces the expected fragment in both langua
     'library/html/department_headers/header_testing.html',
   ]);
   const en = fs.readFileSync(path.join(dir, 'library/html/department_headers/header_testing.html'), 'utf8');
-  assert.equal(en, fs.readFileSync(path.join(FIXTURES, 'header_testing.expected'), 'utf8'));
+  assert.equal(en, fs.readFileSync(path.join(FIXTURES, 'header_testing.expected'), 'utf8').replace(/\r\n/g, '\n'));
 
   const hi = fs.readFileSync(path.join(dir, 'Hindi/library/html/department_headers/header_testing.html'), 'utf8');
   assert.match(hi, /<a href="https:\/\/iitr\.ac\.in\/Hindi\/" class="link-content">/);
@@ -84,6 +84,22 @@ test('--check catches a hand edit to a generated file', (t) => {
   assert.match(res.stderr, /library\/html\/department_headers\/header_cse\.html: differs/);
   assert.match(res.stderr, /npm run headers:build/);
   assert.deepEqual(check(dir).stale, [{ out: 'library/html/department_headers/header_cse.html', reason: 'differs' }]);
+});
+
+test('CRLF checkout passes without rewriting generated files', (t) => {
+  const dir = tempRepo(t);
+  const out = 'library/html/department_headers/header_cse.html';
+  const file = path.join(dir, out);
+  const original = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const crlf = original.replace(/\n/g, '\r\n');
+  fs.writeFileSync(file, crlf);
+
+  assert.deepEqual(check(dir).stale, []);
+  assert.deepEqual(build(dir).written, []);
+  assert.equal(fs.readFileSync(file, 'utf8'), crlf);
+
+  fs.appendFileSync(file, '\r\n');
+  assert.deepEqual(check(dir).stale, [{ out, reason: 'differs' }]);
 });
 
 test('--check prints a GitHub annotation in Actions', (t) => {

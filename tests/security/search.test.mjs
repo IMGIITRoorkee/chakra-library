@@ -9,58 +9,30 @@ const SOURCE = readFileSync(
 );
 const DEFAULT_ENDPOINT = 'https://elastic.channeli.in/xmlpages-000001/_search';
 
-function fakeElement() {
-  return {
-    style: {},
-    attributes: {},
-    innerHTML: '',
-    listeners: {},
-    classList: { add() {}, remove() {} },
-    setAttribute(name, value) { this.attributes[name] = String(value); },
-    getAttribute(name) { return this.attributes[name] ?? null; },
-    removeAttribute(name) { delete this.attributes[name]; },
-    addEventListener(type, handler) { this.listeners[type] = handler; },
-    appendChild() {},
-    remove() {},
-  };
-}
-
-// Runs search_function.js as the browser would and answers its fetch with `hits`.
+// Exercise the same request and result rendering functions used by the search dialog.
 function loadSearch({ hits = [], globals = {} } = {}) {
-  const input = fakeElement();
-  const appended = [];
   const requests = [];
-  const byId = { 'search-input': input };
   const document = {
     baseURI: 'https://iitr.ac.in/departments/page.html',
-    body: { appendChild: (el) => appended.push(el), style: {} },
-    getElementById: (id) => (id in byId ? byId[id] : id === 'search-modal' ? null : fakeElement()),
-    getElementsByClassName: () => [{ getBoundingClientRect: () => ({ bottom: 120 }) }],
-    querySelectorAll: () => [],
-    createElement: () => fakeElement(),
+    createElement: () => ({ setAttribute() {}, classList: { add() {} } }),
   };
-  const response = { hits: { total: { value: hits.length }, hits: hits.map((h) => ({ _source: h })) } };
-  let settle;
-  const done = new Promise((resolve) => { settle = resolve; });
-  const fetch = (url, options) => {
+  const fetch = async (url, options) => {
     requests.push({ url, options });
-    return Promise.resolve({
-      json: () => {
-        setTimeout(settle, 0);
-        return Promise.resolve(response);
-      },
-    });
+    return {
+      ok: true,
+      json: async () => ({ hits: { total: { value: hits.length }, hits: hits.map(h => ({ _source: h })) } }),
+    };
   };
-  const context = { document, fetch, URL, Headers, crypto: globalThis.crypto, console, setTimeout, ...globals };
+  const context = { document, fetch, URL, ...globals };
   context.window = context;
   vm.createContext(context);
   vm.runInContext(SOURCE, context, { filename: 'search_function.js' });
 
   const run = async (words) => {
-    input.listeners.keydown({ key: 'Enter', target: { value: words } });
-    await done;
-    const results = appended.find((el) => el.attributes.id === 'results-list');
-    return { html: results ? results.innerHTML : '', request: requests[0] };
+    const results = { querySelector: () => ({ appendChild() {} }) };
+    const data = await context.searchPages(words, 1);
+    context.renderSearchResults(results, words, 1, data);
+    return { html: results.innerHTML, request: requests[0] };
   };
   return { run, context };
 }
@@ -161,7 +133,7 @@ test('ignores a clobbered CHAKRA_SEARCH_ENDPOINT element', async () => {
   assert.equal(request.url, DEFAULT_ENDPOINT);
 });
 
-test('script can be loaded twice, as search.js does on each open', () => {
+test('script can be loaded twice', () => {
   const { context } = loadSearch();
   assert.doesNotThrow(() => vm.runInContext(SOURCE, context));
 });

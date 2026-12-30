@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:browser": "node --test --test-timeout=60000 \"tests/browser/*.spec.mjs\"",
     "headers:build": "node scripts/build-headers.mjs",
     "headers:check": "node scripts/build-headers.mjs --check",
     "screenshots": "node scripts/screenshots.mjs"

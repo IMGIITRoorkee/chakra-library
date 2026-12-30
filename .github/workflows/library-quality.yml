@@ -61,6 +61,14 @@ jobs:
           done
           exit $fail
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Fragment class styling
+        run: node scripts/check-fragment-classes.mjs
+      - name: Fragment class checker tests
+        run: node --test tests/fragments/check-fragment-classes.test.mjs
+
   assets:
     runs-on: ubuntu-latest
     steps:
