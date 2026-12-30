@@ -15,7 +15,7 @@ var upArrowDark = src + 'library/assets/icons/up-arrow-dark.svg';
     }
 
     var currentIcon = arrow.getAttribute('data-icon') || '';
-    var isDark = currentIcon.indexOf('_dark') !== -1 || Boolean(document.body.closest('.dark'));
+    var isDark = currentIcon.indexOf('_dark') !== -1;
 
     if (isOpen) {
       arrow.setAttribute('src', isDark ? upArrowDark : upArrow);
@@ -67,6 +67,7 @@ var upArrowDark = src + 'library/assets/icons/up-arrow-dark.svg';
     });
 
     title.addEventListener('keydown', function (e) {
+      if (e.repeat) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         e.stopPropagation();

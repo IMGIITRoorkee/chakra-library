@@ -98,3 +98,31 @@ accordionTest(
     assert.equal(await page.locator('.ui.image-accordion > .item').first().locator('> .content > .ui.description').isVisible(), false);
   },
 );
+
+accordionTest(
+  'opening a normal accordion in dark mode and switching to light keeps light-section data-icon',
+  '/test/components/normal-accordion.html',
+  async ({ page }) => {
+    const firstItem = page.locator('.ui.accordion').nth(2).locator('> .item').first();
+    const heading = firstItem.locator('> .ui.sub-heading');
+    const arrow = heading.locator('img.icon');
+
+    await page.evaluate(() => {
+      document.body.classList.add('dark');
+      if (typeof loadIcons === 'function') loadIcons();
+    });
+
+    await heading.click();
+    assert.equal(await heading.getAttribute('aria-expanded'), 'true');
+    assert.equal(await arrow.getAttribute('data-icon'), 'accessibility_up_arrow');
+
+    await page.evaluate(() => {
+      document.body.classList.remove('dark');
+      if (typeof loadIcons === 'function') loadIcons();
+    });
+
+    assert.equal(await arrow.getAttribute('data-icon'), 'up_arrow');
+  },
+);
+
+
