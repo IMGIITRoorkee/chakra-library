@@ -55,13 +55,3 @@ html:not(.dark),
   --social-icon-youtube-hover-color: #bb0000;
   --social-icon-telegram-hover-color:  #229ED9;
 }
-
-@font-face {
-  font-family: 'Segoe UI';
-  src: url('./ui/segoeui.eot');
-  src: local('Segoe UI'), local('Segoe'), local('Segoe WP'),
-    url('./ui/segoeui.eot?#iefix') format('embedded-opentype'),
-    url('./ui/segoeui.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-}
