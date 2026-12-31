@@ -254,6 +254,7 @@ export function renderAll(root = DEFAULT_ROOT) {
 
         const ctx = {
           ...FORMAT_DEFAULTS,
+          toolbar: langConf.toolbar,
           homeUrl: langConf.homeUrl,
           subheading: langConf.subheading,
           template: kindConf.template[lang] || kindConf.template.default,
@@ -334,7 +335,12 @@ export function headerFiles(root = DEFAULT_ROOT) {
   return files.sort();
 }
 
-// Lists generated files whose bytes differ from the render, and files in the
+// Git can check out LF text files with CRLF on Windows.
+function readGenerated(file) {
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
+// Lists generated files whose content differs from the render, and files in the
 // header folders that are neither generated nor listed as hand-maintained.
 export function check(root = DEFAULT_ROOT) {
   const { config } = loadConfig(root);
@@ -343,9 +349,7 @@ export function check(root = DEFAULT_ROOT) {
   for (const { out, content } of results) {
     const file = path.join(root, out);
     if (!fs.existsSync(file)) stale.push({ out, reason: 'missing' });
-    else if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== content.replace(/\r\n/g, '\n')) {
-  stale.push({ out, reason: 'differs' });
-}
+    else if (readGenerated(file) !== content) stale.push({ out, reason: 'differs' });
   }
   const known = new Set([...results.map((r) => r.out), ...config.handMaintained.map((f) => f.path)]);
   const unknown = headerFiles(root).filter((f) => !known.has(f));
@@ -357,10 +361,7 @@ export function build(root = DEFAULT_ROOT) {
   const results = renderAll(root);
   for (const { out, content } of results) {
     const file = path.join(root, out);
-    const before = fs.existsSync(file)
-  ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
-  : null;
-if (before === content.replace(/\r\n/g, '\n')) continue;
+    if (fs.existsSync(file) && readGenerated(file) === content) continue;
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, content);
     written.push(out);

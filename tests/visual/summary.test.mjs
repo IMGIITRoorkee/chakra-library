@@ -107,3 +107,32 @@ test('prefers elements that are new on this branch as examples', () => {
   assert.match(md, /`\.fresh`/);
   assert.doesNotMatch(md, /\.old1/);
 });
+
+test('shows dark mode variants, dark-only diffs and dark capture errors', () => {
+  const md = renderSummary({
+    visual: {
+      widths: [390, 768, 1440],
+      darkWidths: [1440],
+      variants: ['390', '768', '1440', '1440-dark'],
+      rows: [
+        { page: 'card', cells: { 390: same, 768: same, 1440: same, '1440-dark': same } },
+        { page: 'slider', cells: { 390: same, 768: same, 1440: same, '1440-dark': { status: 'changed', percent: 4.25 } } },
+      ],
+    },
+    axe: {
+      diff: {
+        ...emptyDiff,
+        added: [{
+          page: 'slider/dark', id: 'color-contrast', impact: 'serious', help: 'Contrast',
+          helpUrl: 'https://example.test/color-contrast', baseline: 0, current: 1, newPage: false, targets: ['.arrow'],
+        }],
+      },
+    },
+    captureErrors: [{ page: 'menu', width: 1440, theme: 'dark', variant: '1440-dark', error: 'Timeout' }],
+  });
+  assert.match(md, /2 pages × 4 variants \(390, 768, 1440 px light; 1440 px dark\)/);
+  assert.match(md, /\| Page \| 390 \| 768 \| 1440 \| 1440-dark \|/);
+  assert.match(md, /\| slider \| – \| – \| – \| 4\.25% \|/);
+  assert.match(md, /\| slider\/dark \| \[color-contrast\]/);
+  assert.match(md, /- menu @ 1440-dark: Timeout/);
+});

@@ -114,3 +114,20 @@ test('new elements are picked out using the base branch run', () => {
   assert.equal(marked[1].newTargets, undefined);
   assert.deepEqual(markNewTargets(added, null), added);
 });
+
+test('dark mode entries are tracked separately from light mode entries', () => {
+  const baseline = buildBaseline(report({
+    card: { violations: [violation('color-contrast', 1)] },
+    'card/dark': { violations: [violation('color-contrast', 2)] },
+  }));
+  assert.deepEqual(baseline.pages, {
+    card: { 'color-contrast': 1 },
+    'card/dark': { 'color-contrast': 2 },
+  });
+  const diff = diffAgainstBaseline(report({
+    card: { violations: [violation('color-contrast', 1)] },
+    'card/dark': { violations: [violation('color-contrast', 3)] },
+  }), baseline);
+  assert.deepEqual(diff.added.map((v) => `${v.page}:${v.baseline}->${v.current}`), ['card/dark:2->3']);
+  assert.deepEqual(diff.fixed, []);
+});

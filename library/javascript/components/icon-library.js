@@ -179,8 +179,7 @@ const paths = {
 /* <img class="ui icon" data-icon=""/> */
 
 function getAccessibility(icons) {
-  body = document.getElementsByTagName('body')[0]
-  if (body.classList.contains('dark')) {
+  if (document.body.closest('.dark')) {
     for (let i = 0; i < icons.length; ++i) {
       let key = icons[i].getAttribute('data-icon')
       if (!key.startsWith('accessibility_')) {
@@ -244,7 +243,7 @@ function loadIcons() {
     setIconSource(icon, icon.getAttribute('data-icon'))
     icon.setAttribute('onmouseover', 'hover(this)')
     icon.setAttribute('onmouseout', 'unhover(this)')
-    icon.className += ' icon_image'
+    icon.classList.add('icon_image')
   }
 }
 

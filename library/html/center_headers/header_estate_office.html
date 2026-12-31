@@ -9,20 +9,20 @@
         <div class="right-container">
             <div class="accessibility">
                 <div class="sizechange">
-                    <div class="small">
-                        <img class="ui icon" data-icon="text_small" />
-                    </div>
-                    <div class="medium">
-                        <img class="ui icon" data-icon="text_medium" />
-                    </div>
-                    <div class="big">
-                        <img class="ui icon" data-icon="text_big" />
-                    </div>
+                    <button type="button" class="small" aria-label="Smaller text" aria-pressed="false">
+                        <img class="ui icon" data-icon="text_small" alt="" />
+                    </button>
+                    <button type="button" class="medium" aria-label="Default text size" aria-pressed="true">
+                        <img class="ui icon" data-icon="text_medium" alt="" />
+                    </button>
+                    <button type="button" class="big" aria-label="Larger text" aria-pressed="false">
+                        <img class="ui icon" data-icon="text_big" alt="" />
+                    </button>
                 </div>
 
                 <div class="darkmode">
-                    <div class="light-button" onclick="contrast_light()">A</div>
-                    <div class="dark-button" onclick="contrast_dark()">A</div>
+                    <button type="button" class="light-button" aria-label="Light mode" aria-pressed="true" onclick="contrast_light()"><span aria-hidden="true">A</span></button>
+                    <button type="button" class="dark-button" aria-label="Dark mode" aria-pressed="false" onclick="contrast_dark()"><span aria-hidden="true">A</span></button>
                 </div>
 
                 <div class="page-options">
@@ -31,7 +31,7 @@
                         &#9474;<a>Eng</a></span>
                 </div>
                 <div class="page-search">
-                    <img class="ui icon" data-icon="search" onclick="open_search()" />
+                    <img class="ui icon" data-icon="search" alt="Search" onclick="open_search()" />
                 </div>
             </div>
         </div>
@@ -40,9 +40,9 @@
     </div>
 
     <div class="ui main-head">
-        <div id="hamBurger" class="hamburger-container">
-            <img class="ui icon" data-icon="hamburger" />
-        </div>
+        <button type="button" id="hamBurger" class="hamburger-container" aria-label="Menu">
+            <img class="ui icon" data-icon="hamburger" alt="" />
+        </button>
         <div class="heading-section">
             <div>
                 <div class="logo-header">

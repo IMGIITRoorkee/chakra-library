@@ -86,7 +86,7 @@
 }
 
 .footer-links-header {
-  font-family: var(--font-family-segoe);
+  font-family: var(--font-nunito-sans);
   font-size: 16px;
   line-height: 24px;
   margin: 10px 0 10px 0;
@@ -101,7 +101,7 @@
 .footer-text {
   text-decoration: none !important;
   color: var(--hover-black) !important;
-  font-family: var(--font-family-segoe) !important;
+  font-family: var(--font-nunito-sans) !important;
   font-size: 14px;
   line-height: 24px;
 }
@@ -113,7 +113,7 @@
 .lower-footer-link {
   text-decoration: none !important;
   color: var(--black) !important;
-  font-family: var(--font-family-segoe) !important;
+  font-family: var(--font-nunito-sans) !important;
   font-size: 14px;
   line-height: 24px;
   margin: 0 10px 0 10px;
@@ -124,7 +124,7 @@
 }
 
 .copyright-text {
-  font-family: car(--font-family-segoe);
+  font-family: var(--font-nunito-sans);
   font-size: 12px;
   line-height: 24px;
   color: var(--light-grey);

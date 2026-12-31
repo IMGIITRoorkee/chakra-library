@@ -1,6 +1,6 @@
 # Local development
 
-You can work on the library with nothing but Node.js 20 or newer. There is nothing to install: the dev server and the gallery build use only Node's standard library.
+You can work on the library with nothing but Node.js 22 or newer. There is nothing to install: the dev server and the gallery build use only Node's standard library.
 
 ```bash
 git clone https://github.com/IMGIITRoorkee/chakra-library.git

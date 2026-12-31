@@ -132,6 +132,22 @@ test('--check catches a hand edit to a generated file', (t) => {
   assert.deepEqual(check(dir).stale, [{ out: 'library/html/department_headers/header_cse.html', reason: 'differs' }]);
 });
 
+test('CRLF checkout passes without rewriting generated files', (t) => {
+  const dir = tempRepo(t);
+  const out = 'library/html/department_headers/header_cse.html';
+  const file = path.join(dir, out);
+  const original = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const crlf = original.replace(/\n/g, '\r\n');
+  fs.writeFileSync(file, crlf);
+
+  assert.deepEqual(check(dir).stale, []);
+  assert.deepEqual(build(dir).written, []);
+  assert.equal(fs.readFileSync(file, 'utf8'), crlf);
+
+  fs.appendFileSync(file, '\r\n');
+  assert.deepEqual(check(dir).stale, [{ out, reason: 'differs' }]);
+});
+
 test('--check prints a GitHub annotation in Actions', (t) => {
   const dir = tempRepo(t);
   const file = path.join(dir, 'Hindi/library/html/center_headers/header_cec.html');

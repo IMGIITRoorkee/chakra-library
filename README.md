@@ -68,7 +68,8 @@ A few components from the gallery and the fragment preview, rendered locally wit
 | Image card in a slider | <img src="docs/images/readme/image-card-1440.png" alt="Image card in a slider with previous and next arrows, next to a section heading and text" width="520"> | <img src="docs/images/readme/image-card-390.png" alt="The same image card at 390 px, full width, with the arrows under it" width="180"> |
 | Stats cards, normal and inverted | <img src="docs/images/readme/stats-card-1440.png" alt="Two rows of four stats cards, one on a dark background and one on light blue" width="520"> | <img src="docs/images/readme/stats-card-390.png" alt="The same stats cards at 390 px, two per row" width="180"> |
 
-[`structure.md`](structure.md) lists which components can go inside which.
+[`structure.md`](structure.md) is the component reference listing every component's CSS classes, scripts, gallery page, and allowed child components.
+
 
 ## Quick start
 
@@ -111,6 +112,7 @@ To run the whole CMS (editor, API, transpiler and this library) on your machine,
 
 ```sh
 npm test                  # node --test "tests/**/*.test.mjs", as the Unit tests workflow runs it on Node 22
+npm run test:browser      # clicks through the interactive components in Chromium; needs npm ci and npx playwright install chromium
 npm run headers:check     # generated headers match headers/, as the Headers workflow runs it
 npm run headers:build     # regenerate the headers after changing headers/
 ```
@@ -162,6 +164,7 @@ It also checks that every `<div>` in a fragment is closed, that every icon in `i
 
 - [docs/local-development.md](docs/local-development.md): the dev server, fragment preview and static gallery
 - [docs/visual-checks.md](docs/visual-checks.md): screenshots, visual diff and accessibility checks
+- [docs/browser-tests.md](docs/browser-tests.md): tests that click through the menu, tabs, accordions, sliders and tables in Chromium
 - [docs/headers.md](docs/headers.md): how department, centre and school headers are generated
 - [docs/adding-a-centre-header.md](docs/adding-a-centre-header.md): wiring a new header into Chakra
 - [docs/search.md](docs/search.md): the search page and its configuration

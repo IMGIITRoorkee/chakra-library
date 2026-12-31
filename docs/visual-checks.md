@@ -2,19 +2,19 @@
 
 Every pull request that touches `library/`, `Hindi/`, `test/`, `scripts/`, `tests/visual/` or `package*.json` gets two automatic checks on the component gallery (`test/components/*.html`):
 
-1. **Screenshots.** Each gallery page is captured at 390, 768 and 1440 px wide, once from the base branch and once from the PR, and the two are compared pixel by pixel. This is **for information only**. It never fails the PR, but it shows reviewers which components a CSS or JS change actually moved.
-2. **Accessibility.** [axe-core](https://github.com/dequelabs/axe-core) checks each page at 1440 px against WCAG 2 A and AA. The check **fails only if the PR adds violations** that are not already listed in `tests/visual/axe-baseline.json`. Problems that already exist on `staging` are recorded there and do not block anyone.
+1. **Screenshots.** Each gallery page is captured in light mode at 390, 768 and 1440 px wide, plus dark mode at 1440 px (`1440-dark.png`), once from the base branch and once from the PR, and the two are compared pixel by pixel. This is **for information only**. It never fails the PR, but it shows reviewers which components a CSS or JS change actually moved.
+2. **Accessibility.** [axe-core](https://github.com/dequelabs/axe-core) checks each page at 1440 px in both light mode (`<page>`) and dark mode (`<page>/dark`) against WCAG 2 A and AA. The check **fails only if the PR adds violations** that are not already listed in `tests/visual/axe-baseline.json`. Problems that already exist on `staging` are recorded there and do not block anyone.
 
 ## What runs on a PR
 
 `.github/workflows/visual-checks.yml` checks out the PR and its base branch side by side, installs Chromium and runs the PR's copy of `scripts/screenshots.mjs` on both. It then:
 
 - writes the summary to the run page (the **Summary** tab of the workflow run);
-- uploads an artifact called `visual-checks` with every screenshot (`base/<page>/<width>.png`, `head/<page>/<width>.png`), diff images (`head/_diff/<page>/<width>.png`, changed pixels in red), both `axe.json` files and `summary.md`.
+- uploads an artifact called `visual-checks` with every screenshot (`base/<page>/<variant>.png`, `head/<page>/<variant>.png`, including `1440-dark.png`), diff images (`head/_diff/<page>/<variant>.png`, changed pixels in red), both `axe.json` files and `summary.md`.
 
 That workflow has a read-only token and no secrets, so it is safe on PRs from forks. A second workflow, `.github/workflows/visual-comment.yml`, runs after it finishes and posts the summary as a single PR comment, which is updated in place on every push. It never runs code from the PR. It only reads the PR number and the summary text from a small artifact, and it checks that the PR is still at the commit that was tested.
 
-A full run (66 pages × 3 widths, twice) takes a few minutes on a GitHub runner.
+A full run (66 pages × 4 variants — 3 light widths plus 1440 px dark — twice) takes a few minutes on a GitHub runner.
 
 ## Running it locally
 
@@ -34,6 +34,7 @@ Useful options (put them after `--`):
 | `--capture-only` | Take screenshots and run axe, but skip the baseline check |
 | `--skip-capture` | Reuse the screenshots already in `--out` (for example to compare again) |
 | `--update-baseline` | Rewrite `tests/visual/axe-baseline.json` from this run |
+| `--dark-widths 1440` | Dark-mode viewport widths, or `none` to skip dark captures (default `1440`) |
 | `--jobs N` | How many pages to capture at once |
 | `--root DIR` | Serve a different checkout, such as a copy of `staging` |
 
@@ -55,7 +56,8 @@ The pages are served from your checkout by `scripts/dev-server.mjs`. Links to `h
 
 - requests to any other host are blocked and listed in the summary. Blocked images, and local images that are missing, are replaced by a grey placeholder so layouts keep their image boxes. Google Fonts is the one exception: it is downloaded once and cached in `node_modules/.cache/chakra-visual-fonts`;
 - the page clock is frozen (carousels and sliders do not advance), `Math.random` is seeded, and animations and transitions are switched off;
-- resize and media-query events are held while the full-page screenshot is taken, because Chromium briefly resizes the page during the capture.
+- resize and media-query events are held while the full-page screenshot is taken, because Chromium briefly resizes the page during the capture;
+- dark-mode captures run in a fresh browser context, wait for the page to settle, then switch to dark mode the same way a visitor does (`contrast_dark()` from `color_change.js`, or adding the `dark` body class and calling `loadIcons()` when that script is not loaded) and settle again before taking `<page>/<width>-dark.png` and running axe.
 
 Two runs of the same commit give 0% difference on every page and an identical `axe.json`. If a page shows a difference your PR cannot have caused, mention it in the PR so it can be looked at.
 

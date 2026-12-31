@@ -34,7 +34,7 @@ Open every pull request against `staging`.
 
 ## Setup
 
-You need Git and Node.js 20 or newer. Check with `node --version`. There's nothing to install: the library has no dependencies.
+You need Git and Node.js 22 or newer. Check with `node --version`. There's nothing to install: the library has no dependencies.
 
 Fork the repo on GitHub, then clone your fork:
 
@@ -60,6 +60,8 @@ npm test
 ```
 
 CI runs it too, along with the checks in [Code style](#code-style).
+
+If you changed `library/javascript/`, also run `npm run test:browser`. It clicks through the menu, tabs, accordions, sliders and tables in Chromium, and needs `npm ci` and `npx playwright install chromium` once. See [docs/browser-tests.md](docs/browser-tests.md).
 
 ## Working on an issue
 
@@ -109,6 +111,7 @@ Every script in `library/javascript/` runs on every institute page that loads it
 - Match the style of the file you're editing, and don't reformat code you aren't changing. A pull request that changes every line of a file can't be reviewed.
 - CSS classes follow the existing pattern: `.ui.<component>` with child classes. Use the colour variables in `library/css/variables/colors.css` instead of new hard-coded colours, so dark mode keeps working.
 - Fragments in `library/html/` and `Hindi/library/html/` keep their absolute `https://cmsredesign.channeli.in/...` links. They're pasted into pages on other domains, where relative links would break.
+- Fragment classes must have a CSS selector or a documented hook. See [Fragment class styling check](docs/fragment-class-check.md) for the baseline and how to run the check locally.
 - Use `https://` for every URL in `library/` and `Hindi/`.
 - Don't add files whose names differ only by case from an existing file (`Logo.png` and `logo.png`).
 - Don't copy a whole component to change it slightly. CI measures copy-pasted code and fails if it grows.
@@ -142,7 +145,7 @@ git ls-files -z '*.js' '*.mjs' '*.sh' '*.py' | xargs -0 python3 .github/scripts/
 
 Every pull request needs, before it can be merged:
 
-- **CI passing**: unit tests, comment style, JavaScript syntax, fragment checks, copy-paste detection, the linked issue, and the visual and accessibility checks.
+- **CI passing**: unit tests, browser tests, comment style, JavaScript syntax, fragment checks, copy-paste detection, the linked issue, and the visual and accessibility checks.
 - **Approval from a maintainer** from [`.github/CODEOWNERS`](.github/CODEOWNERS) (the IMG CMS team, who are asked to review automatically), or two for changes to `library/javascript/`.
 
 Reviewers may ask for changes. Push new commits to the same branch instead of opening a new pull request, reply to every comment, and resolve a conversation only once you've dealt with it. A new push dismisses earlier approvals, so ask for a re-review when you're done.

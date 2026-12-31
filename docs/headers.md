@@ -33,7 +33,7 @@ git commit -m "Rename the Department of X header"
 
 `npm run headers:build` prints every file it rewrote. Commit all of them together with the data or template change.
 
-You need Node 20 or newer. There is nothing to install.
+You need Node 22 or newer. There is nothing to install.
 
 ## Change one header
 

@@ -85,10 +85,10 @@ function Pager (tableName, itemsPerPage, container) {
   }
 
   this.init = function () {
-    let rows = document.querySelector(`.${tableName}`).rows
-
-    let records = rows.length - 1
-    this.pages = Math.ceil(records / this.num_pages)
+    const records = table.rows.length - 1
+    if (this.num_pages === 'all') this.num_pages = table.rows.length
+    // A table with no records still gets page 1, which showPage(1) needs.
+    this.pages = Math.max(1, Math.ceil(records / this.num_pages))
 
     this.inited = true
   }
@@ -163,10 +163,45 @@ function Pager (tableName, itemsPerPage, container) {
   }
 }
 
+const SORT_ARROWS = { ascending: '\u25B2', descending: '\u25BC', none: '' }
+
+// Puts the header's name in a button, so Tab reaches it and Enter and Space click it.
+function makeHeaderSortable (header) {
+  if (header.querySelector('.ui.table-sort')) return
+  let button = document.createElement('button')
+  // The table sits in a form, which any other kind of button would submit.
+  button.type = 'button'
+  button.className = 'ui table-sort'
+  while (header.firstChild) button.appendChild(header.firstChild)
+  let arrow = document.createElement('span')
+  arrow.className = 'ui table-sort-arrow'
+  arrow.setAttribute('aria-hidden', 'true')
+  button.appendChild(arrow)
+  header.appendChild(button)
+  // aria-sort is only read on a column header, and published pages use <td>.
+  if (header.tagName === 'TD') header.setAttribute('role', 'columnheader')
+  header.setAttribute('aria-sort', 'none')
+}
+
+function showSortOrder (sorted, order) {
+  for (let header of sorted.parentNode.children) {
+    let arrow = header.querySelector('.ui.table-sort-arrow')
+    if (!arrow) continue
+    let state = header === sorted ? order : 'none'
+    header.setAttribute('aria-sort', state)
+    arrow.textContent = SORT_ARROWS[state]
+  }
+}
+
+for (let header of document.querySelectorAll('.ui.table-head[onclick*="sortTable"]')) {
+  makeHeaderSortable(header)
+}
+
 let tables = document.querySelectorAll('.ui.table-container')
 
 for (let table of tables) {
   let mango = table.querySelector('.listDisplayPerPg')
+  if (!mango) continue
   let reportsPerPage = mango.options[mango.selectedIndex].value
   let pager = new Pager('tadminViewReport', reportsPerPage, table)
   tableMap.set(table, pager)
@@ -175,17 +210,10 @@ for (let table of tables) {
   pager.showPage(1)
 }
 
-function changeNumberOfPages (container) {
-  let table = container.parentNode.parentNode.parentNode.parentNode
-  let x = table.querySelector('.listDisplayPerPg')
-  let pager = tableMap.get(table)
-  pager.showPage(1)
-  if(x.value === "all"){
-    pager.num_pages = pager.container.querySelector('table').rows.length;
-  }
-  else{
-    pager.num_pages = x.value
-  }
+function changeNumberOfPages (select) {
+  const table = select.closest('.ui.table-container')
+  const pager = tableMap.get(table)
+  pager.num_pages = select.value
   pager.init()
   pager.showPageNav('pager', 'pageNavPosition')
   pager.showPage(1)
@@ -200,6 +228,43 @@ function call (container, action, page) {
     pager.next()
   } else if (action === 'pressPage') {
     pager.pressPage(parseInt(page))
+  }
+}
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july',
+  'august', 'september', 'october', 'november', 'december']
+
+// 25, -3.5, 1,20,000, ₹500 and 80% are numbers. Returns NaN for any other text.
+function numberIn (text) {
+  if (!/^[₹$]?\s?-?(\d+|\d{1,3}(,\d{2,3})+)(\.\d+)?\s?%?$/.test(text)) return NaN
+  return Number(text.replace(/[^\d.-]/g, ''))
+}
+
+// 3-2025, 15/3/2025, 2025-03-15, 15 Mar 2025, March 15, 2025 and March 2025 are dates, day first as in India.
+function dateIn (text) {
+  let day, month, year, found
+  if ((found = text.match(/^(?:(\d{1,2})[-/.])?(\d{1,2})[-/.](\d{4})$/))) [, day, month, year] = found
+  else if ((found = text.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) [, year, month, day] = found
+  else if ((found = text.match(/^(?:(\d{1,2})(?:st|nd|rd|th)?[ -])?([a-z]{3,9})\.?,?[ -](\d{4})$/))) [, day, month, year] = found
+  else if ((found = text.match(/^([a-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})$/))) [, month, day, year] = found
+  else return NaN
+  if (/[a-z]/.test(month)) month = MONTHS.findIndex(name => name.startsWith(month)) + 1
+  if (month < 1 || month > 12 || day < 1 || day > 31) return NaN
+  return year * 10000 + month * 100 + Number(day || 0)
+}
+
+// Returns what to compare a row by: a number or date if the whole column has only those, else the text people see.
+function columnSortKey (table, n) {
+  let textOf = row => {
+    let cell = row.getElementsByTagName('TD')[n]
+    return cell ? cell.textContent.trim().replace(/\s+/g, ' ').toLowerCase() : ''
+  }
+  let texts = Array.from(table.rows).slice(1).map(textOf).filter(text => text !== '')
+  let valueIn = [numberIn, dateIn].find(read => texts.every(text => !isNaN(read(text))))
+  if (!texts.length || !valueIn) return textOf
+  return row => {
+    let text = textOf(row)
+    return text === '' ? -Infinity : valueIn(text)
   }
 }
 
@@ -222,22 +287,24 @@ function sortTable (container) {
     }
   }
   table = container.parentNode.parentNode
+  makeHeaderSortable(container)
   switching = true
   dir = 'asc'
+  let sortKey = columnSortKey(table, n)
   while (switching) {
     switching = false
     rows = table.rows
     for (i = 1; i < rows.length - 1; i++) {
       shouldSwitch = false
-      x = rows[i].getElementsByTagName('TD')[n]
-      y = rows[i + 1].getElementsByTagName('TD')[n]
+      x = sortKey(rows[i])
+      y = sortKey(rows[i + 1])
       if (dir === 'asc') {
-        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+        if (x > y) {
           shouldSwitch = true
           break
         }
       } else if (dir === 'desc') {
-        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+        if (x < y) {
           shouldSwitch = true
           break
         }
@@ -254,27 +321,9 @@ function sortTable (container) {
       }
     }
   }
-  rows = table.rows[0]
-  if (dir === 'asc') {
-    for (let i = 0; i < rows.getElementsByTagName('TD').length; i++) {
-      x = rows.getElementsByTagName('TD')[i].innerHTML
-      rows.getElementsByTagName('TD')[i].innerHTML = x.slice(0, -1)
-      if (i === n) {
-        rows.getElementsByTagName('TD')[i].innerHTML += '&#9650;'
-      } else {
-        rows.getElementsByTagName('TD')[i].innerHTML += ' '
-      }
-    }
-  }
-  if (dir === 'desc') {
-    for (let i = 0; i < rows.getElementsByTagName('TD').length; i++) {
-      x = rows.getElementsByTagName('TD')[i].innerHTML
-      rows.getElementsByTagName('TD')[i].innerHTML = x.slice(0, -1)
-      if (i === n) {
-        rows.getElementsByTagName('TD')[i].innerHTML += '&#9660;'
-      } else {
-        rows.getElementsByTagName('TD')[i].innerHTML += ' '
-      }
-    }
-  }
+  // Visibility follows the row nodes when they move, so reapply the current page.
+  const pager = tableMap.get(container.closest('.ui.table-container'))
+  if (pager) pager.showPage(pager.currentPage)
+
+  showSortOrder(container, dir === 'asc' ? 'ascending' : 'descending')
 }
