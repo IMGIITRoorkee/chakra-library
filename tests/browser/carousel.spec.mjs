@@ -58,3 +58,15 @@ test('the pause button stops it moving on, and pressing it again starts it', () 
   await page.clock.runFor(4000);
   assert.equal((await shown(page)).slide, 1);
 }));
+
+test('clicking an arrow does not stop it moving on, but keyboard focus on an arrow does', () => browser.withPage('carousel', options, async (page) => {
+  await page.locator('.next').click();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(4000);
+  assert.equal((await shown(page)).slide, 2);
+
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('.prev')));
+  await page.clock.runFor(8000);
+  assert.equal((await shown(page)).slide, 2);
+}));

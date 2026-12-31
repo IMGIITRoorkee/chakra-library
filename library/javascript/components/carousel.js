@@ -181,7 +181,8 @@ function activateCarousel(carousel) {
   })
   carousel.addEventListener('focusin', function (e) {
     if (e.target === pauseButton) return
-    hasFocus = true
+    // Focus from a mouse click must not keep autoplay paused after the pointer leaves.
+    hasFocus = e.target.matches(':focus-visible')
     syncAutoPlay()
   })
   carousel.addEventListener('focusout', function (e) {
