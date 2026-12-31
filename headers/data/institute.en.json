@@ -10,6 +10,15 @@
   "directory": "Directory",
   "iConnect": "iConnect",
   "webmail": "Webmail",
+  "toolbar": {
+    "small": "Smaller text",
+    "medium": "Default text size",
+    "big": "Larger text",
+    "light": "Light mode",
+    "dark": "Dark mode",
+    "search": "Search",
+    "menu": "Menu"
+  },
   "isHindi": false,
   "howToReach": "How to reach IIT Roorkee",
   "explore": "EXPLORE",
