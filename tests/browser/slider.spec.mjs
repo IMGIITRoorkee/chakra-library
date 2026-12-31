@@ -51,3 +51,18 @@ test('the pause button stops it moving on, and pressing it again starts it', () 
   await page.clock.runFor(6000);
   assert.notEqual((await visibleCards(page))[0], 'aliceblue');
 }));
+
+test('clicking an arrow does not stop it moving on, but keyboard focus on an arrow does', () => browser.withPage('slider', { clock: true }, async (page) => {
+  await page.locator('.right-arrow-container img').click();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(1000);
+  const [afterClick] = await visibleCards(page);
+  await page.clock.runFor(6000);
+  assert.notEqual((await visibleCards(page))[0], afterClick);
+
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('.left-arrow-container img')));
+  const [focused] = await visibleCards(page);
+  await page.clock.runFor(15000);
+  assert.equal((await visibleCards(page))[0], focused);
+}));

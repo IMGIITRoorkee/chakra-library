@@ -309,18 +309,50 @@
 }
 
 .ui.carousel > .dot-container > .carousel-pause {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-right: 0.35rem;
+  flex: none;
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  margin: 0 5px;
   padding: 0;
   border: 1px solid var(--very-gery-blue);
   border-radius: 50%;
   background-color: var(--white);
   color: var(--black);
   cursor: pointer;
+}
+
+.ui.carousel > .dot-container > .carousel-pause::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.ui.carousel > .dot-container > .carousel-pause svg {
+  width: 9px;
+  height: 9px;
+}
+
+@media only screen and (max-width: 600px) {
+  .ui.carousel > .dot-container > .carousel-pause {
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border: none;
+  }
+
+  .ui.carousel > .dot-container > .carousel-pause::before {
+    inset: -8px;
+  }
+
+  .ui.carousel > .dot-container > .carousel-pause svg {
+    width: 8px;
+    height: 8px;
+  }
 }
 
 .ui.carousel > .dot-container > .carousel-pause:hover {
