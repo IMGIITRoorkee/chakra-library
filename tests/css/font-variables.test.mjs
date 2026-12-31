@@ -52,3 +52,22 @@ test('every font file a stylesheet loads from the library is in the repo, with t
   }
   assert.deepEqual(missing, []);
 });
+
+test('web fonts come from one Google Fonts request that swaps and asks for no italics', () => {
+  const fonts = sheets.find(({ name }) => name === 'library/css/globals/fonts.css').css;
+  const requests = [...fonts.matchAll(/@import\s+url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].map((m) => new URL(m[1]));
+  const google = requests.filter((url) => url.hostname === 'fonts.googleapis.com');
+
+  assert.equal(google.length, 1, 'one request keeps the families to one round trip');
+  const [request] = google;
+  // The old /css endpoint has no font-display, so text stays invisible while the font loads.
+  assert.equal(request.pathname, '/css2');
+  assert.equal(request.searchParams.get('display'), 'swap');
+  const families = request.searchParams.getAll('family');
+  assert.deepEqual(families.map((family) => family.split(':')[0]), ['Nunito Sans', 'Lato', 'Roboto']);
+  for (const family of families) assert.doesNotMatch(family, /ital/, `${family} asks for italics no rule uses`);
+
+  // Every family a --font-* variable names is one of the families requested.
+  const named = [...fonts.matchAll(/--font-[\w-]+\s*:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(named.sort(), families.map((family) => family.split(':')[0]).sort());
+});
