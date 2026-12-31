@@ -10,6 +10,15 @@
   "directory": "निर्देशिका",
   "iConnect": "iConnect",
   "webmail": "वेबमेल",
+  "toolbar": {
+    "small": "छोटा पाठ",
+    "medium": "सामान्य आकार का पाठ",
+    "big": "बड़ा पाठ",
+    "light": "लाइट मोड",
+    "dark": "डार्क मोड",
+    "search": "खोजें",
+    "menu": "मेनू"
+  },
   "isHindi": true,
   "howToReach": "आईआईटी रुड़की कैसे पहुँचें",
   "explore": "अन्वेषण",
