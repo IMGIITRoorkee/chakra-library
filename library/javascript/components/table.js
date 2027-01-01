@@ -327,3 +327,31 @@ function sortTable (container) {
 
   showSortOrder(container, dir === 'asc' ? 'ascending' : 'descending')
 }
+
+// Shows the edge fade on the sides with more columns. Only a box that scrolls needs Tab to reach it.
+function updateTableScroll (box) {
+  const hidden = box.scrollWidth - box.clientWidth
+  box.classList.toggle('more-left', box.scrollLeft > 1)
+  box.classList.toggle('more-right', hidden - box.scrollLeft > 1)
+  if (hidden > 1) {
+    box.tabIndex = 0
+    box.setAttribute('role', 'group')
+    box.setAttribute('aria-label', 'Table, scrolls sideways')
+  } else {
+    for (let name of ['tabindex', 'role', 'aria-label']) box.removeAttribute(name)
+  }
+}
+
+// Published pages have no box around the table, so add it here. The page buttons stay outside it.
+function makeTableScroll (table) {
+  const box = document.createElement('div')
+  box.className = 'ui table-scroll'
+  table.before(box)
+  box.append(table)
+  box.addEventListener('scroll', () => updateTableScroll(box), { passive: true })
+  const sizes = new ResizeObserver(() => updateTableScroll(box))
+  sizes.observe(box)
+  sizes.observe(table)
+}
+
+for (let table of document.querySelectorAll('.ui.table-container .ui.table')) makeTableScroll(table)

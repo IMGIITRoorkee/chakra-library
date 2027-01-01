@@ -3,6 +3,29 @@
   padding: 1.875rem;
 }
 
+/* table.js adds this box. The padding leaves room for the focus ring of the sort buttons. */
+.ui.table-scroll {
+  --edge: rgba(0, 0, 0, 0.3);
+  --left-edge: 0;
+  --right-edge: 0;
+  margin: -0.25rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--edge), transparent) left / var(--left-edge) 100% no-repeat,
+    linear-gradient(to left, var(--edge), transparent) right / var(--right-edge) 100% no-repeat;
+}
+.dark .ui.table-scroll,
+.ui.table-scroll:has(> .ui.table.inverted) {
+  --edge: rgba(255, 255, 255, 0.4);
+}
+.ui.table-scroll.more-left {
+  --left-edge: 1rem;
+}
+.ui.table-scroll.more-right {
+  --right-edge: 1rem;
+}
+
 .ui.table {
   width: 100%;
   color: var(--black);
