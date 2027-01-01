@@ -8,7 +8,7 @@ The unit tests in `npm test` check the tooling. They never open a page, so they 
 | `accordion.spec.mjs` | The arrow opens and closes an item. On the image accordion the heading and the arrow both do. |
 | `slider.spec.mjs` | The arrows change the card and go round at the ends. It moves on by itself after 5 seconds, and the pause button stops and restarts it. |
 | `carousel.spec.mjs` | The arrows and dots change the slide. It moves on by itself every 4 seconds, and the pause button stops and restarts it. |
-| `table.spec.mjs` | A column sorts both ways. Next and Prev change the page. The number of entries changes the rows. |
+| `table.spec.mjs` | A column sorts both ways. Next and Prev change the page. The number of entries changes the rows. At 390 and 768 px a wide table scrolls in its own box, by keyboard too, and the page does not. |
 | `menu.spec.mjs` | At 390 px the hamburger opens and closes the menu and a tap opens submenus. At 1440 px a submenu opens on hover. |
 | `dark-mode.spec.mjs` | `contrast_dark()` switches the theme and icons, and `contrast_light()` switches them back. |
 | `page-errors.spec.mjs` | A test fails on any uncaught error in the page. |
