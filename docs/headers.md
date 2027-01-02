@@ -133,6 +133,7 @@ A pull request that edits header HTML directly will conflict with, or fail, the 
 2. Drop its edits to the generated HTML, apply the change in `headers/`, run `npm run headers:build`, and commit the result.
 
 For example, a PR that once "synced the Hindi headers with the English design" by editing 38 Hindi files is no longer needed as such: every Hindi and English header now renders from the same `upper-head.html` and `logo.html`, so they cannot drift apart again.
+
 ## Institute header and footer
 
 The institute-wide header and footer are generated from shared templates for both English and Hindi.

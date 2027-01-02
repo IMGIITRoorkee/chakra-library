@@ -426,7 +426,8 @@ const initSliders = () => {
     });
     sliders[i].addEventListener("focusin", (e) => {
       if (e.target === pauseButton) return;
-      sliderAutoState[hash].hasFocus = true;
+      // Focus from a mouse click must not keep autoplay paused after the pointer leaves.
+      sliderAutoState[hash].hasFocus = e.target.matches(":focus-visible");
       syncSliderAutoSlide(hash);
     });
     sliders[i].addEventListener("focusout", (e) => {

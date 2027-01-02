@@ -98,6 +98,7 @@ function createDomEnv({ reducedMotion = false } = {}) {
         else children.splice(idx, 0, child);
         return child;
       },
+      matches: (sel) => sel === ":focus-visible",
       contains(target) {
         if (!target) return false;
         if (target === node) return true;
