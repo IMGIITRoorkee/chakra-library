@@ -17,7 +17,7 @@ function cssFiles(dir) {
 
 const sheets = cssFiles(cssRoot).map((file) => ({
   file,
-  name: path.relative(repoRoot, file),
+  name: path.relative(repoRoot, file).split(path.sep).join('/'),
   css: fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''),
 }));
 const defined = new Set(sheets.flatMap(({ css }) => [...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1])));

@@ -359,6 +359,14 @@
 }
 
 @media only screen and (max-width: 600px) {
+  .footer-left-wrapper {
+    flex-direction: column;
+    width: 100%;
+  }
+  .footer-left-link-icons {
+    width: 100%;
+    max-width: 100%;
+  }
   .footer > .footer-mid {
     gap: 1rem;
     padding: 0 16px;

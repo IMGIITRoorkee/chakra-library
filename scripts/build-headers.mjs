@@ -181,9 +181,14 @@ export function loadConfig(root) {
   for (const kind of Object.keys(config.kinds)) {
     data[kind] = readJson(path.join(dir, 'data', config.kinds[kind].data));
   }
+
+  data.institute = {};
+  for (const [lang, file] of Object.entries(config.institute.data)) {
+    data.institute[lang] = readJson(path.join(dir, 'data', file));
+  }
+
   return { config, format, data };
 }
-
 // Indents every non-blank line from the first one containing shift.from onwards.
 function applyShift(text, shift, out) {
   if (!shift) return text;
@@ -218,19 +223,35 @@ export function renderAll(root = DEFAULT_ROOT) {
   const results = [];
   const seen = new Map();
   const presets = format.presets || {};
+
   for (const [kind, kindConf] of Object.entries(config.kinds)) {
     for (const [slug, entry] of Object.entries(data[kind])) {
       for (const [lang, fields] of Object.entries(entry)) {
         const langConf = config.languages[lang];
-        if (!langConf) throw new Error(`headers/data/${kindConf.data}: ${slug}: unknown language "${lang}"`);
-        if (!fields.name) throw new Error(`headers/data/${kindConf.data}: ${slug}.${lang}: "name" is required`);
+
+        if (!langConf) {
+          throw new Error(`headers/data/${kindConf.data}: ${slug}: unknown language "${lang}"`);
+        }
+
+        if (!fields.name) {
+          throw new Error(`headers/data/${kindConf.data}: ${slug}.${lang}: "name" is required`);
+        }
+
         const out = path.posix.join(langConf.dir, kindConf.dir, fields.file || `header_${slug}.html`);
-        if (seen.has(out)) throw new Error(`${out} is produced by both ${seen.get(out)} and ${kind}/${slug}.${lang}`);
+
+        if (seen.has(out)) {
+          throw new Error(`${out} is produced by both ${seen.get(out)} and ${kind}/${slug}.${lang}`);
+        }
+
         seen.set(out, `${kind}/${slug}.${lang}`);
 
         const legacy = format.files?.[out] || {};
         const preset = legacy.preset ? presets[legacy.preset] : {};
-        if (legacy.preset && !preset) throw new Error(`${out}: unknown legacy-format preset "${legacy.preset}"`);
+
+        if (legacy.preset && !preset) {
+          throw new Error(`${out}: unknown legacy-format preset "${legacy.preset}"`);
+        }
+
         const ctx = {
           ...FORMAT_DEFAULTS,
           toolbar: langConf.toolbar,
@@ -241,21 +262,66 @@ export function renderAll(root = DEFAULT_ROOT) {
           ...preset,
           ...legacy,
         };
+
         ctx.spacerLine = ctx.spacer === null || ctx.spacer === undefined ? '' : `${ctx.spacer}\n`;
+
         const template = templates[ctx.template];
-        if (!template) throw new Error(`${out}: unknown template "${ctx.template}"`);
+
+        if (!template) {
+          throw new Error(`${out}: unknown template "${ctx.template}"`);
+        }
+
         let content = renderNodes(template, [ctx], partials).replace(/\n$/, '') + ctx.eol;
         content = applyWhitespace(applyShift(content, ctx.shift, out), ctx.whitespace, out);
+
         results.push({ out, content });
       }
     }
   }
-  for (const f of config.handMaintained) {
-    if (seen.has(f.path)) throw new Error(`${f.path} is listed as hand-maintained but is also generated from ${seen.get(f.path)}`);
+
+  // Generate institute header and footer for each language.
+  for (const [lang, fields] of Object.entries(data.institute)) {
+    const langConf = config.languages[lang];
+
+    if (!langConf) {
+      throw new Error(`Unknown institute language "${lang}"`);
+    }
+
+    for (const [kind, filename] of Object.entries(config.institute.files)) {
+      const out = path.posix.join(langConf.dir, filename);
+      const templateName = `institute-${kind}`;
+      const template = templates[templateName];
+
+      if (!template) {
+        throw new Error(`${out}: unknown template "${templateName}"`);
+      }
+
+      if (seen.has(out)) {
+        throw new Error(`${out} is generated more than once`);
+      }
+
+      seen.set(out, `institute/${lang}`);
+
+      const ctx = {
+        ...FORMAT_DEFAULTS,
+        homeUrl: langConf.homeUrl,
+        subheading: langConf.subheading,
+        ...fields,
+      };
+
+      const content = renderNodes(template, [ctx], partials).replace(/\n$/, '') + ctx.eol;
+      results.push({ out, content });
+    }
   }
+
+  for (const f of config.handMaintained) {
+    if (seen.has(f.path)) {
+      throw new Error(`${f.path} is listed as hand-maintained but is also generated from ${seen.get(f.path)}`);
+    }
+  }
+
   return results;
 }
-
 export function headerFiles(root = DEFAULT_ROOT) {
   const { config } = loadConfig(root);
   const files = [];

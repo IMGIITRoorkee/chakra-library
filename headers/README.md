@@ -89,3 +89,28 @@ New headers need no entry here. If a template change makes an entry stop matchin
 - `Hindi/library/html/center_headers/header_mgcl.html`
 
 Edit those two directly. Any other file in the header folders must come from the data.
+
+## Institute header and footer
+
+The institute-wide header and footer are generated from shared templates:
+
+| Path | What it holds |
+|---|---|
+| `templates/institute-header.html` | Shared institute header |
+| `templates/institute-footer.html` | Shared institute footer |
+| `data/institute.en.json` | English institute strings |
+| `data/institute.hi.json` | Hindi institute strings |
+| `templates/partials/hindi-footer-map.html` | Existing Hindi Google Maps embed |
+| `templates/partials/hindi-footer-weather.html` | Existing Hindi weather widget and script |
+
+Both languages use the same header and footer templates. Language-specific values come from their respective JSON files.
+
+Generated output paths:
+- `library/html/header.html`
+- `library/html/footer.html`
+- `Hindi/library/html/header.html`
+- `Hindi/library/html/footer.html`
+
+Do not edit generated HTML by hand. After changing templates or data, run `npm run headers:build`, `npm run headers:check` and `npm test`.
+
+Preserve the Hindi-only Maps and Weather embeds and the CMS phone and email placeholders.

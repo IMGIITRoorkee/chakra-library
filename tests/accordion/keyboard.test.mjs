@@ -124,5 +124,3 @@ accordionTest(
     assert.equal(await arrow.getAttribute('data-icon'), 'up_arrow');
   },
 );
-
-

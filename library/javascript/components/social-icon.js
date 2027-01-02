@@ -19,7 +19,7 @@ socialIconToAlt.set('telegram_icon', 'Telegram');
 let links = document.querySelectorAll(".ui.social-icon");
 for (let link of links) {
     let a = link.classList[2];
-    
+
     let image = document.createElement("img");
     image.className = 'ui icon';
     image.setAttribute('data-icon', socialIconToNormalIcon.get(a));

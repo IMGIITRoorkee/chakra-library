@@ -210,4 +210,3 @@ test('icon-library.js names the search icon in Hindi when document lang is hi', 
   runIconLibrary({ icons: [hindiLangSearch], lang: 'hi', pathname: '/', dark: false });
   assert.equal(hindiLangSearch.getAttribute('alt'), 'खोजें');
 });
-
